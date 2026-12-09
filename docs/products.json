@@ -1,5 +1,5 @@
 {
-  "publishedAt": "2026-12-09T12:45:34.515Z",
+  "publishedAt": "2026-12-09T13:00:04.814Z",
   "count": 530,
   "products": [
     {
@@ -8826,6 +8826,890 @@
       "groupedProductCount": 2
     },
     {
+      "id": "acr알레그리아커피-acr알레그리아커피-정글블렌드스페셜티커피원두",
+      "roasterName": "ACR 알레그리아 커피",
+      "productName": "[ACR 알레그리아 커피] 정글 블렌드 스페셜티커피원두",
+      "origin": "ACR 알레그리아 커피",
+      "process": "",
+      "roastLevel": "확인 필요",
+      "price": 17600,
+      "weight": 200,
+      "score": 88,
+      "tastingNotes": [
+        "밀크초콜릿",
+        "헤이즐넛",
+        "피스타치오"
+      ],
+      "productUrl": "https://smartstore.naver.com/alegriacoffee/products/11516434109",
+      "storeUrl": "https://smartstore.naver.com/alegriacoffee/category/1191322a7f7b41aba6bd6daef10888ca?cp=1",
+      "imageUrl": "https://shop-phinf.pstatic.net/20261029_153/1793253030557J1BoA_JPEG/23253483660043531_1296010020.jpg?type=f640_webp",
+      "isSoldOut": false,
+      "isNew": true,
+      "lastCheckedAt": "방금",
+      "checkedMinutesAgo": 0,
+      "tastingNoteEvidence": [
+        {
+          "text": "Hazelnut",
+          "sourceUrl": "https://shop-phinf.pstatic.net/20261029_191/1793253015634B7Pai_JPEG/41890607741846597_596619806.jpg?type=f500_500_webp",
+          "method": "image-model"
+        },
+        {
+          "text": "Pistachio",
+          "sourceUrl": "https://shop-phinf.pstatic.net/20261029_191/1793253015634B7Pai_JPEG/41890607741846597_596619806.jpg?type=f500_500_webp",
+          "method": "image-model"
+        },
+        {
+          "text": "Milk Chocolate",
+          "sourceUrl": "https://shop-phinf.pstatic.net/20261029_191/1793253015634B7Pai_JPEG/41890607741846597_596619806.jpg?type=f500_500_webp",
+          "method": "image-model"
+        },
+        {
+          "text": "Hazelnut",
+          "sourceUrl": "https://shop-phinf.pstatic.net/20261029_113/1793253023145C6lnX_JPEG/7962921920364960_1406211474.jpg?type=f500_500_webp",
+          "method": "image-model"
+        },
+        {
+          "text": "Pistachio",
+          "sourceUrl": "https://shop-phinf.pstatic.net/20261029_113/1793253023145C6lnX_JPEG/7962921920364960_1406211474.jpg?type=f500_500_webp",
+          "method": "image-model"
+        },
+        {
+          "text": "Milk Chocolate",
+          "sourceUrl": "https://shop-phinf.pstatic.net/20261029_113/1793253023145C6lnX_JPEG/7962921920364960_1406211474.jpg?type=f500_500_webp",
+          "method": "image-model"
+        },
+        {
+          "text": "Hazelnuts",
+          "sourceUrl": "https://shop-phinf.pstatic.net/20261029_153/1793253030557J1BoA_JPEG/23253483660043531_1296010020.jpg?type=f640_webp",
+          "method": "image-model",
+          "group": "Jungle Espresso"
+        },
+        {
+          "text": "Pistachio",
+          "sourceUrl": "https://shop-phinf.pstatic.net/20261029_153/1793253030557J1BoA_JPEG/23253483660043531_1296010020.jpg?type=f640_webp",
+          "method": "image-model",
+          "group": "Jungle Espresso"
+        },
+        {
+          "text": "Milk Chocolate",
+          "sourceUrl": "https://shop-phinf.pstatic.net/20261029_153/1793253030557J1BoA_JPEG/23253483660043531_1296010020.jpg?type=f640_webp",
+          "method": "image-model",
+          "group": "Jungle Espresso"
+        }
+      ],
+      "priceOptions": [
+        {
+          "id": "200g-17600",
+          "price": 17600,
+          "weight": 200,
+          "priceLabel": "17,600원",
+          "weightLabel": "200g",
+          "unitPriceLabel": "8,800원/100g",
+          "productUrl": "https://smartstore.naver.com/alegriacoffee/products/5598631969",
+          "originalPriceLabel": "",
+          "discountRate": 0,
+          "discountLabel": ""
+        },
+        {
+          "id": "500g-31900",
+          "price": 31900,
+          "weight": 500,
+          "priceLabel": "31,900원",
+          "weightLabel": "500g",
+          "unitPriceLabel": "6,380원/100g",
+          "productUrl": "https://smartstore.naver.com/alegriacoffee/products/11516434108",
+          "originalPriceLabel": "",
+          "discountRate": 0,
+          "discountLabel": ""
+        },
+        {
+          "id": "1kg-48000",
+          "price": 48000,
+          "weight": 1000,
+          "priceLabel": "48,000원",
+          "weightLabel": "1kg",
+          "unitPriceLabel": "4,800원/100g",
+          "productUrl": "https://smartstore.naver.com/alegriacoffee/products/11516434109",
+          "originalPriceLabel": "",
+          "discountRate": 0,
+          "discountLabel": ""
+        }
+      ],
+      "priceOptionsComplete": true,
+      "priceOptionsStatus": "complete",
+      "weightLabel": "200g / 500g / 1kg",
+      "priceLabel": "17,600원",
+      "unitPriceLabel": "",
+      "acidityScore": -0.7428571428571429,
+      "acidityScoreSource": "tastingNotes",
+      "groupedProductCount": 3
+    },
+    {
+      "id": "acr알레그리아커피-acr알레그리아커피-메리제인블렌드스페셜티커피원두",
+      "roasterName": "ACR 알레그리아 커피",
+      "productName": "[ACR 알레그리아 커피] 메리제인 블렌드 스페셜티 커피 원두",
+      "origin": "ACR 알레그리아 커피",
+      "process": "",
+      "roastLevel": "확인 필요",
+      "price": 19800,
+      "weight": 200,
+      "score": 87,
+      "tastingNotes": [
+        "베리",
+        "자두",
+        "시러피"
+      ],
+      "productUrl": "https://smartstore.naver.com/alegriacoffee/products/12186619851",
+      "storeUrl": "https://smartstore.naver.com/alegriacoffee/category/1191322a7f7b41aba6bd6daef10888ca?cp=1",
+      "imageUrl": "https://shop-phinf.pstatic.net/20261029_10/1793253155764cT2Kh_JPEG/139278998454773805_821314267.jpg?type=f640_webp",
+      "isSoldOut": false,
+      "isNew": true,
+      "lastCheckedAt": "방금",
+      "checkedMinutesAgo": 1,
+      "tastingNoteEvidence": [
+        {
+          "text": "Semi-Like",
+          "sourceUrl": "https://shop-phinf.pstatic.net/20261029_42/1793253167655yhm3b_JPEG/127428392568430343_1700298344.jpg?type=f500_500_webp",
+          "method": "image-model"
+        },
+        {
+          "text": "Plum",
+          "sourceUrl": "https://shop-phinf.pstatic.net/20261029_42/1793253167655yhm3b_JPEG/127428392568430343_1700298344.jpg?type=f500_500_webp",
+          "method": "image-model"
+        },
+        {
+          "text": "Syrupy",
+          "sourceUrl": "https://shop-phinf.pstatic.net/20261029_42/1793253167655yhm3b_JPEG/127428392568430343_1700298344.jpg?type=f500_500_webp",
+          "method": "image-model"
+        },
+        {
+          "text": "Berry-like",
+          "sourceUrl": "https://shop-phinf.pstatic.net/20261029_258/1793253161736cHOXa_JPEG/7963060507855428_641980681.jpg?type=f500_500_webp",
+          "method": "image-model",
+          "group": "Mary Jane"
+        },
+        {
+          "text": "Plum",
+          "sourceUrl": "https://shop-phinf.pstatic.net/20261029_258/1793253161736cHOXa_JPEG/7963060507855428_641980681.jpg?type=f500_500_webp",
+          "method": "image-model",
+          "group": "Mary Jane"
+        },
+        {
+          "text": "Syrupy",
+          "sourceUrl": "https://shop-phinf.pstatic.net/20261029_258/1793253161736cHOXa_JPEG/7963060507855428_641980681.jpg?type=f500_500_webp",
+          "method": "image-model",
+          "group": "Mary Jane"
+        },
+        {
+          "text": "Berry-Like",
+          "sourceUrl": "https://shop-phinf.pstatic.net/20261029_10/1793253155764cT2Kh_JPEG/139278998454773805_821314267.jpg?type=f640_webp",
+          "method": "image-model",
+          "group": "Mary Jane"
+        },
+        {
+          "text": "Plum",
+          "sourceUrl": "https://shop-phinf.pstatic.net/20261029_10/1793253155764cT2Kh_JPEG/139278998454773805_821314267.jpg?type=f640_webp",
+          "method": "image-model",
+          "group": "Mary Jane"
+        },
+        {
+          "text": "Syrupy",
+          "sourceUrl": "https://shop-phinf.pstatic.net/20261029_10/1793253155764cT2Kh_JPEG/139278998454773805_821314267.jpg?type=f640_webp",
+          "method": "image-model",
+          "group": "Mary Jane"
+        }
+      ],
+      "priceOptions": [
+        {
+          "id": "200g-19800",
+          "price": 19800,
+          "weight": 200,
+          "priceLabel": "19,800원",
+          "weightLabel": "200g",
+          "unitPriceLabel": "9,900원/100g",
+          "productUrl": "https://smartstore.naver.com/alegriacoffee/products/12186617445",
+          "originalPriceLabel": "",
+          "discountRate": 0,
+          "discountLabel": ""
+        },
+        {
+          "id": "500g-36300",
+          "price": 36300,
+          "weight": 500,
+          "priceLabel": "36,300원",
+          "weightLabel": "500g",
+          "unitPriceLabel": "7,260원/100g",
+          "productUrl": "https://smartstore.naver.com/alegriacoffee/products/10258011717",
+          "originalPriceLabel": "",
+          "discountRate": 0,
+          "discountLabel": ""
+        },
+        {
+          "id": "1kg-51000",
+          "price": 51000,
+          "weight": 1000,
+          "priceLabel": "51,000원",
+          "weightLabel": "1kg",
+          "unitPriceLabel": "5,100원/100g",
+          "productUrl": "https://smartstore.naver.com/alegriacoffee/products/12186619851",
+          "originalPriceLabel": "",
+          "discountRate": 0,
+          "discountLabel": ""
+        }
+      ],
+      "priceOptionsComplete": true,
+      "priceOptionsStatus": "complete",
+      "weightLabel": "200g / 500g / 1kg",
+      "priceLabel": "19,800원",
+      "unitPriceLabel": "",
+      "acidityScore": 0.5714285714285714,
+      "acidityScoreSource": "tastingNotes",
+      "groupedProductCount": 3
+    },
+    {
+      "id": "alegriacoffee-12146707535",
+      "roasterName": "ACR 알레그리아 커피",
+      "productName": "[ACR 알레그리아 커피] 오아시스(Oasis) 블렌드 스페셜티 원두 커피",
+      "origin": "ACR 알레그리아 커피",
+      "process": "",
+      "roastLevel": "Medium-Light",
+      "price": 23000,
+      "weight": 200,
+      "score": 86,
+      "tastingNotes": [
+        "복숭아",
+        "리치",
+        "차",
+        "꿀"
+      ],
+      "productUrl": "https://smartstore.naver.com/alegriacoffee/products/12146707535",
+      "storeUrl": "https://smartstore.naver.com/alegriacoffee/category/6c867b24231b4e3ab54c61b8bbd4c06c?cp=1",
+      "imageUrl": "https://shop-phinf.pstatic.net/20261116_61/1794807764892fslNb_JPEG/31807032861601736_1532078298.jpg?type=f500_500_webp",
+      "isSoldOut": false,
+      "isNew": false,
+      "lastCheckedAt": "방금",
+      "checkedMinutesAgo": 2,
+      "tastingNoteEvidence": [
+        {
+          "text": "Lychee",
+          "sourceUrl": "https://shop-phinf.pstatic.net/20261116_61/1794807764892fslNb_JPEG/31807032861601736_1532078298.jpg?type=f500_500_webp",
+          "method": "image-model"
+        },
+        {
+          "text": "Sweet honey",
+          "sourceUrl": "https://shop-phinf.pstatic.net/20261116_61/1794807764892fslNb_JPEG/31807032861601736_1532078298.jpg?type=f500_500_webp",
+          "method": "image-model"
+        },
+        {
+          "text": "White peach",
+          "sourceUrl": "https://shop-phinf.pstatic.net/20261116_61/1794807764892fslNb_JPEG/31807032861601736_1532078298.jpg?type=f500_500_webp",
+          "method": "image-model"
+        },
+        {
+          "text": "Tea-like",
+          "sourceUrl": "https://shop-phinf.pstatic.net/20261116_61/1794807764892fslNb_JPEG/31807032861601736_1532078298.jpg?type=f500_500_webp",
+          "method": "image-model"
+        }
+      ],
+      "priceOptions": [
+        {
+          "id": "200g-23000",
+          "price": 23000,
+          "weight": 200,
+          "weightLabel": "200g",
+          "productUrl": "https://smartstore.naver.com/alegriacoffee/products/12146707535",
+          "priceLabel": "23,000원",
+          "originalPriceLabel": "",
+          "unitPriceLabel": "11,500원/100g",
+          "discountRate": 0,
+          "discountLabel": ""
+        }
+      ],
+      "priceOptionsComplete": true,
+      "priceOptionsStatus": "complete",
+      "weightLabel": "200g",
+      "unitPriceLabel": "",
+      "acidityScore": 0.5244444444444444,
+      "acidityScoreSource": "tastingNotes"
+    },
+    {
+      "id": "alegriacoffee-11201966162",
+      "roasterName": "ACR 알레그리아 커피",
+      "productName": "[ACR 알레그리아 커피] 2026 크리스마스 블렌드 스페셜티 원두",
+      "origin": "ACR 알레그리아 커피",
+      "process": "",
+      "roastLevel": "Medium-Light",
+      "price": 25000,
+      "weight": 200,
+      "score": 85,
+      "tastingNotes": [
+        "오렌지",
+        "라즈베리",
+        "홍차",
+        "꿀",
+        "코코넛"
+      ],
+      "productUrl": "https://smartstore.naver.com/alegriacoffee/products/11201966162",
+      "storeUrl": "https://smartstore.naver.com/alegriacoffee/category/6c867b24231b4e3ab54c61b8bbd4c06c?cp=1",
+      "imageUrl": "https://shop-phinf.pstatic.net/20261127_264/1795750651281IyPPp_JPEG/58562122399916763_1611504157.jpg?type=f500_500_webp",
+      "isSoldOut": false,
+      "isNew": false,
+      "lastCheckedAt": "방금",
+      "checkedMinutesAgo": 3,
+      "tastingNoteEvidence": [
+        {
+          "text": "Orange",
+          "sourceUrl": "https://shop-phinf.pstatic.net/20261127_264/1795750651281IyPPp_JPEG/58562122399916763_1611504157.jpg?type=f500_500_webp",
+          "method": "image-model",
+          "group": "Christmas Blend"
+        },
+        {
+          "text": "Coconut",
+          "sourceUrl": "https://shop-phinf.pstatic.net/20261127_264/1795750651281IyPPp_JPEG/58562122399916763_1611504157.jpg?type=f500_500_webp",
+          "method": "image-model",
+          "group": "Christmas Blend"
+        },
+        {
+          "text": "Raspberry",
+          "sourceUrl": "https://shop-phinf.pstatic.net/20261127_264/1795750651281IyPPp_JPEG/58562122399916763_1611504157.jpg?type=f500_500_webp",
+          "method": "image-model",
+          "group": "Christmas Blend"
+        },
+        {
+          "text": "Honey",
+          "sourceUrl": "https://shop-phinf.pstatic.net/20261127_264/1795750651281IyPPp_JPEG/58562122399916763_1611504157.jpg?type=f500_500_webp",
+          "method": "image-model",
+          "group": "Christmas Blend"
+        },
+        {
+          "text": "Black Tea",
+          "sourceUrl": "https://shop-phinf.pstatic.net/20261127_264/1795750651281IyPPp_JPEG/58562122399916763_1611504157.jpg?type=f500_500_webp",
+          "method": "image-model",
+          "group": "Christmas Blend"
+        }
+      ],
+      "priceOptions": [
+        {
+          "id": "200g-25000",
+          "price": 25000,
+          "weight": 200,
+          "weightLabel": "200g",
+          "productUrl": "https://smartstore.naver.com/alegriacoffee/products/11201966162",
+          "priceLabel": "25,000원",
+          "originalPriceLabel": "",
+          "unitPriceLabel": "12,500원/100g",
+          "discountRate": 0,
+          "discountLabel": ""
+        }
+      ],
+      "priceOptionsComplete": true,
+      "priceOptionsStatus": "complete",
+      "weightLabel": "200g",
+      "unitPriceLabel": "",
+      "acidityScore": 0.3090909090909091,
+      "acidityScoreSource": "tastingNotes"
+    },
+    {
+      "id": "acr알레그리아커피-acr알레그리아커피-파젠다몬테알토내추럴브라질스페셜티원두",
+      "roasterName": "ACR 알레그리아 커피",
+      "productName": "[ACR 알레그리아 커피] 파젠다 몬테알토 내추럴 브라질 스페셜티 원두",
+      "origin": "ACR 알레그리아 커피",
+      "process": "",
+      "roastLevel": "확인 필요",
+      "price": 16000,
+      "weight": 200,
+      "score": 80,
+      "tastingNotes": [
+        "밀크초콜릿",
+        "브라운슈가",
+        "구운향",
+        "땅콩"
+      ],
+      "productUrl": "https://smartstore.naver.com/alegriacoffee/products/13665926553",
+      "storeUrl": "https://smartstore.naver.com/alegriacoffee/category/1191322a7f7b41aba6bd6daef10888ca?cp=1",
+      "imageUrl": "https://shop-phinf.pstatic.net/20261028_174/1793170671770p0iT5_JPEG/20039877584050442_1481537705.jpg?type=f640_webp",
+      "isSoldOut": false,
+      "isNew": false,
+      "lastCheckedAt": "방금",
+      "checkedMinutesAgo": 8,
+      "tastingNoteEvidence": [
+        {
+          "text": "Roasted Peanut",
+          "sourceUrl": "https://shop-phinf.pstatic.net/20261028_262/1793170614114vsPJV_JPEG/35783831006298145_1124202283.jpg?type=f500_500_webp",
+          "method": "image-model",
+          "process": "Natural"
+        },
+        {
+          "text": "Brown Sugar",
+          "sourceUrl": "https://shop-phinf.pstatic.net/20261028_262/1793170614114vsPJV_JPEG/35783831006298145_1124202283.jpg?type=f500_500_webp",
+          "method": "image-model",
+          "process": "Natural"
+        },
+        {
+          "text": "Milk Chocolate",
+          "sourceUrl": "https://shop-phinf.pstatic.net/20261028_262/1793170614114vsPJV_JPEG/35783831006298145_1124202283.jpg?type=f500_500_webp",
+          "method": "image-model",
+          "process": "Natural"
+        },
+        {
+          "text": "Roasted Peanut",
+          "sourceUrl": "https://shop-phinf.pstatic.net/20261028_33/1793170653007iRaRx_JPEG/11380071819165294_710593069.jpg?type=f500_500_webp",
+          "method": "image-model",
+          "process": "Natural"
+        },
+        {
+          "text": "Brown Sugar",
+          "sourceUrl": "https://shop-phinf.pstatic.net/20261028_33/1793170653007iRaRx_JPEG/11380071819165294_710593069.jpg?type=f500_500_webp",
+          "method": "image-model",
+          "process": "Natural"
+        },
+        {
+          "text": "Milk Chocolate",
+          "sourceUrl": "https://shop-phinf.pstatic.net/20261028_33/1793170653007iRaRx_JPEG/11380071819165294_710593069.jpg?type=f500_500_webp",
+          "method": "image-model",
+          "process": "Natural"
+        },
+        {
+          "text": "roasted peanut",
+          "sourceUrl": "https://shop-phinf.pstatic.net/20261028_174/1793170671770p0iT5_JPEG/20039877584050442_1481537705.jpg?type=f640_webp",
+          "method": "image-model",
+          "process": "NATURAL"
+        },
+        {
+          "text": "brown sugar",
+          "sourceUrl": "https://shop-phinf.pstatic.net/20261028_174/1793170671770p0iT5_JPEG/20039877584050442_1481537705.jpg?type=f640_webp",
+          "method": "image-model",
+          "process": "NATURAL"
+        },
+        {
+          "text": "milk chocolate",
+          "sourceUrl": "https://shop-phinf.pstatic.net/20261028_174/1793170671770p0iT5_JPEG/20039877584050442_1481537705.jpg?type=f640_webp",
+          "method": "image-model",
+          "process": "NATURAL"
+        }
+      ],
+      "priceLabel": "16,000원",
+      "unitPriceLabel": "",
+      "priceOptions": [
+        {
+          "id": "200g-16000",
+          "price": 16000,
+          "weight": 200,
+          "priceLabel": "16,000원",
+          "weightLabel": "200g",
+          "unitPriceLabel": "8,000원/100g",
+          "productUrl": "https://smartstore.naver.com/alegriacoffee/products/5598630495",
+          "originalPriceLabel": "",
+          "discountRate": 0,
+          "discountLabel": ""
+        },
+        {
+          "id": "500g-29000",
+          "price": 29000,
+          "weight": 500,
+          "priceLabel": "29,000원",
+          "weightLabel": "500g",
+          "unitPriceLabel": "5,800원/100g",
+          "productUrl": "https://smartstore.naver.com/alegriacoffee/products/13665926552",
+          "originalPriceLabel": "",
+          "discountRate": 0,
+          "discountLabel": ""
+        },
+        {
+          "id": "1kg-55000",
+          "price": 55000,
+          "weight": 1000,
+          "priceLabel": "55,000원",
+          "weightLabel": "1kg",
+          "unitPriceLabel": "5,500원/100g",
+          "productUrl": "https://smartstore.naver.com/alegriacoffee/products/13665926553",
+          "originalPriceLabel": "",
+          "discountRate": 0,
+          "discountLabel": ""
+        }
+      ],
+      "weightLabel": "200g / 500g / 1kg",
+      "priceOptionsComplete": false,
+      "priceOptionsStatus": "partial",
+      "acidityScore": -0.6444444444444444,
+      "acidityScoreSource": "tastingNotes",
+      "groupedProductCount": 3
+    },
+    {
+      "id": "acr알레그리아커피-acr알레그리아커피-디카페인e-a슈가케인마니살레스콜롬비아",
+      "roasterName": "ACR 알레그리아 커피",
+      "productName": "[ACR 알레그리아 커피] 디카페인 E.A 슈가케인 마니살레스 콜롬비아",
+      "origin": "ACR 알레그리아 커피",
+      "process": "",
+      "roastLevel": "확인 필요",
+      "price": 18600,
+      "weight": 200,
+      "score": 79,
+      "tastingNotes": [
+        "시트러스",
+        "라즈베리",
+        "로즈",
+        "초콜릿",
+        "꿀"
+      ],
+      "productUrl": "https://smartstore.naver.com/alegriacoffee/products/13657341621",
+      "storeUrl": "https://smartstore.naver.com/alegriacoffee/category/0621ebc56c404395bb69054ce248a654?cp=1",
+      "imageUrl": "https://shop-phinf.pstatic.net/20261028_89/1793171347673txsEL_JPEG/1316884638980000_1691687228.jpg?type=f500_500_webp",
+      "isSoldOut": false,
+      "isNew": false,
+      "lastCheckedAt": "방금",
+      "checkedMinutesAgo": 9,
+      "tastingNoteEvidence": [
+        {
+          "text": "Citrus",
+          "sourceUrl": "https://shop-phinf.pstatic.net/20261029_66/1793253329265c461A_JPEG/127386130730894507_1423728618.jpg?type=f500_500_webp",
+          "method": "image-model",
+          "group": "Nose",
+          "process": "Sugarcane"
+        },
+        {
+          "text": "Nutty",
+          "sourceUrl": "https://shop-phinf.pstatic.net/20261029_66/1793253329265c461A_JPEG/127386130730894507_1423728618.jpg?type=f500_500_webp",
+          "method": "image-model",
+          "group": "Nose",
+          "process": "Sugarcane"
+        },
+        {
+          "text": "Chocolate",
+          "sourceUrl": "https://shop-phinf.pstatic.net/20261029_66/1793253329265c461A_JPEG/127386130730894507_1423728618.jpg?type=f500_500_webp",
+          "method": "image-model",
+          "group": "Nose",
+          "process": "Sugarcane"
+        },
+        {
+          "text": "Citrus",
+          "sourceUrl": "https://shop-phinf.pstatic.net/20261029_66/1793253329265c461A_JPEG/127386130730894507_1423728618.jpg?type=f500_500_webp",
+          "method": "image-model",
+          "group": "Clean",
+          "process": "Sugarcane"
+        },
+        {
+          "text": "로즈 라즈베리",
+          "sourceUrl": "https://shop-phinf.pstatic.net/20261029_66/1793253329265c461A_JPEG/127386130730894507_1423728618.jpg?type=f500_500_webp",
+          "method": "image-model",
+          "group": "Flavor",
+          "process": "Sugarcane"
+        },
+        {
+          "text": "Nut",
+          "sourceUrl": "https://shop-phinf.pstatic.net/20261028_79/1793171331314QLMdF_JPEG/47845786257910038_1946044616.jpg?type=f500_500_webp",
+          "method": "image-model",
+          "process": "EA Sugarcane"
+        },
+        {
+          "text": "Almond",
+          "sourceUrl": "https://shop-phinf.pstatic.net/20261028_79/1793171331314QLMdF_JPEG/47845786257910038_1946044616.jpg?type=f500_500_webp",
+          "method": "image-model",
+          "process": "EA Sugarcane"
+        },
+        {
+          "text": "Honey",
+          "sourceUrl": "https://shop-phinf.pstatic.net/20261028_79/1793171331314QLMdF_JPEG/47845786257910038_1946044616.jpg?type=f500_500_webp",
+          "method": "image-model",
+          "process": "EA Sugarcane"
+        },
+        {
+          "text": "Chocolate",
+          "sourceUrl": "https://shop-phinf.pstatic.net/20261028_79/1793171331314QLMdF_JPEG/47845786257910038_1946044616.jpg?type=f500_500_webp",
+          "method": "image-model",
+          "process": "EA Sugarcane"
+        },
+        {
+          "text": "citrus",
+          "sourceUrl": "https://shop-phinf.pstatic.net/20261028_89/1793171347673txsEL_JPEG/1316884638980000_1691687228.jpg?type=f500_500_webp",
+          "method": "image-model",
+          "process": "DECAFFEINED E.A SUGARCANE"
+        },
+        {
+          "text": "hazelnut",
+          "sourceUrl": "https://shop-phinf.pstatic.net/20261028_89/1793171347673txsEL_JPEG/1316884638980000_1691687228.jpg?type=f500_500_webp",
+          "method": "image-model",
+          "process": "DECAFFEINED E.A SUGARCANE"
+        },
+        {
+          "text": "honey",
+          "sourceUrl": "https://shop-phinf.pstatic.net/20261028_89/1793171347673txsEL_JPEG/1316884638980000_1691687228.jpg?type=f500_500_webp",
+          "method": "image-model",
+          "process": "DECAFFEINED E.A SUGARCANE"
+        },
+        {
+          "text": "chocolate",
+          "sourceUrl": "https://shop-phinf.pstatic.net/20261028_89/1793171347673txsEL_JPEG/1316884638980000_1691687228.jpg?type=f500_500_webp",
+          "method": "image-model",
+          "process": "DECAFFEINED E.A SUGARCANE"
+        }
+      ],
+      "priceLabel": "18,600원",
+      "unitPriceLabel": "",
+      "priceOptions": [
+        {
+          "id": "200g-18600",
+          "price": 18600,
+          "weight": 200,
+          "priceLabel": "18,600원",
+          "weightLabel": "200g",
+          "unitPriceLabel": "9,300원/100g",
+          "productUrl": "https://smartstore.naver.com/alegriacoffee/products/12661389571",
+          "originalPriceLabel": "",
+          "discountRate": 0,
+          "discountLabel": ""
+        },
+        {
+          "id": "500g-34200",
+          "price": 34200,
+          "weight": 500,
+          "priceLabel": "34,200원",
+          "weightLabel": "500g",
+          "unitPriceLabel": "6,840원/100g",
+          "productUrl": "https://smartstore.naver.com/alegriacoffee/products/13657341620",
+          "originalPriceLabel": "",
+          "discountRate": 0,
+          "discountLabel": ""
+        },
+        {
+          "id": "1kg-50000",
+          "price": 50000,
+          "weight": 1000,
+          "priceLabel": "50,000원",
+          "weightLabel": "1kg",
+          "unitPriceLabel": "5,000원/100g",
+          "productUrl": "https://smartstore.naver.com/alegriacoffee/products/13657341621",
+          "originalPriceLabel": "",
+          "discountRate": 0,
+          "discountLabel": ""
+        }
+      ],
+      "weightLabel": "200g / 500g / 1kg",
+      "priceOptionsComplete": false,
+      "priceOptionsStatus": "partial",
+      "acidityScore": 0.2727272727272727,
+      "acidityScoreSource": "tastingNotes",
+      "groupedProductCount": 3
+    },
+    {
+      "id": "acr알레그리아커피-acr알레그리아커피-구지라로보다모디파이드워시드에티오피아",
+      "roasterName": "ACR 알레그리아 커피",
+      "productName": "[ACR 알레그리아 커피] 구지 라로 보다 모디파이드 워시드 에티오피아",
+      "origin": "ACR 알레그리아 커피",
+      "process": "",
+      "roastLevel": "확인 필요",
+      "price": 28000,
+      "weight": 200,
+      "score": 78,
+      "tastingNotes": [
+        "레몬",
+        "복숭아",
+        "살구",
+        "플로럴",
+        "차"
+      ],
+      "productUrl": "https://smartstore.naver.com/alegriacoffee/products/13900816562",
+      "storeUrl": "https://smartstore.naver.com/alegriacoffee/category/0621ebc56c404395bb69054ce248a654?cp=1",
+      "imageUrl": "https://shop-phinf.pstatic.net/20261127_190/1795750083852kMoP3_JPEG/79560982748310100_1455026947.jpg?type=f500_500_webp",
+      "isSoldOut": false,
+      "isNew": false,
+      "lastCheckedAt": "방금",
+      "checkedMinutesAgo": 10,
+      "tastingNoteEvidence": [
+        {
+          "text": "Floral",
+          "sourceUrl": "https://shop-phinf.pstatic.net/20261127_173/1795747244955llBw0_JPEG/120375088739670138_1502112770.jpg?type=f500_500_webp",
+          "method": "image-model",
+          "process": "Modified Washed"
+        },
+        {
+          "text": "Peach",
+          "sourceUrl": "https://shop-phinf.pstatic.net/20261127_173/1795747244955llBw0_JPEG/120375088739670138_1502112770.jpg?type=f500_500_webp",
+          "method": "image-model",
+          "process": "Modified Washed"
+        },
+        {
+          "text": "Lemon",
+          "sourceUrl": "https://shop-phinf.pstatic.net/20261127_173/1795747244955llBw0_JPEG/120375088739670138_1502112770.jpg?type=f500_500_webp",
+          "method": "image-model",
+          "process": "Modified Washed"
+        },
+        {
+          "text": "Apricot",
+          "sourceUrl": "https://shop-phinf.pstatic.net/20261127_173/1795747244955llBw0_JPEG/120375088739670138_1502112770.jpg?type=f500_500_webp",
+          "method": "image-model",
+          "process": "Modified Washed"
+        },
+        {
+          "text": "Tea",
+          "sourceUrl": "https://shop-phinf.pstatic.net/20261127_173/1795747244955llBw0_JPEG/120375088739670138_1502112770.jpg?type=f500_500_webp",
+          "method": "image-model",
+          "process": "Modified Washed"
+        },
+        {
+          "text": "Floral",
+          "sourceUrl": "https://shop-phinf.pstatic.net/20261127_190/1795750083852kMoP3_JPEG/79560982748310100_1455026947.jpg?type=f500_500_webp",
+          "method": "image-model",
+          "process": "Modified Washed"
+        },
+        {
+          "text": "Peach",
+          "sourceUrl": "https://shop-phinf.pstatic.net/20261127_190/1795750083852kMoP3_JPEG/79560982748310100_1455026947.jpg?type=f500_500_webp",
+          "method": "image-model",
+          "process": "Modified Washed"
+        },
+        {
+          "text": "Lemon",
+          "sourceUrl": "https://shop-phinf.pstatic.net/20261127_190/1795750083852kMoP3_JPEG/79560982748310100_1455026947.jpg?type=f500_500_webp",
+          "method": "image-model",
+          "process": "Modified Washed"
+        },
+        {
+          "text": "Apricot",
+          "sourceUrl": "https://shop-phinf.pstatic.net/20261127_190/1795750083852kMoP3_JPEG/79560982748310100_1455026947.jpg?type=f500_500_webp",
+          "method": "image-model",
+          "process": "Modified Washed"
+        },
+        {
+          "text": "Syrup",
+          "sourceUrl": "https://shop-phinf.pstatic.net/20261127_190/1795750083852kMoP3_JPEG/79560982748310100_1455026947.jpg?type=f500_500_webp",
+          "method": "image-model",
+          "process": "Modified Washed"
+        }
+      ],
+      "priceLabel": "28,000원",
+      "unitPriceLabel": "",
+      "priceOptions": [
+        {
+          "id": "200g-28000",
+          "price": 28000,
+          "weight": 200,
+          "priceLabel": "28,000원",
+          "weightLabel": "200g",
+          "unitPriceLabel": "14,000원/100g",
+          "productUrl": "https://smartstore.naver.com/alegriacoffee/products/11134034076",
+          "originalPriceLabel": "",
+          "discountRate": 0,
+          "discountLabel": ""
+        },
+        {
+          "id": "500g-56000",
+          "price": 56000,
+          "weight": 500,
+          "priceLabel": "56,000원",
+          "weightLabel": "500g",
+          "unitPriceLabel": "11,200원/100g",
+          "productUrl": "https://smartstore.naver.com/alegriacoffee/products/13900816562",
+          "originalPriceLabel": "",
+          "discountRate": 0,
+          "discountLabel": ""
+        }
+      ],
+      "weightLabel": "200g / 500g",
+      "priceOptionsComplete": false,
+      "priceOptionsStatus": "partial",
+      "acidityScore": 0.8181818181818182,
+      "acidityScoreSource": "tastingNotes",
+      "groupedProductCount": 2
+    },
+    {
+      "id": "alegriacoffee-11957104056",
+      "roasterName": "ACR 알레그리아 커피",
+      "productName": "[ACR 알레그리아 커피] [블랙라벨] 벨라 알레한드리아 게이샤 무산소 워시드 콜롬비아 스페셜티 원두 커피",
+      "origin": "ACR 알레그리아 커피",
+      "process": "",
+      "roastLevel": "확인 필요",
+      "price": 33000,
+      "weight": 100,
+      "score": 76,
+      "tastingNotes": [
+        "청포도",
+        "레몬그라스",
+        "자스민"
+      ],
+      "productUrl": "https://smartstore.naver.com/alegriacoffee/products/11957104056",
+      "storeUrl": "https://smartstore.naver.com/alegriacoffee/category/0621ebc56c404395bb69054ce248a654?cp=1",
+      "imageUrl": "https://shop-phinf.pstatic.net/20261110_4/1794294719426qjCb4_JPEG/128427691499128015_459987097.jpg?type=f500_500_webp",
+      "isSoldOut": false,
+      "isNew": false,
+      "lastCheckedAt": "방금",
+      "checkedMinutesAgo": 12,
+      "tastingNoteEvidence": [
+        {
+          "text": "Lemongrass",
+          "sourceUrl": "https://shop-phinf.pstatic.net/20261110_4/1794294719426qjCb4_JPEG/128427691499128015_459987097.jpg?type=f500_500_webp",
+          "method": "image-model",
+          "process": "ANAEROBIC WASHED"
+        },
+        {
+          "text": "Jasmine",
+          "sourceUrl": "https://shop-phinf.pstatic.net/20261110_4/1794294719426qjCb4_JPEG/128427691499128015_459987097.jpg?type=f500_500_webp",
+          "method": "image-model",
+          "process": "ANAEROBIC WASHED"
+        },
+        {
+          "text": "Green Grape",
+          "sourceUrl": "https://shop-phinf.pstatic.net/20261110_4/1794294719426qjCb4_JPEG/128427691499128015_459987097.jpg?type=f500_500_webp",
+          "method": "image-model",
+          "process": "ANAEROBIC WASHED"
+        }
+      ],
+      "acidityScore": 0.7999999999999999,
+      "acidityScoreSource": "tastingNotes"
+    },
+    {
+      "id": "alegriacoffee-10154326609",
+      "roasterName": "ACR 알레그리아 커피",
+      "productName": "[ACR 알레그리아 커피] [블랙라벨] 엘 인헤르또 게이샤 워시드 과테말라 스페셜티 원두 커피",
+      "origin": "ACR 알레그리아 커피",
+      "process": "",
+      "roastLevel": "확인 필요",
+      "price": 50000,
+      "weight": 100,
+      "score": 73,
+      "tastingNotes": [
+        "레몬",
+        "복숭아",
+        "자스민",
+        "베르가못"
+      ],
+      "productUrl": "https://smartstore.naver.com/alegriacoffee/products/10154326609",
+      "storeUrl": "https://smartstore.naver.com/alegriacoffee/category/0621ebc56c404395bb69054ce248a654?cp=1",
+      "imageUrl": "https://shop-phinf.pstatic.net/20261104_284/1793776262721VpCp3_JPEG/48468775732218263_1347189646.jpg?type=f500_500_webp",
+      "isSoldOut": false,
+      "isNew": false,
+      "lastCheckedAt": "방금",
+      "checkedMinutesAgo": 15,
+      "tastingNoteEvidence": [
+        {
+          "text": "Jasmine",
+          "sourceUrl": "https://shop-phinf.pstatic.net/20261104_284/1793776262721VpCp3_JPEG/48468775732218263_1347189646.jpg?type=f500_500_webp",
+          "method": "image-model",
+          "process": "Washed"
+        },
+        {
+          "text": "Peach",
+          "sourceUrl": "https://shop-phinf.pstatic.net/20261104_284/1793776262721VpCp3_JPEG/48468775732218263_1347189646.jpg?type=f500_500_webp",
+          "method": "image-model",
+          "process": "Washed"
+        },
+        {
+          "text": "Bergamot",
+          "sourceUrl": "https://shop-phinf.pstatic.net/20261104_284/1793776262721VpCp3_JPEG/48468775732218263_1347189646.jpg?type=f500_500_webp",
+          "method": "image-model",
+          "process": "Washed"
+        },
+        {
+          "text": "Lemon Candy",
+          "sourceUrl": "https://shop-phinf.pstatic.net/20261104_284/1793776262721VpCp3_JPEG/48468775732218263_1347189646.jpg?type=f500_500_webp",
+          "method": "image-model",
+          "process": "Washed"
+        }
+      ],
+      "acidityScore": 0.7777777777777778,
+      "acidityScoreSource": "tastingNotes"
+    },
+    {
       "id": "michelecoffee-13903411606",
       "roasterName": "미켈레커피",
       "productName": "미켈레커피 시그니처 블렌딩 보르도 블랙 - 안함(원두그대로)",
@@ -10835,890 +11719,6 @@
       "checkedMinutesAgo": 29,
       "tastingNoteEvidence": [],
       "acidityScore": null,
-      "acidityScoreSource": "tastingNotes"
-    },
-    {
-      "id": "acr알레그리아커피-acr알레그리아커피-정글블렌드스페셜티커피원두",
-      "roasterName": "ACR 알레그리아 커피",
-      "productName": "[ACR 알레그리아 커피] 정글 블렌드 스페셜티커피원두",
-      "origin": "ACR 알레그리아 커피",
-      "process": "",
-      "roastLevel": "확인 필요",
-      "price": 17600,
-      "weight": 200,
-      "score": 88,
-      "tastingNotes": [
-        "밀크초콜릿",
-        "헤이즐넛",
-        "피스타치오"
-      ],
-      "productUrl": "https://smartstore.naver.com/alegriacoffee/products/11516434109",
-      "storeUrl": "https://smartstore.naver.com/alegriacoffee/category/1191322a7f7b41aba6bd6daef10888ca?cp=1",
-      "imageUrl": "https://shop-phinf.pstatic.net/20261029_153/1793253030557J1BoA_JPEG/23253483660043531_1296010020.jpg?type=f640_webp",
-      "isSoldOut": false,
-      "isNew": true,
-      "lastCheckedAt": "방금",
-      "checkedMinutesAgo": 0,
-      "tastingNoteEvidence": [
-        {
-          "text": "Hazelnut",
-          "sourceUrl": "https://shop-phinf.pstatic.net/20261029_191/1793253015634B7Pai_JPEG/41890607741846597_596619806.jpg?type=f500_500_webp",
-          "method": "image-model"
-        },
-        {
-          "text": "Pistachio",
-          "sourceUrl": "https://shop-phinf.pstatic.net/20261029_191/1793253015634B7Pai_JPEG/41890607741846597_596619806.jpg?type=f500_500_webp",
-          "method": "image-model"
-        },
-        {
-          "text": "Milk Chocolate",
-          "sourceUrl": "https://shop-phinf.pstatic.net/20261029_191/1793253015634B7Pai_JPEG/41890607741846597_596619806.jpg?type=f500_500_webp",
-          "method": "image-model"
-        },
-        {
-          "text": "Hazelnut",
-          "sourceUrl": "https://shop-phinf.pstatic.net/20261029_113/1793253023145C6lnX_JPEG/7962921920364960_1406211474.jpg?type=f500_500_webp",
-          "method": "image-model"
-        },
-        {
-          "text": "Pistachio",
-          "sourceUrl": "https://shop-phinf.pstatic.net/20261029_113/1793253023145C6lnX_JPEG/7962921920364960_1406211474.jpg?type=f500_500_webp",
-          "method": "image-model"
-        },
-        {
-          "text": "Milk Chocolate",
-          "sourceUrl": "https://shop-phinf.pstatic.net/20261029_113/1793253023145C6lnX_JPEG/7962921920364960_1406211474.jpg?type=f500_500_webp",
-          "method": "image-model"
-        },
-        {
-          "text": "Hazelnuts",
-          "sourceUrl": "https://shop-phinf.pstatic.net/20261029_153/1793253030557J1BoA_JPEG/23253483660043531_1296010020.jpg?type=f640_webp",
-          "method": "image-model",
-          "group": "Jungle Espresso"
-        },
-        {
-          "text": "Pistachio",
-          "sourceUrl": "https://shop-phinf.pstatic.net/20261029_153/1793253030557J1BoA_JPEG/23253483660043531_1296010020.jpg?type=f640_webp",
-          "method": "image-model",
-          "group": "Jungle Espresso"
-        },
-        {
-          "text": "Milk Chocolate",
-          "sourceUrl": "https://shop-phinf.pstatic.net/20261029_153/1793253030557J1BoA_JPEG/23253483660043531_1296010020.jpg?type=f640_webp",
-          "method": "image-model",
-          "group": "Jungle Espresso"
-        }
-      ],
-      "priceOptions": [
-        {
-          "id": "200g-17600",
-          "price": 17600,
-          "weight": 200,
-          "priceLabel": "17,600원",
-          "weightLabel": "200g",
-          "unitPriceLabel": "8,800원/100g",
-          "productUrl": "https://smartstore.naver.com/alegriacoffee/products/5598631969",
-          "originalPriceLabel": "",
-          "discountRate": 0,
-          "discountLabel": ""
-        },
-        {
-          "id": "500g-31900",
-          "price": 31900,
-          "weight": 500,
-          "priceLabel": "31,900원",
-          "weightLabel": "500g",
-          "unitPriceLabel": "6,380원/100g",
-          "productUrl": "https://smartstore.naver.com/alegriacoffee/products/11516434108",
-          "originalPriceLabel": "",
-          "discountRate": 0,
-          "discountLabel": ""
-        },
-        {
-          "id": "1kg-48000",
-          "price": 48000,
-          "weight": 1000,
-          "priceLabel": "48,000원",
-          "weightLabel": "1kg",
-          "unitPriceLabel": "4,800원/100g",
-          "productUrl": "https://smartstore.naver.com/alegriacoffee/products/11516434109",
-          "originalPriceLabel": "",
-          "discountRate": 0,
-          "discountLabel": ""
-        }
-      ],
-      "priceOptionsComplete": true,
-      "priceOptionsStatus": "complete",
-      "weightLabel": "200g / 500g / 1kg",
-      "priceLabel": "17,600원",
-      "unitPriceLabel": "",
-      "acidityScore": -0.7428571428571429,
-      "acidityScoreSource": "tastingNotes",
-      "groupedProductCount": 3
-    },
-    {
-      "id": "acr알레그리아커피-acr알레그리아커피-메리제인블렌드스페셜티커피원두",
-      "roasterName": "ACR 알레그리아 커피",
-      "productName": "[ACR 알레그리아 커피] 메리제인 블렌드 스페셜티 커피 원두",
-      "origin": "ACR 알레그리아 커피",
-      "process": "",
-      "roastLevel": "확인 필요",
-      "price": 19800,
-      "weight": 200,
-      "score": 87,
-      "tastingNotes": [
-        "베리",
-        "자두",
-        "시러피"
-      ],
-      "productUrl": "https://smartstore.naver.com/alegriacoffee/products/12186619851",
-      "storeUrl": "https://smartstore.naver.com/alegriacoffee/category/1191322a7f7b41aba6bd6daef10888ca?cp=1",
-      "imageUrl": "https://shop-phinf.pstatic.net/20261029_10/1793253155764cT2Kh_JPEG/139278998454773805_821314267.jpg?type=f640_webp",
-      "isSoldOut": false,
-      "isNew": true,
-      "lastCheckedAt": "방금",
-      "checkedMinutesAgo": 1,
-      "tastingNoteEvidence": [
-        {
-          "text": "Semi-Like",
-          "sourceUrl": "https://shop-phinf.pstatic.net/20261029_42/1793253167655yhm3b_JPEG/127428392568430343_1700298344.jpg?type=f500_500_webp",
-          "method": "image-model"
-        },
-        {
-          "text": "Plum",
-          "sourceUrl": "https://shop-phinf.pstatic.net/20261029_42/1793253167655yhm3b_JPEG/127428392568430343_1700298344.jpg?type=f500_500_webp",
-          "method": "image-model"
-        },
-        {
-          "text": "Syrupy",
-          "sourceUrl": "https://shop-phinf.pstatic.net/20261029_42/1793253167655yhm3b_JPEG/127428392568430343_1700298344.jpg?type=f500_500_webp",
-          "method": "image-model"
-        },
-        {
-          "text": "Berry-like",
-          "sourceUrl": "https://shop-phinf.pstatic.net/20261029_258/1793253161736cHOXa_JPEG/7963060507855428_641980681.jpg?type=f500_500_webp",
-          "method": "image-model",
-          "group": "Mary Jane"
-        },
-        {
-          "text": "Plum",
-          "sourceUrl": "https://shop-phinf.pstatic.net/20261029_258/1793253161736cHOXa_JPEG/7963060507855428_641980681.jpg?type=f500_500_webp",
-          "method": "image-model",
-          "group": "Mary Jane"
-        },
-        {
-          "text": "Syrupy",
-          "sourceUrl": "https://shop-phinf.pstatic.net/20261029_258/1793253161736cHOXa_JPEG/7963060507855428_641980681.jpg?type=f500_500_webp",
-          "method": "image-model",
-          "group": "Mary Jane"
-        },
-        {
-          "text": "Berry-Like",
-          "sourceUrl": "https://shop-phinf.pstatic.net/20261029_10/1793253155764cT2Kh_JPEG/139278998454773805_821314267.jpg?type=f640_webp",
-          "method": "image-model",
-          "group": "Mary Jane"
-        },
-        {
-          "text": "Plum",
-          "sourceUrl": "https://shop-phinf.pstatic.net/20261029_10/1793253155764cT2Kh_JPEG/139278998454773805_821314267.jpg?type=f640_webp",
-          "method": "image-model",
-          "group": "Mary Jane"
-        },
-        {
-          "text": "Syrupy",
-          "sourceUrl": "https://shop-phinf.pstatic.net/20261029_10/1793253155764cT2Kh_JPEG/139278998454773805_821314267.jpg?type=f640_webp",
-          "method": "image-model",
-          "group": "Mary Jane"
-        }
-      ],
-      "priceOptions": [
-        {
-          "id": "200g-19800",
-          "price": 19800,
-          "weight": 200,
-          "priceLabel": "19,800원",
-          "weightLabel": "200g",
-          "unitPriceLabel": "9,900원/100g",
-          "productUrl": "https://smartstore.naver.com/alegriacoffee/products/12186617445",
-          "originalPriceLabel": "",
-          "discountRate": 0,
-          "discountLabel": ""
-        },
-        {
-          "id": "500g-36300",
-          "price": 36300,
-          "weight": 500,
-          "priceLabel": "36,300원",
-          "weightLabel": "500g",
-          "unitPriceLabel": "7,260원/100g",
-          "productUrl": "https://smartstore.naver.com/alegriacoffee/products/10258011717",
-          "originalPriceLabel": "",
-          "discountRate": 0,
-          "discountLabel": ""
-        },
-        {
-          "id": "1kg-51000",
-          "price": 51000,
-          "weight": 1000,
-          "priceLabel": "51,000원",
-          "weightLabel": "1kg",
-          "unitPriceLabel": "5,100원/100g",
-          "productUrl": "https://smartstore.naver.com/alegriacoffee/products/12186619851",
-          "originalPriceLabel": "",
-          "discountRate": 0,
-          "discountLabel": ""
-        }
-      ],
-      "priceOptionsComplete": true,
-      "priceOptionsStatus": "complete",
-      "weightLabel": "200g / 500g / 1kg",
-      "priceLabel": "19,800원",
-      "unitPriceLabel": "",
-      "acidityScore": 0.5714285714285714,
-      "acidityScoreSource": "tastingNotes",
-      "groupedProductCount": 3
-    },
-    {
-      "id": "alegriacoffee-12146707535",
-      "roasterName": "ACR 알레그리아 커피",
-      "productName": "[ACR 알레그리아 커피] 오아시스(Oasis) 블렌드 스페셜티 원두 커피",
-      "origin": "ACR 알레그리아 커피",
-      "process": "",
-      "roastLevel": "Medium-Light",
-      "price": 23000,
-      "weight": 200,
-      "score": 86,
-      "tastingNotes": [
-        "복숭아",
-        "리치",
-        "차",
-        "꿀"
-      ],
-      "productUrl": "https://smartstore.naver.com/alegriacoffee/products/12146707535",
-      "storeUrl": "https://smartstore.naver.com/alegriacoffee/category/6c867b24231b4e3ab54c61b8bbd4c06c?cp=1",
-      "imageUrl": "https://shop-phinf.pstatic.net/20261116_61/1794807764892fslNb_JPEG/31807032861601736_1532078298.jpg?type=f500_500_webp",
-      "isSoldOut": false,
-      "isNew": false,
-      "lastCheckedAt": "방금",
-      "checkedMinutesAgo": 2,
-      "tastingNoteEvidence": [
-        {
-          "text": "Lychee",
-          "sourceUrl": "https://shop-phinf.pstatic.net/20261116_61/1794807764892fslNb_JPEG/31807032861601736_1532078298.jpg?type=f500_500_webp",
-          "method": "image-model"
-        },
-        {
-          "text": "Sweet honey",
-          "sourceUrl": "https://shop-phinf.pstatic.net/20261116_61/1794807764892fslNb_JPEG/31807032861601736_1532078298.jpg?type=f500_500_webp",
-          "method": "image-model"
-        },
-        {
-          "text": "White peach",
-          "sourceUrl": "https://shop-phinf.pstatic.net/20261116_61/1794807764892fslNb_JPEG/31807032861601736_1532078298.jpg?type=f500_500_webp",
-          "method": "image-model"
-        },
-        {
-          "text": "Tea-like",
-          "sourceUrl": "https://shop-phinf.pstatic.net/20261116_61/1794807764892fslNb_JPEG/31807032861601736_1532078298.jpg?type=f500_500_webp",
-          "method": "image-model"
-        }
-      ],
-      "priceOptions": [
-        {
-          "id": "200g-23000",
-          "price": 23000,
-          "weight": 200,
-          "weightLabel": "200g",
-          "productUrl": "https://smartstore.naver.com/alegriacoffee/products/12146707535",
-          "priceLabel": "23,000원",
-          "originalPriceLabel": "",
-          "unitPriceLabel": "11,500원/100g",
-          "discountRate": 0,
-          "discountLabel": ""
-        }
-      ],
-      "priceOptionsComplete": true,
-      "priceOptionsStatus": "complete",
-      "weightLabel": "200g",
-      "unitPriceLabel": "",
-      "acidityScore": 0.5244444444444444,
-      "acidityScoreSource": "tastingNotes"
-    },
-    {
-      "id": "alegriacoffee-11201966162",
-      "roasterName": "ACR 알레그리아 커피",
-      "productName": "[ACR 알레그리아 커피] 2026 크리스마스 블렌드 스페셜티 원두",
-      "origin": "ACR 알레그리아 커피",
-      "process": "",
-      "roastLevel": "Medium-Light",
-      "price": 25000,
-      "weight": 200,
-      "score": 85,
-      "tastingNotes": [
-        "오렌지",
-        "라즈베리",
-        "홍차",
-        "꿀",
-        "코코넛"
-      ],
-      "productUrl": "https://smartstore.naver.com/alegriacoffee/products/11201966162",
-      "storeUrl": "https://smartstore.naver.com/alegriacoffee/category/6c867b24231b4e3ab54c61b8bbd4c06c?cp=1",
-      "imageUrl": "https://shop-phinf.pstatic.net/20261127_264/1795750651281IyPPp_JPEG/58562122399916763_1611504157.jpg?type=f500_500_webp",
-      "isSoldOut": false,
-      "isNew": false,
-      "lastCheckedAt": "방금",
-      "checkedMinutesAgo": 3,
-      "tastingNoteEvidence": [
-        {
-          "text": "Orange",
-          "sourceUrl": "https://shop-phinf.pstatic.net/20261127_264/1795750651281IyPPp_JPEG/58562122399916763_1611504157.jpg?type=f500_500_webp",
-          "method": "image-model",
-          "group": "Christmas Blend"
-        },
-        {
-          "text": "Coconut",
-          "sourceUrl": "https://shop-phinf.pstatic.net/20261127_264/1795750651281IyPPp_JPEG/58562122399916763_1611504157.jpg?type=f500_500_webp",
-          "method": "image-model",
-          "group": "Christmas Blend"
-        },
-        {
-          "text": "Raspberry",
-          "sourceUrl": "https://shop-phinf.pstatic.net/20261127_264/1795750651281IyPPp_JPEG/58562122399916763_1611504157.jpg?type=f500_500_webp",
-          "method": "image-model",
-          "group": "Christmas Blend"
-        },
-        {
-          "text": "Honey",
-          "sourceUrl": "https://shop-phinf.pstatic.net/20261127_264/1795750651281IyPPp_JPEG/58562122399916763_1611504157.jpg?type=f500_500_webp",
-          "method": "image-model",
-          "group": "Christmas Blend"
-        },
-        {
-          "text": "Black Tea",
-          "sourceUrl": "https://shop-phinf.pstatic.net/20261127_264/1795750651281IyPPp_JPEG/58562122399916763_1611504157.jpg?type=f500_500_webp",
-          "method": "image-model",
-          "group": "Christmas Blend"
-        }
-      ],
-      "priceOptions": [
-        {
-          "id": "200g-25000",
-          "price": 25000,
-          "weight": 200,
-          "weightLabel": "200g",
-          "productUrl": "https://smartstore.naver.com/alegriacoffee/products/11201966162",
-          "priceLabel": "25,000원",
-          "originalPriceLabel": "",
-          "unitPriceLabel": "12,500원/100g",
-          "discountRate": 0,
-          "discountLabel": ""
-        }
-      ],
-      "priceOptionsComplete": true,
-      "priceOptionsStatus": "complete",
-      "weightLabel": "200g",
-      "unitPriceLabel": "",
-      "acidityScore": 0.3090909090909091,
-      "acidityScoreSource": "tastingNotes"
-    },
-    {
-      "id": "acr알레그리아커피-acr알레그리아커피-파젠다몬테알토내추럴브라질스페셜티원두",
-      "roasterName": "ACR 알레그리아 커피",
-      "productName": "[ACR 알레그리아 커피] 파젠다 몬테알토 내추럴 브라질 스페셜티 원두",
-      "origin": "ACR 알레그리아 커피",
-      "process": "",
-      "roastLevel": "확인 필요",
-      "price": 16000,
-      "weight": 200,
-      "score": 80,
-      "tastingNotes": [
-        "밀크초콜릿",
-        "브라운슈가",
-        "구운향",
-        "땅콩"
-      ],
-      "productUrl": "https://smartstore.naver.com/alegriacoffee/products/13665926553",
-      "storeUrl": "https://smartstore.naver.com/alegriacoffee/category/1191322a7f7b41aba6bd6daef10888ca?cp=1",
-      "imageUrl": "https://shop-phinf.pstatic.net/20261028_174/1793170671770p0iT5_JPEG/20039877584050442_1481537705.jpg?type=f640_webp",
-      "isSoldOut": false,
-      "isNew": false,
-      "lastCheckedAt": "방금",
-      "checkedMinutesAgo": 8,
-      "tastingNoteEvidence": [
-        {
-          "text": "Roasted Peanut",
-          "sourceUrl": "https://shop-phinf.pstatic.net/20261028_262/1793170614114vsPJV_JPEG/35783831006298145_1124202283.jpg?type=f500_500_webp",
-          "method": "image-model",
-          "process": "Natural"
-        },
-        {
-          "text": "Brown Sugar",
-          "sourceUrl": "https://shop-phinf.pstatic.net/20261028_262/1793170614114vsPJV_JPEG/35783831006298145_1124202283.jpg?type=f500_500_webp",
-          "method": "image-model",
-          "process": "Natural"
-        },
-        {
-          "text": "Milk Chocolate",
-          "sourceUrl": "https://shop-phinf.pstatic.net/20261028_262/1793170614114vsPJV_JPEG/35783831006298145_1124202283.jpg?type=f500_500_webp",
-          "method": "image-model",
-          "process": "Natural"
-        },
-        {
-          "text": "Roasted Peanut",
-          "sourceUrl": "https://shop-phinf.pstatic.net/20261028_33/1793170653007iRaRx_JPEG/11380071819165294_710593069.jpg?type=f500_500_webp",
-          "method": "image-model",
-          "process": "Natural"
-        },
-        {
-          "text": "Brown Sugar",
-          "sourceUrl": "https://shop-phinf.pstatic.net/20261028_33/1793170653007iRaRx_JPEG/11380071819165294_710593069.jpg?type=f500_500_webp",
-          "method": "image-model",
-          "process": "Natural"
-        },
-        {
-          "text": "Milk Chocolate",
-          "sourceUrl": "https://shop-phinf.pstatic.net/20261028_33/1793170653007iRaRx_JPEG/11380071819165294_710593069.jpg?type=f500_500_webp",
-          "method": "image-model",
-          "process": "Natural"
-        },
-        {
-          "text": "roasted peanut",
-          "sourceUrl": "https://shop-phinf.pstatic.net/20261028_174/1793170671770p0iT5_JPEG/20039877584050442_1481537705.jpg?type=f640_webp",
-          "method": "image-model",
-          "process": "NATURAL"
-        },
-        {
-          "text": "brown sugar",
-          "sourceUrl": "https://shop-phinf.pstatic.net/20261028_174/1793170671770p0iT5_JPEG/20039877584050442_1481537705.jpg?type=f640_webp",
-          "method": "image-model",
-          "process": "NATURAL"
-        },
-        {
-          "text": "milk chocolate",
-          "sourceUrl": "https://shop-phinf.pstatic.net/20261028_174/1793170671770p0iT5_JPEG/20039877584050442_1481537705.jpg?type=f640_webp",
-          "method": "image-model",
-          "process": "NATURAL"
-        }
-      ],
-      "priceLabel": "16,000원",
-      "unitPriceLabel": "",
-      "priceOptions": [
-        {
-          "id": "200g-16000",
-          "price": 16000,
-          "weight": 200,
-          "priceLabel": "16,000원",
-          "weightLabel": "200g",
-          "unitPriceLabel": "8,000원/100g",
-          "productUrl": "https://smartstore.naver.com/alegriacoffee/products/5598630495",
-          "originalPriceLabel": "",
-          "discountRate": 0,
-          "discountLabel": ""
-        },
-        {
-          "id": "500g-29000",
-          "price": 29000,
-          "weight": 500,
-          "priceLabel": "29,000원",
-          "weightLabel": "500g",
-          "unitPriceLabel": "5,800원/100g",
-          "productUrl": "https://smartstore.naver.com/alegriacoffee/products/13665926552",
-          "originalPriceLabel": "",
-          "discountRate": 0,
-          "discountLabel": ""
-        },
-        {
-          "id": "1kg-55000",
-          "price": 55000,
-          "weight": 1000,
-          "priceLabel": "55,000원",
-          "weightLabel": "1kg",
-          "unitPriceLabel": "5,500원/100g",
-          "productUrl": "https://smartstore.naver.com/alegriacoffee/products/13665926553",
-          "originalPriceLabel": "",
-          "discountRate": 0,
-          "discountLabel": ""
-        }
-      ],
-      "weightLabel": "200g / 500g / 1kg",
-      "priceOptionsComplete": false,
-      "priceOptionsStatus": "partial",
-      "acidityScore": -0.6444444444444444,
-      "acidityScoreSource": "tastingNotes",
-      "groupedProductCount": 3
-    },
-    {
-      "id": "acr알레그리아커피-acr알레그리아커피-디카페인e-a슈가케인마니살레스콜롬비아",
-      "roasterName": "ACR 알레그리아 커피",
-      "productName": "[ACR 알레그리아 커피] 디카페인 E.A 슈가케인 마니살레스 콜롬비아",
-      "origin": "ACR 알레그리아 커피",
-      "process": "",
-      "roastLevel": "확인 필요",
-      "price": 18600,
-      "weight": 200,
-      "score": 79,
-      "tastingNotes": [
-        "시트러스",
-        "라즈베리",
-        "로즈",
-        "초콜릿",
-        "꿀"
-      ],
-      "productUrl": "https://smartstore.naver.com/alegriacoffee/products/13657341621",
-      "storeUrl": "https://smartstore.naver.com/alegriacoffee/category/0621ebc56c404395bb69054ce248a654?cp=1",
-      "imageUrl": "https://shop-phinf.pstatic.net/20261028_89/1793171347673txsEL_JPEG/1316884638980000_1691687228.jpg?type=f500_500_webp",
-      "isSoldOut": false,
-      "isNew": false,
-      "lastCheckedAt": "방금",
-      "checkedMinutesAgo": 9,
-      "tastingNoteEvidence": [
-        {
-          "text": "Citrus",
-          "sourceUrl": "https://shop-phinf.pstatic.net/20261029_66/1793253329265c461A_JPEG/127386130730894507_1423728618.jpg?type=f500_500_webp",
-          "method": "image-model",
-          "group": "Nose",
-          "process": "Sugarcane"
-        },
-        {
-          "text": "Nutty",
-          "sourceUrl": "https://shop-phinf.pstatic.net/20261029_66/1793253329265c461A_JPEG/127386130730894507_1423728618.jpg?type=f500_500_webp",
-          "method": "image-model",
-          "group": "Nose",
-          "process": "Sugarcane"
-        },
-        {
-          "text": "Chocolate",
-          "sourceUrl": "https://shop-phinf.pstatic.net/20261029_66/1793253329265c461A_JPEG/127386130730894507_1423728618.jpg?type=f500_500_webp",
-          "method": "image-model",
-          "group": "Nose",
-          "process": "Sugarcane"
-        },
-        {
-          "text": "Citrus",
-          "sourceUrl": "https://shop-phinf.pstatic.net/20261029_66/1793253329265c461A_JPEG/127386130730894507_1423728618.jpg?type=f500_500_webp",
-          "method": "image-model",
-          "group": "Clean",
-          "process": "Sugarcane"
-        },
-        {
-          "text": "로즈 라즈베리",
-          "sourceUrl": "https://shop-phinf.pstatic.net/20261029_66/1793253329265c461A_JPEG/127386130730894507_1423728618.jpg?type=f500_500_webp",
-          "method": "image-model",
-          "group": "Flavor",
-          "process": "Sugarcane"
-        },
-        {
-          "text": "Nut",
-          "sourceUrl": "https://shop-phinf.pstatic.net/20261028_79/1793171331314QLMdF_JPEG/47845786257910038_1946044616.jpg?type=f500_500_webp",
-          "method": "image-model",
-          "process": "EA Sugarcane"
-        },
-        {
-          "text": "Almond",
-          "sourceUrl": "https://shop-phinf.pstatic.net/20261028_79/1793171331314QLMdF_JPEG/47845786257910038_1946044616.jpg?type=f500_500_webp",
-          "method": "image-model",
-          "process": "EA Sugarcane"
-        },
-        {
-          "text": "Honey",
-          "sourceUrl": "https://shop-phinf.pstatic.net/20261028_79/1793171331314QLMdF_JPEG/47845786257910038_1946044616.jpg?type=f500_500_webp",
-          "method": "image-model",
-          "process": "EA Sugarcane"
-        },
-        {
-          "text": "Chocolate",
-          "sourceUrl": "https://shop-phinf.pstatic.net/20261028_79/1793171331314QLMdF_JPEG/47845786257910038_1946044616.jpg?type=f500_500_webp",
-          "method": "image-model",
-          "process": "EA Sugarcane"
-        },
-        {
-          "text": "citrus",
-          "sourceUrl": "https://shop-phinf.pstatic.net/20261028_89/1793171347673txsEL_JPEG/1316884638980000_1691687228.jpg?type=f500_500_webp",
-          "method": "image-model",
-          "process": "DECAFFEINED E.A SUGARCANE"
-        },
-        {
-          "text": "hazelnut",
-          "sourceUrl": "https://shop-phinf.pstatic.net/20261028_89/1793171347673txsEL_JPEG/1316884638980000_1691687228.jpg?type=f500_500_webp",
-          "method": "image-model",
-          "process": "DECAFFEINED E.A SUGARCANE"
-        },
-        {
-          "text": "honey",
-          "sourceUrl": "https://shop-phinf.pstatic.net/20261028_89/1793171347673txsEL_JPEG/1316884638980000_1691687228.jpg?type=f500_500_webp",
-          "method": "image-model",
-          "process": "DECAFFEINED E.A SUGARCANE"
-        },
-        {
-          "text": "chocolate",
-          "sourceUrl": "https://shop-phinf.pstatic.net/20261028_89/1793171347673txsEL_JPEG/1316884638980000_1691687228.jpg?type=f500_500_webp",
-          "method": "image-model",
-          "process": "DECAFFEINED E.A SUGARCANE"
-        }
-      ],
-      "priceLabel": "18,600원",
-      "unitPriceLabel": "",
-      "priceOptions": [
-        {
-          "id": "200g-18600",
-          "price": 18600,
-          "weight": 200,
-          "priceLabel": "18,600원",
-          "weightLabel": "200g",
-          "unitPriceLabel": "9,300원/100g",
-          "productUrl": "https://smartstore.naver.com/alegriacoffee/products/12661389571",
-          "originalPriceLabel": "",
-          "discountRate": 0,
-          "discountLabel": ""
-        },
-        {
-          "id": "500g-34200",
-          "price": 34200,
-          "weight": 500,
-          "priceLabel": "34,200원",
-          "weightLabel": "500g",
-          "unitPriceLabel": "6,840원/100g",
-          "productUrl": "https://smartstore.naver.com/alegriacoffee/products/13657341620",
-          "originalPriceLabel": "",
-          "discountRate": 0,
-          "discountLabel": ""
-        },
-        {
-          "id": "1kg-50000",
-          "price": 50000,
-          "weight": 1000,
-          "priceLabel": "50,000원",
-          "weightLabel": "1kg",
-          "unitPriceLabel": "5,000원/100g",
-          "productUrl": "https://smartstore.naver.com/alegriacoffee/products/13657341621",
-          "originalPriceLabel": "",
-          "discountRate": 0,
-          "discountLabel": ""
-        }
-      ],
-      "weightLabel": "200g / 500g / 1kg",
-      "priceOptionsComplete": false,
-      "priceOptionsStatus": "partial",
-      "acidityScore": 0.2727272727272727,
-      "acidityScoreSource": "tastingNotes",
-      "groupedProductCount": 3
-    },
-    {
-      "id": "acr알레그리아커피-acr알레그리아커피-구지라로보다모디파이드워시드에티오피아",
-      "roasterName": "ACR 알레그리아 커피",
-      "productName": "[ACR 알레그리아 커피] 구지 라로 보다 모디파이드 워시드 에티오피아",
-      "origin": "ACR 알레그리아 커피",
-      "process": "",
-      "roastLevel": "확인 필요",
-      "price": 28000,
-      "weight": 200,
-      "score": 78,
-      "tastingNotes": [
-        "레몬",
-        "복숭아",
-        "살구",
-        "플로럴",
-        "차"
-      ],
-      "productUrl": "https://smartstore.naver.com/alegriacoffee/products/13900816562",
-      "storeUrl": "https://smartstore.naver.com/alegriacoffee/category/0621ebc56c404395bb69054ce248a654?cp=1",
-      "imageUrl": "https://shop-phinf.pstatic.net/20261127_190/1795750083852kMoP3_JPEG/79560982748310100_1455026947.jpg?type=f500_500_webp",
-      "isSoldOut": false,
-      "isNew": false,
-      "lastCheckedAt": "방금",
-      "checkedMinutesAgo": 10,
-      "tastingNoteEvidence": [
-        {
-          "text": "Floral",
-          "sourceUrl": "https://shop-phinf.pstatic.net/20261127_173/1795747244955llBw0_JPEG/120375088739670138_1502112770.jpg?type=f500_500_webp",
-          "method": "image-model",
-          "process": "Modified Washed"
-        },
-        {
-          "text": "Peach",
-          "sourceUrl": "https://shop-phinf.pstatic.net/20261127_173/1795747244955llBw0_JPEG/120375088739670138_1502112770.jpg?type=f500_500_webp",
-          "method": "image-model",
-          "process": "Modified Washed"
-        },
-        {
-          "text": "Lemon",
-          "sourceUrl": "https://shop-phinf.pstatic.net/20261127_173/1795747244955llBw0_JPEG/120375088739670138_1502112770.jpg?type=f500_500_webp",
-          "method": "image-model",
-          "process": "Modified Washed"
-        },
-        {
-          "text": "Apricot",
-          "sourceUrl": "https://shop-phinf.pstatic.net/20261127_173/1795747244955llBw0_JPEG/120375088739670138_1502112770.jpg?type=f500_500_webp",
-          "method": "image-model",
-          "process": "Modified Washed"
-        },
-        {
-          "text": "Tea",
-          "sourceUrl": "https://shop-phinf.pstatic.net/20261127_173/1795747244955llBw0_JPEG/120375088739670138_1502112770.jpg?type=f500_500_webp",
-          "method": "image-model",
-          "process": "Modified Washed"
-        },
-        {
-          "text": "Floral",
-          "sourceUrl": "https://shop-phinf.pstatic.net/20261127_190/1795750083852kMoP3_JPEG/79560982748310100_1455026947.jpg?type=f500_500_webp",
-          "method": "image-model",
-          "process": "Modified Washed"
-        },
-        {
-          "text": "Peach",
-          "sourceUrl": "https://shop-phinf.pstatic.net/20261127_190/1795750083852kMoP3_JPEG/79560982748310100_1455026947.jpg?type=f500_500_webp",
-          "method": "image-model",
-          "process": "Modified Washed"
-        },
-        {
-          "text": "Lemon",
-          "sourceUrl": "https://shop-phinf.pstatic.net/20261127_190/1795750083852kMoP3_JPEG/79560982748310100_1455026947.jpg?type=f500_500_webp",
-          "method": "image-model",
-          "process": "Modified Washed"
-        },
-        {
-          "text": "Apricot",
-          "sourceUrl": "https://shop-phinf.pstatic.net/20261127_190/1795750083852kMoP3_JPEG/79560982748310100_1455026947.jpg?type=f500_500_webp",
-          "method": "image-model",
-          "process": "Modified Washed"
-        },
-        {
-          "text": "Syrup",
-          "sourceUrl": "https://shop-phinf.pstatic.net/20261127_190/1795750083852kMoP3_JPEG/79560982748310100_1455026947.jpg?type=f500_500_webp",
-          "method": "image-model",
-          "process": "Modified Washed"
-        }
-      ],
-      "priceLabel": "28,000원",
-      "unitPriceLabel": "",
-      "priceOptions": [
-        {
-          "id": "200g-28000",
-          "price": 28000,
-          "weight": 200,
-          "priceLabel": "28,000원",
-          "weightLabel": "200g",
-          "unitPriceLabel": "14,000원/100g",
-          "productUrl": "https://smartstore.naver.com/alegriacoffee/products/11134034076",
-          "originalPriceLabel": "",
-          "discountRate": 0,
-          "discountLabel": ""
-        },
-        {
-          "id": "500g-56000",
-          "price": 56000,
-          "weight": 500,
-          "priceLabel": "56,000원",
-          "weightLabel": "500g",
-          "unitPriceLabel": "11,200원/100g",
-          "productUrl": "https://smartstore.naver.com/alegriacoffee/products/13900816562",
-          "originalPriceLabel": "",
-          "discountRate": 0,
-          "discountLabel": ""
-        }
-      ],
-      "weightLabel": "200g / 500g",
-      "priceOptionsComplete": false,
-      "priceOptionsStatus": "partial",
-      "acidityScore": 0.8181818181818182,
-      "acidityScoreSource": "tastingNotes",
-      "groupedProductCount": 2
-    },
-    {
-      "id": "alegriacoffee-11957104056",
-      "roasterName": "ACR 알레그리아 커피",
-      "productName": "[ACR 알레그리아 커피] [블랙라벨] 벨라 알레한드리아 게이샤 무산소 워시드 콜롬비아 스페셜티 원두 커피",
-      "origin": "ACR 알레그리아 커피",
-      "process": "",
-      "roastLevel": "확인 필요",
-      "price": 33000,
-      "weight": 100,
-      "score": 76,
-      "tastingNotes": [
-        "청포도",
-        "레몬그라스",
-        "자스민"
-      ],
-      "productUrl": "https://smartstore.naver.com/alegriacoffee/products/11957104056",
-      "storeUrl": "https://smartstore.naver.com/alegriacoffee/category/0621ebc56c404395bb69054ce248a654?cp=1",
-      "imageUrl": "https://shop-phinf.pstatic.net/20261110_4/1794294719426qjCb4_JPEG/128427691499128015_459987097.jpg?type=f500_500_webp",
-      "isSoldOut": false,
-      "isNew": false,
-      "lastCheckedAt": "방금",
-      "checkedMinutesAgo": 12,
-      "tastingNoteEvidence": [
-        {
-          "text": "Lemongrass",
-          "sourceUrl": "https://shop-phinf.pstatic.net/20261110_4/1794294719426qjCb4_JPEG/128427691499128015_459987097.jpg?type=f500_500_webp",
-          "method": "image-model",
-          "process": "ANAEROBIC WASHED"
-        },
-        {
-          "text": "Jasmine",
-          "sourceUrl": "https://shop-phinf.pstatic.net/20261110_4/1794294719426qjCb4_JPEG/128427691499128015_459987097.jpg?type=f500_500_webp",
-          "method": "image-model",
-          "process": "ANAEROBIC WASHED"
-        },
-        {
-          "text": "Green Grape",
-          "sourceUrl": "https://shop-phinf.pstatic.net/20261110_4/1794294719426qjCb4_JPEG/128427691499128015_459987097.jpg?type=f500_500_webp",
-          "method": "image-model",
-          "process": "ANAEROBIC WASHED"
-        }
-      ],
-      "acidityScore": 0.7999999999999999,
-      "acidityScoreSource": "tastingNotes"
-    },
-    {
-      "id": "alegriacoffee-10154326609",
-      "roasterName": "ACR 알레그리아 커피",
-      "productName": "[ACR 알레그리아 커피] [블랙라벨] 엘 인헤르또 게이샤 워시드 과테말라 스페셜티 원두 커피",
-      "origin": "ACR 알레그리아 커피",
-      "process": "",
-      "roastLevel": "확인 필요",
-      "price": 50000,
-      "weight": 100,
-      "score": 73,
-      "tastingNotes": [
-        "레몬",
-        "복숭아",
-        "자스민",
-        "베르가못"
-      ],
-      "productUrl": "https://smartstore.naver.com/alegriacoffee/products/10154326609",
-      "storeUrl": "https://smartstore.naver.com/alegriacoffee/category/0621ebc56c404395bb69054ce248a654?cp=1",
-      "imageUrl": "https://shop-phinf.pstatic.net/20261104_284/1793776262721VpCp3_JPEG/48468775732218263_1347189646.jpg?type=f500_500_webp",
-      "isSoldOut": false,
-      "isNew": false,
-      "lastCheckedAt": "방금",
-      "checkedMinutesAgo": 15,
-      "tastingNoteEvidence": [
-        {
-          "text": "Jasmine",
-          "sourceUrl": "https://shop-phinf.pstatic.net/20261104_284/1793776262721VpCp3_JPEG/48468775732218263_1347189646.jpg?type=f500_500_webp",
-          "method": "image-model",
-          "process": "Washed"
-        },
-        {
-          "text": "Peach",
-          "sourceUrl": "https://shop-phinf.pstatic.net/20261104_284/1793776262721VpCp3_JPEG/48468775732218263_1347189646.jpg?type=f500_500_webp",
-          "method": "image-model",
-          "process": "Washed"
-        },
-        {
-          "text": "Bergamot",
-          "sourceUrl": "https://shop-phinf.pstatic.net/20261104_284/1793776262721VpCp3_JPEG/48468775732218263_1347189646.jpg?type=f500_500_webp",
-          "method": "image-model",
-          "process": "Washed"
-        },
-        {
-          "text": "Lemon Candy",
-          "sourceUrl": "https://shop-phinf.pstatic.net/20261104_284/1793776262721VpCp3_JPEG/48468775732218263_1347189646.jpg?type=f500_500_webp",
-          "method": "image-model",
-          "process": "Washed"
-        }
-      ],
-      "acidityScore": 0.7777777777777778,
       "acidityScoreSource": "tastingNotes"
     },
     {
@@ -15966,6 +15966,1130 @@
       "acidityScoreSource": "tastingNotes"
     },
     {
+      "id": "toch-6650495962",
+      "roasterName": "토치 커피",
+      "productName": "블렌드 3종 원두선택",
+      "origin": "토치 커피",
+      "process": "",
+      "roastLevel": "확인 필요",
+      "price": 12000,
+      "weight": 200,
+      "score": 88,
+      "tastingNotes": [
+        "베리",
+        "다크초콜릿",
+        "밀크초콜릿",
+        "브라운슈가",
+        "견과류"
+      ],
+      "productUrl": "https://smartstore.naver.com/toch/products/6650495962",
+      "storeUrl": "https://smartstore.naver.com/toch/category/046e927a14bc47dcbeb6c41524ff8bb4?cp=1",
+      "imageUrl": "https://shop-phinf.pstatic.net/20260716_67/17841850913700kXx1_JPEG/118317918448735429_1806523458.jpg?type=f750_974",
+      "isSoldOut": false,
+      "isNew": true,
+      "lastCheckedAt": "방금",
+      "checkedMinutesAgo": 0,
+      "tastingNoteEvidence": [
+        {
+          "text": "Berry and Nut",
+          "sourceUrl": "https://shop-phinf.pstatic.net/20260716_67/17841850913700kXx1_JPEG/118317918448735429_1806523458.jpg?type=f750_974",
+          "method": "image-model",
+          "group": "GLAM."
+        },
+        {
+          "text": "Sweet and well-balanced coffee with a clean and pleasant aftertaste",
+          "sourceUrl": "https://shop-phinf.pstatic.net/20260716_67/17841850913700kXx1_JPEG/118317918448735429_1806523458.jpg?type=f750_974",
+          "method": "image-model",
+          "group": "SWEET."
+        },
+        {
+          "text": "Nutty",
+          "sourceUrl": "https://shop-phinf.pstatic.net/20260716_67/17841850913700kXx1_JPEG/118317918448735429_1806523458.jpg?type=f750_974",
+          "method": "image-model",
+          "group": "SWEET."
+        },
+        {
+          "text": "Brown Sugar",
+          "sourceUrl": "https://shop-phinf.pstatic.net/20260716_67/17841850913700kXx1_JPEG/118317918448735429_1806523458.jpg?type=f750_974",
+          "method": "image-model",
+          "group": "SWEET."
+        },
+        {
+          "text": "Milk Chocolate",
+          "sourceUrl": "https://shop-phinf.pstatic.net/20260716_67/17841850913700kXx1_JPEG/118317918448735429_1806523458.jpg?type=f750_974",
+          "method": "image-model",
+          "group": "SWEET."
+        },
+        {
+          "text": "A Sophisticated Blend Crafted for the Best Morning Cup of Coffee",
+          "sourceUrl": "https://shop-phinf.pstatic.net/20260716_67/17841850913700kXx1_JPEG/118317918448735429_1806523458.jpg?type=f750_974",
+          "method": "image-model",
+          "group": "BLACK & MORE"
+        },
+        {
+          "text": "Mellow",
+          "sourceUrl": "https://shop-phinf.pstatic.net/20260716_67/17841850913700kXx1_JPEG/118317918448735429_1806523458.jpg?type=f750_974",
+          "method": "image-model",
+          "group": "BLACK & MORE"
+        },
+        {
+          "text": "Roasted Almond",
+          "sourceUrl": "https://shop-phinf.pstatic.net/20260716_67/17841850913700kXx1_JPEG/118317918448735429_1806523458.jpg?type=f750_974",
+          "method": "image-model",
+          "group": "BLACK & MORE"
+        },
+        {
+          "text": "Dark Chocolate",
+          "sourceUrl": "https://shop-phinf.pstatic.net/20260716_67/17841850913700kXx1_JPEG/118317918448735429_1806523458.jpg?type=f750_974",
+          "method": "image-model",
+          "group": "BLACK & MORE"
+        }
+      ],
+      "priceOptions": [
+        {
+          "id": "200g-12000",
+          "price": 12000,
+          "weight": 200,
+          "weightLabel": "200g",
+          "productUrl": "https://smartstore.naver.com/toch/products/6650495962",
+          "priceLabel": "12,000원",
+          "originalPriceLabel": "",
+          "unitPriceLabel": "6,000원/100g",
+          "discountRate": 0,
+          "discountLabel": ""
+        }
+      ],
+      "priceOptionsComplete": true,
+      "priceOptionsStatus": "complete",
+      "weightLabel": "200g",
+      "unitPriceLabel": "",
+      "acidityScore": -0.3272727272727272,
+      "acidityScoreSource": "tastingNotes"
+    },
+    {
+      "id": "toch-10130617351",
+      "roasterName": "토치 커피",
+      "productName": "(토치커피) 글램 앤 모어 블렌드 ( 요청불가)",
+      "origin": "토치 커피",
+      "process": "",
+      "roastLevel": "확인 필요",
+      "price": 42000,
+      "weight": 1000,
+      "score": 87,
+      "tastingNotes": [
+        "블루베리",
+        "포도",
+        "쥬시",
+        "크랜베리",
+        "석류"
+      ],
+      "productUrl": "https://smartstore.naver.com/toch/products/10130617351",
+      "storeUrl": "https://smartstore.naver.com/toch/category/046e927a14bc47dcbeb6c41524ff8bb4?cp=1",
+      "imageUrl": "https://shop-phinf.pstatic.net/20250204_59/1738638911967jEaHi_JPEG/20000600759360460_1959952668.jpg?type=f750_974",
+      "isSoldOut": false,
+      "isNew": true,
+      "lastCheckedAt": "방금",
+      "checkedMinutesAgo": 1,
+      "priceOptions": [
+        {
+          "id": "1kg-42000",
+          "price": 42000,
+          "originalPrice": 70000,
+          "weight": 1000,
+          "weightLabel": "1kg",
+          "productUrl": "https://smartstore.naver.com/toch/products/10130617351",
+          "priceLabel": "42,000원",
+          "originalPriceLabel": "70,000원",
+          "unitPriceLabel": "4,200원/100g",
+          "discountRate": 0.4,
+          "discountLabel": "40% 할인"
+        }
+      ],
+      "priceOptionsComplete": true,
+      "priceOptionsStatus": "complete",
+      "weightLabel": "1kg",
+      "tastingNoteEvidence": [
+        {
+          "text": "BLUEBERRY",
+          "sourceUrl": "https://shop-phinf.pstatic.net/20260604_204/1780551146090qCUKb_JPEG/%EC%83%81%EC%84%B8_%EA%B8%80%EB%9E%A8.jpg?type=w848",
+          "method": "image-model",
+          "process": "WASHED, NATURAL"
+        },
+        {
+          "text": "GRAPE",
+          "sourceUrl": "https://shop-phinf.pstatic.net/20260604_204/1780551146090qCUKb_JPEG/%EC%83%81%EC%84%B8_%EA%B8%80%EB%9E%A8.jpg?type=w848",
+          "method": "image-model",
+          "process": "WASHED, NATURAL"
+        },
+        {
+          "text": "POMEGRANATE",
+          "sourceUrl": "https://shop-phinf.pstatic.net/20260604_204/1780551146090qCUKb_JPEG/%EC%83%81%EC%84%B8_%EA%B8%80%EB%9E%A8.jpg?type=w848",
+          "method": "image-model",
+          "process": "WASHED, NATURAL"
+        },
+        {
+          "text": "CRANBERRY",
+          "sourceUrl": "https://shop-phinf.pstatic.net/20260604_204/1780551146090qCUKb_JPEG/%EC%83%81%EC%84%B8_%EA%B8%80%EB%9E%A8.jpg?type=w848",
+          "method": "image-model",
+          "process": "WASHED, NATURAL"
+        },
+        {
+          "text": "JUICY",
+          "sourceUrl": "https://shop-phinf.pstatic.net/20260604_204/1780551146090qCUKb_JPEG/%EC%83%81%EC%84%B8_%EA%B8%80%EB%9E%A8.jpg?type=w848",
+          "method": "image-model",
+          "process": "WASHED, NATURAL"
+        }
+      ],
+      "unitPriceLabel": "",
+      "discountRate": 0.4,
+      "acidityScore": 0.9090909090909091,
+      "acidityScoreSource": "tastingNotes"
+    },
+    {
+      "id": "toch-10130608793",
+      "roasterName": "토치 커피",
+      "productName": "(토치커피) 스윗 앤 모어 블렌드 ( 요청불가)",
+      "origin": "토치 커피",
+      "process": "",
+      "roastLevel": "확인 필요",
+      "price": 36000,
+      "weight": 1000,
+      "score": 86,
+      "tastingNotes": [
+        "밀크초콜릿",
+        "브라운슈가",
+        "견과류"
+      ],
+      "productUrl": "https://smartstore.naver.com/toch/products/10130608793",
+      "storeUrl": "https://smartstore.naver.com/toch/category/046e927a14bc47dcbeb6c41524ff8bb4?cp=1",
+      "imageUrl": "https://shop-phinf.pstatic.net/20250204_151/1738645481066ycD4f_JPEG/72778412070895600_979494050.jpg?type=f750_974",
+      "isSoldOut": false,
+      "isNew": false,
+      "lastCheckedAt": "방금",
+      "checkedMinutesAgo": 2,
+      "priceOptions": [
+        {
+          "id": "1kg-36000",
+          "price": 36000,
+          "originalPrice": 60000,
+          "weight": 1000,
+          "weightLabel": "1kg",
+          "productUrl": "https://smartstore.naver.com/toch/products/10130608793",
+          "priceLabel": "36,000원",
+          "originalPriceLabel": "60,000원",
+          "unitPriceLabel": "3,600원/100g",
+          "discountRate": 0.4,
+          "discountLabel": "40% 할인"
+        }
+      ],
+      "priceOptionsComplete": true,
+      "priceOptionsStatus": "complete",
+      "weightLabel": "1kg",
+      "tastingNoteEvidence": [
+        {
+          "text": "NUTS",
+          "sourceUrl": "https://shop-phinf.pstatic.net/20260604_288/178055151830631Mx3_JPEG/%EC%83%81%EC%84%B8_%EC%8A%A4%EC%9C%97.jpg?type=w848",
+          "method": "image-model"
+        },
+        {
+          "text": "BROWN SUGAR",
+          "sourceUrl": "https://shop-phinf.pstatic.net/20260604_288/178055151830631Mx3_JPEG/%EC%83%81%EC%84%B8_%EC%8A%A4%EC%9C%97.jpg?type=w848",
+          "method": "image-model"
+        },
+        {
+          "text": "MILK CHOCOLATE",
+          "sourceUrl": "https://shop-phinf.pstatic.net/20260604_288/178055151830631Mx3_JPEG/%EC%83%81%EC%84%B8_%EC%8A%A4%EC%9C%97.jpg?type=w848",
+          "method": "image-model"
+        },
+        {
+          "text": "MALIC",
+          "sourceUrl": "https://shop-phinf.pstatic.net/20260604_288/178055151830631Mx3_JPEG/%EC%83%81%EC%84%B8_%EC%8A%A4%EC%9C%97.jpg?type=w848",
+          "method": "image-model"
+        },
+        {
+          "text": "WELL BALANCED",
+          "sourceUrl": "https://shop-phinf.pstatic.net/20260604_288/178055151830631Mx3_JPEG/%EC%83%81%EC%84%B8_%EC%8A%A4%EC%9C%97.jpg?type=w848",
+          "method": "image-model"
+        }
+      ],
+      "unitPriceLabel": "",
+      "discountRate": 0.4,
+      "acidityScore": -0.6285714285714287,
+      "acidityScoreSource": "tastingNotes"
+    },
+    {
+      "id": "toch-10130602320",
+      "roasterName": "토치 커피",
+      "productName": "(토치커피)블랙 앤 모어 블렌드 ( 요청불가)",
+      "origin": "토치 커피",
+      "process": "",
+      "roastLevel": "확인 필요",
+      "price": 36000,
+      "weight": 1000,
+      "score": 85,
+      "tastingNotes": [
+        "다크초콜릿",
+        "볶은아몬드",
+        "긴 여운"
+      ],
+      "productUrl": "https://smartstore.naver.com/toch/products/10130602320",
+      "storeUrl": "https://smartstore.naver.com/toch/category/046e927a14bc47dcbeb6c41524ff8bb4?cp=1",
+      "imageUrl": "https://shop-phinf.pstatic.net/20250204_14/17386466166504KAFr_JPEG/72779445700209431_1924960634.jpg?type=f750_974",
+      "isSoldOut": false,
+      "isNew": false,
+      "lastCheckedAt": "방금",
+      "checkedMinutesAgo": 3,
+      "priceOptions": [
+        {
+          "id": "1kg-36000",
+          "price": 36000,
+          "originalPrice": 60000,
+          "weight": 1000,
+          "weightLabel": "1kg",
+          "productUrl": "https://smartstore.naver.com/toch/products/10130602320",
+          "priceLabel": "36,000원",
+          "originalPriceLabel": "60,000원",
+          "unitPriceLabel": "3,600원/100g",
+          "discountRate": 0.4,
+          "discountLabel": "40% 할인"
+        }
+      ],
+      "priceOptionsComplete": true,
+      "priceOptionsStatus": "complete",
+      "weightLabel": "1kg",
+      "tastingNoteEvidence": [
+        {
+          "text": "ROASTED ALMOND",
+          "sourceUrl": "https://shop-phinf.pstatic.net/20260604_77/1780552198107FdMHG_JPEG/%EC%83%81%EC%84%B8_%EB%B8%94%EB%9E%99.jpg?type=w848",
+          "method": "image-model",
+          "process": "WASHED"
+        },
+        {
+          "text": "DARK CHOCOLATE",
+          "sourceUrl": "https://shop-phinf.pstatic.net/20260604_77/1780552198107FdMHG_JPEG/%EC%83%81%EC%84%B8_%EB%B8%94%EB%9E%99.jpg?type=w848",
+          "method": "image-model",
+          "process": "WASHED"
+        },
+        {
+          "text": "CACAO",
+          "sourceUrl": "https://shop-phinf.pstatic.net/20260604_77/1780552198107FdMHG_JPEG/%EC%83%81%EC%84%B8_%EB%B8%94%EB%9E%99.jpg?type=w848",
+          "method": "image-model",
+          "process": "WASHED"
+        },
+        {
+          "text": "SWEET",
+          "sourceUrl": "https://shop-phinf.pstatic.net/20260604_77/1780552198107FdMHG_JPEG/%EC%83%81%EC%84%B8_%EB%B8%94%EB%9E%99.jpg?type=w848",
+          "method": "image-model",
+          "process": "WASHED"
+        },
+        {
+          "text": "LONG AFTERTASTE",
+          "sourceUrl": "https://shop-phinf.pstatic.net/20260604_77/1780552198107FdMHG_JPEG/%EC%83%81%EC%84%B8_%EB%B8%94%EB%9E%99.jpg?type=w848",
+          "method": "image-model",
+          "process": "WASHED"
+        }
+      ],
+      "unitPriceLabel": "",
+      "discountRate": 0.4,
+      "acidityScore": -0.4571428571428572,
+      "acidityScoreSource": "tastingNotes"
+    },
+    {
+      "id": "toch-13912822922",
+      "roasterName": "토치 커피",
+      "productName": "시즈널 블렌드 Begin & More",
+      "origin": "토치 커피",
+      "process": "",
+      "roastLevel": "확인 필요",
+      "price": 19500,
+      "weight": 150,
+      "score": 84,
+      "tastingNotes": [],
+      "productUrl": "https://smartstore.naver.com/toch/products/13912822922",
+      "storeUrl": "https://smartstore.naver.com/toch/category/046e927a14bc47dcbeb6c41524ff8bb4?cp=1",
+      "imageUrl": "https://shop-phinf.pstatic.net/20261201_82/1796099727459hJyId_JPEG/17291142908322951_34344096.jpg?type=f500_650_webp",
+      "isSoldOut": false,
+      "isNew": false,
+      "lastCheckedAt": "방금",
+      "checkedMinutesAgo": 4,
+      "tastingNoteEvidence": [],
+      "acidityScore": null,
+      "acidityScoreSource": "tastingNotes"
+    },
+    {
+      "id": "toch-13834647945",
+      "roasterName": "토치 커피",
+      "productName": "블렌드 3종",
+      "origin": "토치 커피",
+      "process": "",
+      "roastLevel": "확인 필요",
+      "price": 24000,
+      "weight": 500,
+      "score": 83,
+      "tastingNotes": [
+        "시트러스",
+        "라즈베리",
+        "다크초콜릿",
+        "밀크초콜릿",
+        "구운향"
+      ],
+      "productUrl": "https://smartstore.naver.com/toch/products/13834647945",
+      "storeUrl": "https://smartstore.naver.com/toch/category/046e927a14bc47dcbeb6c41524ff8bb4?cp=1",
+      "imageUrl": "https://shop-phinf.pstatic.net/20260716_67/17841850913700kXx1_JPEG/118317918448735429_1806523458.jpg?type=f500_650_webp",
+      "isSoldOut": false,
+      "isNew": false,
+      "lastCheckedAt": "방금",
+      "checkedMinutesAgo": 5,
+      "tastingNoteEvidence": [
+        {
+          "text": "Citrus",
+          "sourceUrl": "https://shop-phinf.pstatic.net/20260716_67/17841850913700kXx1_JPEG/118317918448735429_1806523458.jpg?type=f500_650_webp",
+          "method": "image-model",
+          "group": "GLAM."
+        },
+        {
+          "text": "Raspberry",
+          "sourceUrl": "https://shop-phinf.pstatic.net/20260716_67/17841850913700kXx1_JPEG/118317918448735429_1806523458.jpg?type=f500_650_webp",
+          "method": "image-model",
+          "group": "GLAM."
+        },
+        {
+          "text": "Nutty",
+          "sourceUrl": "https://shop-phinf.pstatic.net/20260716_67/17841850913700kXx1_JPEG/118317918448735429_1806523458.jpg?type=f500_650_webp",
+          "method": "image-model",
+          "group": "SWEET. & MORE"
+        },
+        {
+          "text": "Milk Chocolate",
+          "sourceUrl": "https://shop-phinf.pstatic.net/20260716_67/17841850913700kXx1_JPEG/118317918448735429_1806523458.jpg?type=f500_650_webp",
+          "method": "image-model",
+          "group": "SWEET. & MORE"
+        },
+        {
+          "text": "Mellow Milk",
+          "sourceUrl": "https://shop-phinf.pstatic.net/20260716_67/17841850913700kXx1_JPEG/118317918448735429_1806523458.jpg?type=f500_650_webp",
+          "method": "image-model",
+          "group": "BLACK & MORE"
+        },
+        {
+          "text": "Roasted Peanut",
+          "sourceUrl": "https://shop-phinf.pstatic.net/20260716_67/17841850913700kXx1_JPEG/118317918448735429_1806523458.jpg?type=f500_650_webp",
+          "method": "image-model",
+          "group": "BLACK & MORE"
+        },
+        {
+          "text": "Dark Chocolate",
+          "sourceUrl": "https://shop-phinf.pstatic.net/20260716_67/17841850913700kXx1_JPEG/118317918448735429_1806523458.jpg?type=f500_650_webp",
+          "method": "image-model",
+          "group": "BLACK & MORE"
+        }
+      ],
+      "priceOptions": [
+        {
+          "id": "500g-24000",
+          "price": 24000,
+          "weight": 500,
+          "weightLabel": "500g",
+          "productUrl": "https://smartstore.naver.com/toch/products/13834647945",
+          "priceLabel": "24,000원",
+          "originalPriceLabel": "",
+          "unitPriceLabel": "4,800원/100g",
+          "discountRate": 0,
+          "discountLabel": ""
+        }
+      ],
+      "priceOptionsComplete": true,
+      "priceOptionsStatus": "complete",
+      "weightLabel": "500g",
+      "unitPriceLabel": "",
+      "acidityScore": 0,
+      "acidityScoreSource": "tastingNotes"
+    },
+    {
+      "id": "토치커피-온두라스아르투로파즈엘탕고게이샤drd내추럴",
+      "roasterName": "토치 커피",
+      "productName": "온두라스 아르투로 파즈 엘 탕고 게이샤 DRD 내추럴",
+      "origin": "토치 커피",
+      "process": "",
+      "roastLevel": "확인 필요",
+      "price": 16000,
+      "weight": 50,
+      "score": 82,
+      "tastingNotes": [],
+      "productUrl": "https://smartstore.naver.com/toch/products/13794314262",
+      "storeUrl": "https://smartstore.naver.com/toch/category/6bd2883247b64b1d868dd3405acc63d1?cp=1",
+      "imageUrl": "https://shop-phinf.pstatic.net/20261201_269/1796091888728U0M3t_JPEG/50713626671346674_1575102925.jpg?type=f500_650_webp",
+      "isSoldOut": false,
+      "isNew": false,
+      "lastCheckedAt": "방금",
+      "checkedMinutesAgo": 6,
+      "priceLabel": "16,000원",
+      "unitPriceLabel": "",
+      "priceOptions": [
+        {
+          "id": "50g-16000",
+          "price": 16000,
+          "weight": 50,
+          "priceLabel": "16,000원",
+          "weightLabel": "50g",
+          "unitPriceLabel": "32,000원/100g",
+          "productUrl": "https://smartstore.naver.com/toch/products/13848061296",
+          "originalPriceLabel": "",
+          "discountRate": 0,
+          "discountLabel": ""
+        },
+        {
+          "id": "100g-30000",
+          "price": 30000,
+          "weight": 100,
+          "priceLabel": "30,000원",
+          "weightLabel": "100g",
+          "unitPriceLabel": "30,000원/100g",
+          "productUrl": "https://smartstore.naver.com/toch/products/13794314262",
+          "originalPriceLabel": "",
+          "discountRate": 0,
+          "discountLabel": ""
+        }
+      ],
+      "weightLabel": "50g / 100g",
+      "priceOptionsComplete": false,
+      "priceOptionsStatus": "partial",
+      "tastingNoteEvidence": [],
+      "acidityScore": null,
+      "acidityScoreSource": "tastingNotes",
+      "groupedProductCount": 2
+    },
+    {
+      "id": "toch-13825172429",
+      "roasterName": "토치 커피",
+      "productName": "니카라과 베스트 오브 마라고스 6위 라 네블리나 파카마라 워시드",
+      "origin": "토치 커피",
+      "process": "",
+      "roastLevel": "확인 필요",
+      "price": 20000,
+      "weight": 150,
+      "score": 81,
+      "tastingNotes": [],
+      "productUrl": "https://smartstore.naver.com/toch/products/13825172429",
+      "storeUrl": "https://smartstore.naver.com/toch/category/6bd2883247b64b1d868dd3405acc63d1?cp=1",
+      "imageUrl": "https://shop-phinf.pstatic.net/20261119_218/17950537409379nEPx_JPEG/129186662851141399_708810764.jpg?type=f500_650_webp",
+      "isSoldOut": false,
+      "isNew": false,
+      "lastCheckedAt": "방금",
+      "checkedMinutesAgo": 7,
+      "tastingNoteEvidence": [],
+      "acidityScore": null,
+      "acidityScoreSource": "tastingNotes"
+    },
+    {
+      "id": "toch-13825150638",
+      "roasterName": "토치 커피",
+      "productName": "온두라스 엘 라우렐 파라이네마 워시드 Lot. 1",
+      "origin": "토치 커피",
+      "process": "",
+      "roastLevel": "확인 필요",
+      "price": 18500,
+      "weight": 200,
+      "score": 80,
+      "tastingNotes": [],
+      "productUrl": "https://smartstore.naver.com/toch/products/13825150638",
+      "storeUrl": "https://smartstore.naver.com/toch/category/6bd2883247b64b1d868dd3405acc63d1?cp=1",
+      "imageUrl": "https://shop-phinf.pstatic.net/20261119_134/1795054220366JQdRJ_JPEG/71541528449498183_590682259.jpg?type=f500_650_webp",
+      "isSoldOut": false,
+      "isNew": false,
+      "lastCheckedAt": "방금",
+      "checkedMinutesAgo": 8,
+      "tastingNoteEvidence": [],
+      "acidityScore": null,
+      "acidityScoreSource": "tastingNotes"
+    },
+    {
+      "id": "토치커피-디카페인-콜롬비아우일라피탈리토디카페인슈가케인ea",
+      "roasterName": "토치 커피",
+      "productName": "디카페인 - 콜롬비아 우일라 피탈리토 디카페인 슈가케인 EA",
+      "origin": "토치 커피",
+      "process": "",
+      "roastLevel": "확인 필요",
+      "price": 13500,
+      "weight": 200,
+      "score": 79,
+      "tastingNotes": [
+        "사과",
+        "밀크초콜릿",
+        "호박",
+        "부드러움"
+      ],
+      "productUrl": "https://smartstore.naver.com/toch/products/13821252844",
+      "storeUrl": "https://smartstore.naver.com/toch/category/9ff908ee7a0341fc9e1789b13b68e6d1?cp=1",
+      "imageUrl": "https://shop-phinf.pstatic.net/20250203_270/1738559951834KvrEt_JPEG/50198853766752258_1428587337.jpg?type=f640_832_webp",
+      "isSoldOut": false,
+      "isNew": false,
+      "lastCheckedAt": "방금",
+      "checkedMinutesAgo": 9,
+      "tastingNoteEvidence": [
+        {
+          "text": "DRIED APPLE",
+          "sourceUrl": "https://shop-phinf.pstatic.net/20260609_247/1780984525042w3TaO_JPEG/%EC%83%81%EC%84%B8_%EB%94%94%EC%B9%B4%ED%8E%98%EC%9D%B8.jpg?type=w848",
+          "method": "image-model",
+          "process": "SUGAR CANE(EA)"
+        },
+        {
+          "text": "CHESTNUT",
+          "sourceUrl": "https://shop-phinf.pstatic.net/20260609_247/1780984525042w3TaO_JPEG/%EC%83%81%EC%84%B8_%EB%94%94%EC%B9%B4%ED%8E%98%EC%9D%B8.jpg?type=w848",
+          "method": "image-model",
+          "process": "SUGAR CANE(EA)"
+        },
+        {
+          "text": "PUMPKIN",
+          "sourceUrl": "https://shop-phinf.pstatic.net/20260609_247/1780984525042w3TaO_JPEG/%EC%83%81%EC%84%B8_%EB%94%94%EC%B9%B4%ED%8E%98%EC%9D%B8.jpg?type=w848",
+          "method": "image-model",
+          "process": "SUGAR CANE(EA)"
+        },
+        {
+          "text": "MILK CHOCOLATE",
+          "sourceUrl": "https://shop-phinf.pstatic.net/20260609_247/1780984525042w3TaO_JPEG/%EC%83%81%EC%84%B8_%EB%94%94%EC%B9%B4%ED%8E%98%EC%9D%B8.jpg?type=w848",
+          "method": "image-model",
+          "process": "SUGAR CANE(EA)"
+        },
+        {
+          "text": "SOFT",
+          "sourceUrl": "https://shop-phinf.pstatic.net/20260609_247/1780984525042w3TaO_JPEG/%EC%83%81%EC%84%B8_%EB%94%94%EC%B9%B4%ED%8E%98%EC%9D%B8.jpg?type=w848",
+          "method": "image-model",
+          "process": "SUGAR CANE(EA)"
+        }
+      ],
+      "priceLabel": "13,500원",
+      "unitPriceLabel": "",
+      "priceOptions": [
+        {
+          "id": "200g-13500",
+          "price": 13500,
+          "weight": 200,
+          "priceLabel": "13,500원",
+          "weightLabel": "200g",
+          "unitPriceLabel": "6,750원/100g",
+          "productUrl": "https://smartstore.naver.com/toch/products/12166525780",
+          "originalPriceLabel": "",
+          "discountRate": 0,
+          "discountLabel": ""
+        },
+        {
+          "id": "1kg-40500",
+          "price": 40500,
+          "weight": 1000,
+          "priceLabel": "40,500원",
+          "weightLabel": "1kg",
+          "unitPriceLabel": "4,050원/100g",
+          "productUrl": "https://smartstore.naver.com/toch/products/13821252844",
+          "originalPriceLabel": "",
+          "discountRate": 0,
+          "discountLabel": ""
+        }
+      ],
+      "weightLabel": "200g / 1kg",
+      "priceOptionsComplete": false,
+      "priceOptionsStatus": "partial",
+      "acidityScore": -0.04444444444444443,
+      "acidityScoreSource": "tastingNotes",
+      "groupedProductCount": 2
+    },
+    {
+      "id": "toch-13794297334",
+      "roasterName": "토치 커피",
+      "productName": "케냐 키리마라 에스테이트 랏 023 Sl28 루이루11 내추럴",
+      "origin": "토치 커피",
+      "process": "",
+      "roastLevel": "확인 필요",
+      "price": 17000,
+      "weight": 200,
+      "score": 77,
+      "tastingNotes": [],
+      "productUrl": "https://smartstore.naver.com/toch/products/13794297334",
+      "storeUrl": "https://smartstore.naver.com/toch/category/6bd2883247b64b1d868dd3405acc63d1?cp=1",
+      "imageUrl": "",
+      "isSoldOut": false,
+      "isNew": false,
+      "lastCheckedAt": "방금",
+      "checkedMinutesAgo": 11,
+      "tastingNoteEvidence": [],
+      "acidityScore": null,
+      "acidityScoreSource": "tastingNotes"
+    },
+    {
+      "id": "toch-13725054700",
+      "roasterName": "토치 커피",
+      "productName": "파나마 로스 라호네스 랏 밤부 8620 게이샤 허니",
+      "origin": "토치 커피",
+      "process": "",
+      "roastLevel": "확인 필요",
+      "price": 50000,
+      "weight": 200,
+      "score": 76,
+      "tastingNotes": [],
+      "productUrl": "https://smartstore.naver.com/toch/products/13725054700",
+      "storeUrl": "https://smartstore.naver.com/toch/category/6bd2883247b64b1d868dd3405acc63d1?cp=1",
+      "imageUrl": "",
+      "isSoldOut": false,
+      "isNew": false,
+      "lastCheckedAt": "방금",
+      "checkedMinutesAgo": 12,
+      "tastingNoteEvidence": [],
+      "acidityScore": null,
+      "acidityScoreSource": "tastingNotes"
+    },
+    {
+      "id": "toch-12459923606",
+      "roasterName": "토치 커피",
+      "productName": "에티오피아 알로 차리초 74158 내추럴",
+      "origin": "토치 커피",
+      "process": "",
+      "roastLevel": "확인 필요",
+      "price": 17500,
+      "weight": 200,
+      "score": 75,
+      "tastingNotes": [],
+      "productUrl": "https://smartstore.naver.com/toch/products/12459923606",
+      "storeUrl": "https://smartstore.naver.com/toch/category/6bd2883247b64b1d868dd3405acc63d1?cp=1",
+      "imageUrl": "",
+      "isSoldOut": false,
+      "isNew": false,
+      "lastCheckedAt": "방금",
+      "checkedMinutesAgo": 13,
+      "tastingNoteEvidence": [],
+      "acidityScore": null,
+      "acidityScoreSource": "tastingNotes"
+    },
+    {
+      "id": "toch-11523901330",
+      "roasterName": "토치 커피",
+      "productName": "에티오피아 게뎁 한데니 메츄어 에얼룸 모디파이드 워시드",
+      "origin": "토치 커피",
+      "process": "",
+      "roastLevel": "확인 필요",
+      "price": 18500,
+      "weight": 200,
+      "score": 73,
+      "tastingNotes": [
+        "자몽",
+        "블랙커런트",
+        "블랙베리",
+        "홍차",
+        "브라운슈가"
+      ],
+      "productUrl": "https://smartstore.naver.com/toch/products/11523901330",
+      "storeUrl": "https://smartstore.naver.com/toch/category/6bd2883247b64b1d868dd3405acc63d1?cp=1",
+      "imageUrl": "",
+      "isSoldOut": false,
+      "isNew": false,
+      "lastCheckedAt": "방금",
+      "checkedMinutesAgo": 15,
+      "tastingNoteEvidence": [
+        {
+          "text": "GRAPEFRUIT",
+          "sourceUrl": "https://shop-phinf.pstatic.net/20261103_43/1793673708868kkd7h_JPEG/11%EC%9B%94-06.jpg?type=w848",
+          "method": "image-model",
+          "process": "FULLY WASHED"
+        },
+        {
+          "text": "BLACK TEA",
+          "sourceUrl": "https://shop-phinf.pstatic.net/20261103_43/1793673708868kkd7h_JPEG/11%EC%9B%94-06.jpg?type=w848",
+          "method": "image-model",
+          "process": "FULLY WASHED"
+        },
+        {
+          "text": "BLACKCURRANT",
+          "sourceUrl": "https://shop-phinf.pstatic.net/20261103_43/1793673708868kkd7h_JPEG/11%EC%9B%94-06.jpg?type=w848",
+          "method": "image-model",
+          "process": "FULLY WASHED"
+        },
+        {
+          "text": "BLACKBERRY",
+          "sourceUrl": "https://shop-phinf.pstatic.net/20261103_43/1793673708868kkd7h_JPEG/11%EC%9B%94-06.jpg?type=w848",
+          "method": "image-model",
+          "process": "FULLY WASHED"
+        },
+        {
+          "text": "BROWN SUGAR",
+          "sourceUrl": "https://shop-phinf.pstatic.net/20261103_43/1793673708868kkd7h_JPEG/11%EC%9B%94-06.jpg?type=w848",
+          "method": "image-model",
+          "process": "FULLY WASHED"
+        }
+      ],
+      "acidityScore": 0.5636363636363636,
+      "acidityScoreSource": "tastingNotes",
+      "tastingNotesPreservedAt": "2026-12-02T13:50:31.756Z"
+    },
+    {
+      "id": "루비아커피-다크브라운",
+      "roasterName": "루비아 커피",
+      "productName": "다크브라운",
+      "origin": "루비아 커피",
+      "process": "",
+      "roastLevel": "확인 필요",
+      "price": 14000,
+      "weight": 200,
+      "score": 88,
+      "tastingNotes": [
+        "초콜릿",
+        "견과류",
+        "부드러움",
+        "크리미"
+      ],
+      "productUrl": "https://smartstore.naver.com/rubiacoffee/products/5972034708",
+      "storeUrl": "https://smartstore.naver.com/rubiacoffee/category/f39ba6cbad2d4a4cb8ef45c7ce908285?cp=1",
+      "imageUrl": "https://shop-phinf.pstatic.net/20250609_221/1749451364702XMIqE_PNG/100395233321086208_464783819.png?type=f750_750",
+      "isSoldOut": false,
+      "isNew": true,
+      "lastCheckedAt": "방금",
+      "checkedMinutesAgo": 0,
+      "tastingNoteEvidence": [
+        {
+          "text": "초콜릿",
+          "sourceUrl": "https://shop-phinf.pstatic.net/20250609_221/1749451364702XMIqE_PNG/100395233321086208_464783819.png?type=f750_750",
+          "method": "image-model",
+          "group": "Taste Note"
+        },
+        {
+          "text": "부드러움",
+          "sourceUrl": "https://shop-phinf.pstatic.net/20250609_221/1749451364702XMIqE_PNG/100395233321086208_464783819.png?type=f750_750",
+          "method": "image-model",
+          "group": "Taste Note"
+        },
+        {
+          "text": "깔끔한 뒷맛",
+          "sourceUrl": "https://shop-phinf.pstatic.net/20250609_221/1749451364702XMIqE_PNG/100395233321086208_464783819.png?type=f750_750",
+          "method": "image-model",
+          "group": "Taste Note"
+        },
+        {
+          "text": "Nutty",
+          "sourceUrl": "https://shop-phinf.pstatic.net/20240116_140/1705402980078MTjlj_PNG/03.png?type=w848",
+          "method": "image-model"
+        },
+        {
+          "text": "Chocolate",
+          "sourceUrl": "https://shop-phinf.pstatic.net/20240116_140/1705402980078MTjlj_PNG/03.png?type=w848",
+          "method": "image-model"
+        },
+        {
+          "text": "Creamy",
+          "sourceUrl": "https://shop-phinf.pstatic.net/20240116_140/1705402980078MTjlj_PNG/03.png?type=w848",
+          "method": "image-model"
+        },
+        {
+          "text": "초콜릿",
+          "sourceUrl": "https://shop-phinf.pstatic.net/20250108_199/17362966264194H1jg_PNG/70429493397818072_1456329903.png?type=f750_750",
+          "method": "image-model",
+          "group": "DARK BROWN"
+        },
+        {
+          "text": "견과류",
+          "sourceUrl": "https://shop-phinf.pstatic.net/20250108_199/17362966264194H1jg_PNG/70429493397818072_1456329903.png?type=f750_750",
+          "method": "image-model",
+          "group": "DARK BROWN"
+        },
+        {
+          "text": "깊고 진한 풍미",
+          "sourceUrl": "https://shop-phinf.pstatic.net/20250108_199/17362966264194H1jg_PNG/70429493397818072_1456329903.png?type=f750_750",
+          "method": "image-model",
+          "group": "DARK BROWN"
+        }
+      ],
+      "priceLabel": "14,000원",
+      "unitPriceLabel": "",
+      "discountRate": 0.07142857142857142,
+      "priceOptions": [
+        {
+          "id": "200g-14000",
+          "price": 14000,
+          "originalPrice": 15000,
+          "weight": 200,
+          "priceLabel": "14,000원",
+          "weightLabel": "200g",
+          "unitPriceLabel": "7,000원/100g",
+          "productUrl": "https://smartstore.naver.com/rubiacoffee/products/5991396210",
+          "originalPriceLabel": "15,000원",
+          "discountRate": 0.06666666666666667,
+          "discountLabel": "6% 할인"
+        },
+        {
+          "id": "500g-28000",
+          "price": 28000,
+          "originalPrice": 30000,
+          "weight": 500,
+          "priceLabel": "28,000원",
+          "weightLabel": "500g",
+          "unitPriceLabel": "5,600원/100g",
+          "productUrl": "https://smartstore.naver.com/rubiacoffee/products/11307000967",
+          "originalPriceLabel": "30,000원",
+          "discountRate": 0.06666666666666667,
+          "discountLabel": "6% 할인"
+        },
+        {
+          "id": "1kg-39000",
+          "price": 39000,
+          "originalPrice": 42000,
+          "weight": 1000,
+          "priceLabel": "39,000원",
+          "weightLabel": "1kg",
+          "unitPriceLabel": "3,900원/100g",
+          "productUrl": "https://smartstore.naver.com/rubiacoffee/products/5972034708",
+          "originalPriceLabel": "42,000원",
+          "discountRate": 0.07142857142857142,
+          "discountLabel": "7% 할인"
+        }
+      ],
+      "weightLabel": "200g / 500g / 1kg",
+      "priceOptionsComplete": false,
+      "priceOptionsStatus": "partial",
+      "acidityScore": -0.35555555555555557,
+      "acidityScoreSource": "tastingNotes",
+      "groupedProductCount": 6
+    },
+    {
+      "id": "루비아커피-시에나",
+      "roasterName": "루비아 커피",
+      "productName": "시에나",
+      "origin": "루비아 커피",
+      "process": "",
+      "roastLevel": "확인 필요",
+      "price": 15000,
+      "weight": 200,
+      "score": 87,
+      "tastingNotes": [
+        "오렌지",
+        "블루베리",
+        "라즈베리",
+        "자두",
+        "자스민"
+      ],
+      "productUrl": "https://smartstore.naver.com/rubiacoffee/products/6084232849",
+      "storeUrl": "https://smartstore.naver.com/rubiacoffee/category/f39ba6cbad2d4a4cb8ef45c7ce908285?cp=1",
+      "imageUrl": "https://shop-phinf.pstatic.net/20250609_4/1749451321260IE0sr_PNG/3989284593629463_2108137701.png?type=f750_750",
+      "isSoldOut": false,
+      "isNew": true,
+      "lastCheckedAt": "방금",
+      "checkedMinutesAgo": 1,
+      "tastingNoteEvidence": [
+        {
+          "text": "깔끔한",
+          "sourceUrl": "https://shop-phinf.pstatic.net/20250108_232/1736296692138iFgr5_PNG/11914753479068578_1906923095.png?type=f750_750",
+          "method": "image-model"
+        },
+        {
+          "text": "바닐라",
+          "sourceUrl": "https://shop-phinf.pstatic.net/20250108_232/1736296692138iFgr5_PNG/11914753479068578_1906923095.png?type=f750_750",
+          "method": "image-model"
+        },
+        {
+          "text": "견과류",
+          "sourceUrl": "https://shop-phinf.pstatic.net/20250108_232/1736296692138iFgr5_PNG/11914753479068578_1906923095.png?type=f750_750",
+          "method": "image-model"
+        },
+        {
+          "text": "초콜릿",
+          "sourceUrl": "https://shop-phinf.pstatic.net/20250108_232/1736296692138iFgr5_PNG/11914753479068578_1906923095.png?type=f750_750",
+          "method": "image-model"
+        },
+        {
+          "text": "깔끔한 커피의 맛과 부드러운 바디감",
+          "sourceUrl": "https://shop-phinf.pstatic.net/20250609_4/1749451321260IE0sr_PNG/3989284593629463_2108137701.png?type=f750_750",
+          "method": "image-model"
+        },
+        {
+          "text": "블루베리",
+          "sourceUrl": "https://shop-phinf.pstatic.net/20250226_204/1740553588847YI1xi_PNG/%EC%A0%9C%EB%AA%A9%EC%9D%84-%EC%9E%85%EB%A0%A5%ED%95%B4%EC%A3%BC%EC%84%B8%EC%9A%94_-001.png?type=w848",
+          "method": "image-model"
+        },
+        {
+          "text": "자두",
+          "sourceUrl": "https://shop-phinf.pstatic.net/20250226_204/1740553588847YI1xi_PNG/%EC%A0%9C%EB%AA%A9%EC%9D%84-%EC%9E%85%EB%A0%A5%ED%95%B4%EC%A3%BC%EC%84%B8%EC%9A%94_-001.png?type=w848",
+          "method": "image-model"
+        },
+        {
+          "text": "라즈베리",
+          "sourceUrl": "https://shop-phinf.pstatic.net/20250226_204/1740553588847YI1xi_PNG/%EC%A0%9C%EB%AA%A9%EC%9D%84-%EC%9E%85%EB%A0%A5%ED%95%B4%EC%A3%BC%EC%84%B8%EC%9A%94_-001.png?type=w848",
+          "method": "image-model"
+        },
+        {
+          "text": "오렌지",
+          "sourceUrl": "https://shop-phinf.pstatic.net/20250226_204/1740553588847YI1xi_PNG/%EC%A0%9C%EB%AA%A9%EC%9D%84-%EC%9E%85%EB%A0%A5%ED%95%B4%EC%A3%BC%EC%84%B8%EC%9A%94_-001.png?type=w848",
+          "method": "image-model"
+        },
+        {
+          "text": "자스민",
+          "sourceUrl": "https://shop-phinf.pstatic.net/20250226_204/1740553588847YI1xi_PNG/%EC%A0%9C%EB%AA%A9%EC%9D%84-%EC%9E%85%EB%A0%A5%ED%95%B4%EC%A3%BC%EC%84%B8%EC%9A%94_-001.png?type=w848",
+          "method": "image-model"
+        },
+        {
+          "text": "밀크티",
+          "sourceUrl": "https://shop-phinf.pstatic.net/20250226_204/1740553588847YI1xi_PNG/%EC%A0%9C%EB%AA%A9%EC%9D%84-%EC%9E%85%EB%A0%A5%ED%95%B4%EC%A3%BC%EC%84%B8%EC%9A%94_-001.png?type=w848",
+          "method": "image-model"
+        }
+      ],
+      "priceOptions": [
+        {
+          "id": "200g-15000",
+          "price": 15000,
+          "originalPrice": 16000,
+          "weight": 200,
+          "priceLabel": "15,000원",
+          "weightLabel": "200g",
+          "unitPriceLabel": "7,500원/100g",
+          "productUrl": "https://smartstore.naver.com/rubiacoffee/products/6084225944",
+          "originalPriceLabel": "16,000원",
+          "discountRate": 0.0625,
+          "discountLabel": "6% 할인"
+        },
+        {
+          "id": "500g-30000",
+          "price": 30000,
+          "originalPrice": 32000,
+          "weight": 500,
+          "priceLabel": "30,000원",
+          "weightLabel": "500g",
+          "unitPriceLabel": "6,000원/100g",
+          "productUrl": "https://smartstore.naver.com/rubiacoffee/products/11306975007",
+          "originalPriceLabel": "32,000원",
+          "discountRate": 0.0625,
+          "discountLabel": "6% 할인"
+        },
+        {
+          "id": "1kg-42000",
+          "price": 42000,
+          "originalPrice": 45000,
+          "weight": 1000,
+          "priceLabel": "42,000원",
+          "weightLabel": "1kg",
+          "unitPriceLabel": "4,200원/100g",
+          "productUrl": "https://smartstore.naver.com/rubiacoffee/products/6084232849",
+          "originalPriceLabel": "45,000원",
+          "discountRate": 0.06666666666666667,
+          "discountLabel": "6% 할인"
+        }
+      ],
+      "priceOptionsComplete": false,
+      "priceOptionsStatus": "partial",
+      "weightLabel": "200g / 500g / 1kg",
+      "priceLabel": "15,000원",
+      "unitPriceLabel": "",
+      "discountRate": 0.06666666666666667,
+      "acidityScore": 0.8545454545454546,
+      "acidityScoreSource": "tastingNotes",
+      "groupedProductCount": 6
+    },
+    {
+      "id": "루비아커피-블루문디카페인",
+      "roasterName": "루비아 커피",
+      "productName": "블루문 디카페인",
+      "origin": "루비아 커피",
+      "process": "",
+      "roastLevel": "확인 필요",
+      "price": 16000,
+      "weight": 200,
+      "score": 86,
+      "tastingNotes": [
+        "다크초콜릿",
+        "견과류",
+        "부드러움"
+      ],
+      "productUrl": "https://smartstore.naver.com/rubiacoffee/products/5991036641",
+      "storeUrl": "https://smartstore.naver.com/rubiacoffee/category/3f7e21c90a9f454caf735af37eef72d4?cp=1",
+      "imageUrl": "https://shop-phinf.pstatic.net/20250609_196/1749450936050WDmqz_PNG/81055360576438059_162975766.png?type=f80_80",
+      "isSoldOut": false,
+      "isNew": false,
+      "lastCheckedAt": "방금",
+      "checkedMinutesAgo": 2,
+      "priceOptions": [
+        {
+          "id": "200g-16000",
+          "price": 16000,
+          "originalPrice": 17000,
+          "weight": 200,
+          "priceLabel": "16,000원",
+          "weightLabel": "200g",
+          "unitPriceLabel": "8,000원/100g",
+          "productUrl": "https://smartstore.naver.com/rubiacoffee/products/5990987020",
+          "originalPriceLabel": "17,000원",
+          "discountRate": 0.058823529411764705,
+          "discountLabel": "5% 할인"
+        },
+        {
+          "id": "500g-33000",
+          "price": 33000,
+          "originalPrice": 35000,
+          "weight": 500,
+          "priceLabel": "33,000원",
+          "weightLabel": "500g",
+          "unitPriceLabel": "6,600원/100g",
+          "productUrl": "https://smartstore.naver.com/rubiacoffee/products/11306896060",
+          "originalPriceLabel": "35,000원",
+          "discountRate": 0.05714285714285714,
+          "discountLabel": "5% 할인"
+        },
+        {
+          "id": "1kg-45000",
+          "price": 45000,
+          "originalPrice": 48000,
+          "weight": 1000,
+          "priceLabel": "45,000원",
+          "weightLabel": "1kg",
+          "unitPriceLabel": "4,500원/100g",
+          "productUrl": "https://smartstore.naver.com/rubiacoffee/products/5991036641",
+          "originalPriceLabel": "48,000원",
+          "discountRate": 0.0625,
+          "discountLabel": "6% 할인"
+        }
+      ],
+      "priceOptionsComplete": false,
+      "priceOptionsStatus": "partial",
+      "weightLabel": "200g / 500g / 1kg",
+      "tastingNoteEvidence": [
+        {
+          "text": "초콜릿향",
+          "sourceUrl": "https://shop-phinf.pstatic.net/20261026_54/1792943058346SG4zM_PNG/%EB%A3%A8%EB%B9%84%EC%95%84_%EC%BB%A4%ED%94%BC_%EC%84%B8%EC%9D%BC_%EC%BF%A0%ED%8F%B0_%EB%B0%B0%EB%84%88.png?type=w848",
+          "method": "image-model",
+          "group": "DARK BROWN"
+        },
+        {
+          "text": "다크초콜릿",
+          "sourceUrl": "https://shop-phinf.pstatic.net/20261026_54/1792943058346SG4zM_PNG/%EB%A3%A8%EB%B9%84%EC%95%84_%EC%BB%A4%ED%94%BC_%EC%84%B8%EC%9D%BC_%EC%BF%A0%ED%8F%B0_%EB%B0%B0%EB%84%88.png?type=w848",
+          "method": "image-model",
+          "group": "DARK BROWN"
+        },
+        {
+          "text": "부드러운 바디",
+          "sourceUrl": "https://shop-phinf.pstatic.net/20261026_54/1792943058346SG4zM_PNG/%EB%A3%A8%EB%B9%84%EC%95%84_%EC%BB%A4%ED%94%BC_%EC%84%B8%EC%9D%BC_%EC%BF%A0%ED%8F%B0_%EB%B0%B0%EB%84%88.png?type=w848",
+          "method": "image-model",
+          "group": "DARK BROWN"
+        },
+        {
+          "text": "Nutty",
+          "sourceUrl": "https://shop-phinf.pstatic.net/20240102_139/1704201655930zB0ht_PNG/03.png?type=w848",
+          "method": "image-model",
+          "process": "슈가케인 프로세스"
+        },
+        {
+          "text": "Chocolate",
+          "sourceUrl": "https://shop-phinf.pstatic.net/20240102_139/1704201655930zB0ht_PNG/03.png?type=w848",
+          "method": "image-model",
+          "process": "슈가케인 프로세스"
+        },
+        {
+          "text": "Soft",
+          "sourceUrl": "https://shop-phinf.pstatic.net/20240102_139/1704201655930zB0ht_PNG/03.png?type=w848",
+          "method": "image-model",
+          "process": "슈가케인 프로세스"
+        }
+      ],
+      "priceLabel": "16,000원",
+      "unitPriceLabel": "",
+      "discountRate": 0.0625,
+      "acidityScore": -0.4571428571428572,
+      "acidityScoreSource": "tastingNotes",
+      "groupedProductCount": 6
+    },
+    {
       "id": "루비아커피-100-에티오피아스칼렛",
       "roasterName": "루비아 커피",
       "productName": "100% 에티오피아 스칼렛",
@@ -15974,7 +17098,7 @@
       "roastLevel": "확인 필요",
       "price": 17000,
       "weight": 200,
-      "score": 88,
+      "score": 84,
       "tastingNotes": [
         "블랙커런트",
         "블루베리",
@@ -15986,9 +17110,9 @@
       "storeUrl": "https://smartstore.naver.com/rubiacoffee/category/f39ba6cbad2d4a4cb8ef45c7ce908285?cp=1",
       "imageUrl": "https://shop-phinf.pstatic.net/20250609_216/1749450761777q0T0F_PNG/100148286520175652_1239480407.png?type=f750_750",
       "isSoldOut": false,
-      "isNew": true,
+      "isNew": false,
       "lastCheckedAt": "방금",
-      "checkedMinutesAgo": 0,
+      "checkedMinutesAgo": 4,
       "tastingNoteEvidence": [
         {
           "text": "플로럴",
@@ -16083,371 +17207,6 @@
       "groupedProductCount": 6
     },
     {
-      "id": "루비아커피-다크브라운",
-      "roasterName": "루비아 커피",
-      "productName": "다크브라운",
-      "origin": "루비아 커피",
-      "process": "",
-      "roastLevel": "확인 필요",
-      "price": 14000,
-      "weight": 200,
-      "score": 87,
-      "tastingNotes": [
-        "초콜릿",
-        "견과류",
-        "부드러움",
-        "크리미"
-      ],
-      "productUrl": "https://smartstore.naver.com/rubiacoffee/products/5972034708",
-      "storeUrl": "https://smartstore.naver.com/rubiacoffee/category/f39ba6cbad2d4a4cb8ef45c7ce908285?cp=1",
-      "imageUrl": "https://shop-phinf.pstatic.net/20250609_221/1749451364702XMIqE_PNG/100395233321086208_464783819.png?type=f750_750",
-      "isSoldOut": false,
-      "isNew": true,
-      "lastCheckedAt": "방금",
-      "checkedMinutesAgo": 1,
-      "tastingNoteEvidence": [
-        {
-          "text": "초콜릿",
-          "sourceUrl": "https://shop-phinf.pstatic.net/20250108_199/17362966264194H1jg_PNG/70429493397818072_1456329903.png?type=f750_750",
-          "method": "image-model",
-          "group": "DARK BROWN"
-        },
-        {
-          "text": "견과류",
-          "sourceUrl": "https://shop-phinf.pstatic.net/20250108_199/17362966264194H1jg_PNG/70429493397818072_1456329903.png?type=f750_750",
-          "method": "image-model",
-          "group": "DARK BROWN"
-        },
-        {
-          "text": "깊고 진한 풍미",
-          "sourceUrl": "https://shop-phinf.pstatic.net/20250108_199/17362966264194H1jg_PNG/70429493397818072_1456329903.png?type=f750_750",
-          "method": "image-model",
-          "group": "DARK BROWN"
-        },
-        {
-          "text": "초콜릿",
-          "sourceUrl": "https://shop-phinf.pstatic.net/20250609_221/1749451364702XMIqE_PNG/100395233321086208_464783819.png?type=f750_750",
-          "method": "image-model",
-          "group": "Taste Note"
-        },
-        {
-          "text": "부드러움",
-          "sourceUrl": "https://shop-phinf.pstatic.net/20250609_221/1749451364702XMIqE_PNG/100395233321086208_464783819.png?type=f750_750",
-          "method": "image-model",
-          "group": "Taste Note"
-        },
-        {
-          "text": "깔끔한 뒷맛",
-          "sourceUrl": "https://shop-phinf.pstatic.net/20250609_221/1749451364702XMIqE_PNG/100395233321086208_464783819.png?type=f750_750",
-          "method": "image-model",
-          "group": "Taste Note"
-        },
-        {
-          "text": "Nutty",
-          "sourceUrl": "https://shop-phinf.pstatic.net/20240116_140/1705402980078MTjlj_PNG/03.png?type=w848",
-          "method": "image-model"
-        },
-        {
-          "text": "Chocolate",
-          "sourceUrl": "https://shop-phinf.pstatic.net/20240116_140/1705402980078MTjlj_PNG/03.png?type=w848",
-          "method": "image-model"
-        },
-        {
-          "text": "Creamy",
-          "sourceUrl": "https://shop-phinf.pstatic.net/20240116_140/1705402980078MTjlj_PNG/03.png?type=w848",
-          "method": "image-model"
-        }
-      ],
-      "priceLabel": "14,000원",
-      "unitPriceLabel": "",
-      "discountRate": 0.07142857142857142,
-      "priceOptions": [
-        {
-          "id": "200g-14000",
-          "price": 14000,
-          "originalPrice": 15000,
-          "weight": 200,
-          "priceLabel": "14,000원",
-          "weightLabel": "200g",
-          "unitPriceLabel": "7,000원/100g",
-          "productUrl": "https://smartstore.naver.com/rubiacoffee/products/5991396210",
-          "originalPriceLabel": "15,000원",
-          "discountRate": 0.06666666666666667,
-          "discountLabel": "6% 할인"
-        },
-        {
-          "id": "500g-28000",
-          "price": 28000,
-          "originalPrice": 30000,
-          "weight": 500,
-          "priceLabel": "28,000원",
-          "weightLabel": "500g",
-          "unitPriceLabel": "5,600원/100g",
-          "productUrl": "https://smartstore.naver.com/rubiacoffee/products/11307000967",
-          "originalPriceLabel": "30,000원",
-          "discountRate": 0.06666666666666667,
-          "discountLabel": "6% 할인"
-        },
-        {
-          "id": "1kg-39000",
-          "price": 39000,
-          "originalPrice": 42000,
-          "weight": 1000,
-          "priceLabel": "39,000원",
-          "weightLabel": "1kg",
-          "unitPriceLabel": "3,900원/100g",
-          "productUrl": "https://smartstore.naver.com/rubiacoffee/products/5972034708",
-          "originalPriceLabel": "42,000원",
-          "discountRate": 0.07142857142857142,
-          "discountLabel": "7% 할인"
-        }
-      ],
-      "weightLabel": "200g / 500g / 1kg",
-      "priceOptionsComplete": false,
-      "priceOptionsStatus": "partial",
-      "acidityScore": -0.35555555555555557,
-      "acidityScoreSource": "tastingNotes",
-      "groupedProductCount": 6
-    },
-    {
-      "id": "루비아커피-블루문디카페인",
-      "roasterName": "루비아 커피",
-      "productName": "블루문 디카페인",
-      "origin": "루비아 커피",
-      "process": "",
-      "roastLevel": "확인 필요",
-      "price": 16000,
-      "weight": 200,
-      "score": 85,
-      "tastingNotes": [
-        "다크초콜릿",
-        "견과류",
-        "부드러움"
-      ],
-      "productUrl": "https://smartstore.naver.com/rubiacoffee/products/5991036641",
-      "storeUrl": "https://smartstore.naver.com/rubiacoffee/category/3f7e21c90a9f454caf735af37eef72d4?cp=1",
-      "imageUrl": "https://shop-phinf.pstatic.net/20250609_196/1749450936050WDmqz_PNG/81055360576438059_162975766.png?type=f80_80",
-      "isSoldOut": false,
-      "isNew": false,
-      "lastCheckedAt": "방금",
-      "checkedMinutesAgo": 3,
-      "priceOptions": [
-        {
-          "id": "200g-16000",
-          "price": 16000,
-          "originalPrice": 17000,
-          "weight": 200,
-          "priceLabel": "16,000원",
-          "weightLabel": "200g",
-          "unitPriceLabel": "8,000원/100g",
-          "productUrl": "https://smartstore.naver.com/rubiacoffee/products/5990987020",
-          "originalPriceLabel": "17,000원",
-          "discountRate": 0.058823529411764705,
-          "discountLabel": "5% 할인"
-        },
-        {
-          "id": "500g-33000",
-          "price": 33000,
-          "originalPrice": 35000,
-          "weight": 500,
-          "priceLabel": "33,000원",
-          "weightLabel": "500g",
-          "unitPriceLabel": "6,600원/100g",
-          "productUrl": "https://smartstore.naver.com/rubiacoffee/products/11306896060",
-          "originalPriceLabel": "35,000원",
-          "discountRate": 0.05714285714285714,
-          "discountLabel": "5% 할인"
-        },
-        {
-          "id": "1kg-45000",
-          "price": 45000,
-          "originalPrice": 48000,
-          "weight": 1000,
-          "priceLabel": "45,000원",
-          "weightLabel": "1kg",
-          "unitPriceLabel": "4,500원/100g",
-          "productUrl": "https://smartstore.naver.com/rubiacoffee/products/5991036641",
-          "originalPriceLabel": "48,000원",
-          "discountRate": 0.0625,
-          "discountLabel": "6% 할인"
-        }
-      ],
-      "priceOptionsComplete": false,
-      "priceOptionsStatus": "partial",
-      "weightLabel": "200g / 500g / 1kg",
-      "tastingNoteEvidence": [
-        {
-          "text": "초콜릿향",
-          "sourceUrl": "https://shop-phinf.pstatic.net/20261026_54/1792943058346SG4zM_PNG/%EB%A3%A8%EB%B9%84%EC%95%84_%EC%BB%A4%ED%94%BC_%EC%84%B8%EC%9D%BC_%EC%BF%A0%ED%8F%B0_%EB%B0%B0%EB%84%88.png?type=w848",
-          "method": "image-model",
-          "group": "DARK BROWN"
-        },
-        {
-          "text": "다크초콜릿",
-          "sourceUrl": "https://shop-phinf.pstatic.net/20261026_54/1792943058346SG4zM_PNG/%EB%A3%A8%EB%B9%84%EC%95%84_%EC%BB%A4%ED%94%BC_%EC%84%B8%EC%9D%BC_%EC%BF%A0%ED%8F%B0_%EB%B0%B0%EB%84%88.png?type=w848",
-          "method": "image-model",
-          "group": "DARK BROWN"
-        },
-        {
-          "text": "부드러운 바디",
-          "sourceUrl": "https://shop-phinf.pstatic.net/20261026_54/1792943058346SG4zM_PNG/%EB%A3%A8%EB%B9%84%EC%95%84_%EC%BB%A4%ED%94%BC_%EC%84%B8%EC%9D%BC_%EC%BF%A0%ED%8F%B0_%EB%B0%B0%EB%84%88.png?type=w848",
-          "method": "image-model",
-          "group": "DARK BROWN"
-        },
-        {
-          "text": "Nutty",
-          "sourceUrl": "https://shop-phinf.pstatic.net/20240102_139/1704201655930zB0ht_PNG/03.png?type=w848",
-          "method": "image-model",
-          "process": "슈가케인 프로세스"
-        },
-        {
-          "text": "Chocolate",
-          "sourceUrl": "https://shop-phinf.pstatic.net/20240102_139/1704201655930zB0ht_PNG/03.png?type=w848",
-          "method": "image-model",
-          "process": "슈가케인 프로세스"
-        },
-        {
-          "text": "Soft",
-          "sourceUrl": "https://shop-phinf.pstatic.net/20240102_139/1704201655930zB0ht_PNG/03.png?type=w848",
-          "method": "image-model",
-          "process": "슈가케인 프로세스"
-        }
-      ],
-      "priceLabel": "16,000원",
-      "unitPriceLabel": "",
-      "discountRate": 0.0625,
-      "acidityScore": -0.4571428571428572,
-      "acidityScoreSource": "tastingNotes",
-      "groupedProductCount": 6
-    },
-    {
-      "id": "루비아커피-시에나",
-      "roasterName": "루비아 커피",
-      "productName": "시에나",
-      "origin": "루비아 커피",
-      "process": "",
-      "roastLevel": "확인 필요",
-      "price": 15000,
-      "weight": 200,
-      "score": 84,
-      "tastingNotes": [
-        "오렌지",
-        "블루베리",
-        "라즈베리",
-        "자두",
-        "자스민"
-      ],
-      "productUrl": "https://smartstore.naver.com/rubiacoffee/products/6084232849",
-      "storeUrl": "https://smartstore.naver.com/rubiacoffee/category/f39ba6cbad2d4a4cb8ef45c7ce908285?cp=1",
-      "imageUrl": "https://shop-phinf.pstatic.net/20250108_232/1736296692138iFgr5_PNG/11914753479068578_1906923095.png?type=f750_750",
-      "isSoldOut": false,
-      "isNew": false,
-      "lastCheckedAt": "방금",
-      "checkedMinutesAgo": 4,
-      "priceOptions": [
-        {
-          "id": "200g-15000",
-          "price": 15000,
-          "originalPrice": 16000,
-          "weight": 200,
-          "priceLabel": "15,000원",
-          "weightLabel": "200g",
-          "unitPriceLabel": "7,500원/100g",
-          "productUrl": "https://smartstore.naver.com/rubiacoffee/products/6084225944",
-          "originalPriceLabel": "16,000원",
-          "discountRate": 0.0625,
-          "discountLabel": "6% 할인"
-        },
-        {
-          "id": "500g-30000",
-          "price": 30000,
-          "originalPrice": 32000,
-          "weight": 500,
-          "priceLabel": "30,000원",
-          "weightLabel": "500g",
-          "unitPriceLabel": "6,000원/100g",
-          "productUrl": "https://smartstore.naver.com/rubiacoffee/products/11306975007",
-          "originalPriceLabel": "32,000원",
-          "discountRate": 0.0625,
-          "discountLabel": "6% 할인"
-        },
-        {
-          "id": "1kg-42000",
-          "price": 42000,
-          "originalPrice": 45000,
-          "weight": 1000,
-          "priceLabel": "42,000원",
-          "weightLabel": "1kg",
-          "unitPriceLabel": "4,200원/100g",
-          "productUrl": "https://smartstore.naver.com/rubiacoffee/products/6084232849",
-          "originalPriceLabel": "45,000원",
-          "discountRate": 0.06666666666666667,
-          "discountLabel": "6% 할인"
-        }
-      ],
-      "priceOptionsComplete": false,
-      "priceOptionsStatus": "partial",
-      "weightLabel": "200g / 500g / 1kg",
-      "tastingNoteEvidence": [
-        {
-          "text": "깔끔한",
-          "sourceUrl": "https://shop-phinf.pstatic.net/20250108_232/1736296692138iFgr5_PNG/11914753479068578_1906923095.png?type=f750_750",
-          "method": "image-model"
-        },
-        {
-          "text": "바닐라",
-          "sourceUrl": "https://shop-phinf.pstatic.net/20250108_232/1736296692138iFgr5_PNG/11914753479068578_1906923095.png?type=f750_750",
-          "method": "image-model"
-        },
-        {
-          "text": "견과류",
-          "sourceUrl": "https://shop-phinf.pstatic.net/20250108_232/1736296692138iFgr5_PNG/11914753479068578_1906923095.png?type=f750_750",
-          "method": "image-model"
-        },
-        {
-          "text": "초콜릿",
-          "sourceUrl": "https://shop-phinf.pstatic.net/20250108_232/1736296692138iFgr5_PNG/11914753479068578_1906923095.png?type=f750_750",
-          "method": "image-model"
-        },
-        {
-          "text": "블루베리",
-          "sourceUrl": "https://shop-phinf.pstatic.net/20250226_204/1740553588847YI1xi_PNG/%EC%A0%9C%EB%AA%A9%EC%9D%84-%EC%9E%85%EB%A0%A5%ED%95%B4%EC%A3%BC%EC%84%B8%EC%9A%94_-001.png?type=w848",
-          "method": "image-model"
-        },
-        {
-          "text": "자두",
-          "sourceUrl": "https://shop-phinf.pstatic.net/20250226_204/1740553588847YI1xi_PNG/%EC%A0%9C%EB%AA%A9%EC%9D%84-%EC%9E%85%EB%A0%A5%ED%95%B4%EC%A3%BC%EC%84%B8%EC%9A%94_-001.png?type=w848",
-          "method": "image-model"
-        },
-        {
-          "text": "라즈베리",
-          "sourceUrl": "https://shop-phinf.pstatic.net/20250226_204/1740553588847YI1xi_PNG/%EC%A0%9C%EB%AA%A9%EC%9D%84-%EC%9E%85%EB%A0%A5%ED%95%B4%EC%A3%BC%EC%84%B8%EC%9A%94_-001.png?type=w848",
-          "method": "image-model"
-        },
-        {
-          "text": "오렌지",
-          "sourceUrl": "https://shop-phinf.pstatic.net/20250226_204/1740553588847YI1xi_PNG/%EC%A0%9C%EB%AA%A9%EC%9D%84-%EC%9E%85%EB%A0%A5%ED%95%B4%EC%A3%BC%EC%84%B8%EC%9A%94_-001.png?type=w848",
-          "method": "image-model"
-        },
-        {
-          "text": "자스민",
-          "sourceUrl": "https://shop-phinf.pstatic.net/20250226_204/1740553588847YI1xi_PNG/%EC%A0%9C%EB%AA%A9%EC%9D%84-%EC%9E%85%EB%A0%A5%ED%95%B4%EC%A3%BC%EC%84%B8%EC%9A%94_-001.png?type=w848",
-          "method": "image-model"
-        },
-        {
-          "text": "밀크티",
-          "sourceUrl": "https://shop-phinf.pstatic.net/20250226_204/1740553588847YI1xi_PNG/%EC%A0%9C%EB%AA%A9%EC%9D%84-%EC%9E%85%EB%A0%A5%ED%95%B4%EC%A3%BC%EC%84%B8%EC%9A%94_-001.png?type=w848",
-          "method": "image-model"
-        }
-      ],
-      "priceLabel": "15,000원",
-      "unitPriceLabel": "",
-      "discountRate": 0.06666666666666667,
-      "acidityScore": 0.8545454545454546,
-      "acidityScoreSource": "tastingNotes",
-      "groupedProductCount": 6
-    },
-    {
       "id": "루비아커피-클래식이탈리안스타일피렌체",
       "roasterName": "루비아 커피",
       "productName": "클래식 이탈리안 스타일 피렌체",
@@ -16459,36 +17218,35 @@
       "score": 83,
       "tastingNotes": [
         "다크초콜릿",
-        "밀크초콜릿",
         "캐러멜",
-        "견과류"
+        "아몬드"
       ],
       "productUrl": "https://smartstore.naver.com/rubiacoffee/products/6486417168",
       "storeUrl": "https://smartstore.naver.com/rubiacoffee/category/f39ba6cbad2d4a4cb8ef45c7ce908285?cp=1",
-      "imageUrl": "https://shop-phinf.pstatic.net/20250609_73/1749451405544UoaN3_PNG/3624509092768586_1641930782.png?type=f300_300_webp",
+      "imageUrl": "https://shop-phinf.pstatic.net/20250609_73/1749451405544UoaN3_PNG/3624509092768586_1641930782.png?type=f750_750",
       "isSoldOut": false,
       "isNew": false,
       "lastCheckedAt": "방금",
       "checkedMinutesAgo": 5,
       "tastingNoteEvidence": [
         {
-          "text": "밀크 초콜릿",
-          "sourceUrl": "https://shop-phinf.pstatic.net/20250609_73/1749451405544UoaN3_PNG/3624509092768586_1641930782.png?type=f300_300_webp",
+          "text": "부드러운",
+          "sourceUrl": "https://shop-phinf.pstatic.net/20250609_73/1749451405544UoaN3_PNG/3624509092768586_1641930782.png?type=f750_750",
           "method": "image-model"
         },
         {
-          "text": "구운 견과류",
-          "sourceUrl": "https://shop-phinf.pstatic.net/20250609_73/1749451405544UoaN3_PNG/3624509092768586_1641930782.png?type=f300_300_webp",
+          "text": "아몬드",
+          "sourceUrl": "https://shop-phinf.pstatic.net/20250609_73/1749451405544UoaN3_PNG/3624509092768586_1641930782.png?type=f750_750",
+          "method": "image-model"
+        },
+        {
+          "text": "초콜릿",
+          "sourceUrl": "https://shop-phinf.pstatic.net/20250609_73/1749451405544UoaN3_PNG/3624509092768586_1641930782.png?type=f750_750",
           "method": "image-model"
         },
         {
           "text": "카라멜",
-          "sourceUrl": "https://shop-phinf.pstatic.net/20250609_73/1749451405544UoaN3_PNG/3624509092768586_1641930782.png?type=f300_300_webp",
-          "method": "image-model"
-        },
-        {
-          "text": "부드러운 바디감",
-          "sourceUrl": "https://shop-phinf.pstatic.net/20250609_73/1749451405544UoaN3_PNG/3624509092768586_1641930782.png?type=f300_300_webp",
+          "sourceUrl": "https://shop-phinf.pstatic.net/20250609_73/1749451405544UoaN3_PNG/3624509092768586_1641930782.png?type=f750_750",
           "method": "image-model"
         },
         {
@@ -16557,7 +17315,7 @@
       "weightLabel": "200g / 500g / 1kg",
       "priceOptionsComplete": false,
       "priceOptionsStatus": "partial",
-      "acidityScore": -0.6222222222222222,
+      "acidityScore": -0.6285714285714287,
       "acidityScoreSource": "tastingNotes",
       "groupedProductCount": 6
     },
@@ -19088,760 +19846,6 @@
       "groupedProductCount": 2
     },
     {
-      "id": "toch-6650495962",
-      "roasterName": "토치 커피",
-      "productName": "블렌드 3종 원두선택",
-      "origin": "토치 커피",
-      "process": "",
-      "roastLevel": "확인 필요",
-      "price": 12000,
-      "weight": 200,
-      "score": 88,
-      "tastingNotes": [
-        "베리",
-        "다크초콜릿",
-        "밀크초콜릿",
-        "브라운슈가",
-        "견과류"
-      ],
-      "productUrl": "https://smartstore.naver.com/toch/products/6650495962",
-      "storeUrl": "https://smartstore.naver.com/toch/category/046e927a14bc47dcbeb6c41524ff8bb4?cp=1",
-      "imageUrl": "https://shop-phinf.pstatic.net/20260716_67/17841850913700kXx1_JPEG/118317918448735429_1806523458.jpg?type=f750_974",
-      "isSoldOut": false,
-      "isNew": true,
-      "lastCheckedAt": "방금",
-      "checkedMinutesAgo": 0,
-      "tastingNoteEvidence": [
-        {
-          "text": "Berry and Nut",
-          "sourceUrl": "https://shop-phinf.pstatic.net/20260716_67/17841850913700kXx1_JPEG/118317918448735429_1806523458.jpg?type=f750_974",
-          "method": "image-model",
-          "group": "GLAM."
-        },
-        {
-          "text": "Sweet and well-balanced coffee with a clean and pleasant aftertaste",
-          "sourceUrl": "https://shop-phinf.pstatic.net/20260716_67/17841850913700kXx1_JPEG/118317918448735429_1806523458.jpg?type=f750_974",
-          "method": "image-model",
-          "group": "SWEET."
-        },
-        {
-          "text": "Nutty",
-          "sourceUrl": "https://shop-phinf.pstatic.net/20260716_67/17841850913700kXx1_JPEG/118317918448735429_1806523458.jpg?type=f750_974",
-          "method": "image-model",
-          "group": "SWEET."
-        },
-        {
-          "text": "Brown Sugar",
-          "sourceUrl": "https://shop-phinf.pstatic.net/20260716_67/17841850913700kXx1_JPEG/118317918448735429_1806523458.jpg?type=f750_974",
-          "method": "image-model",
-          "group": "SWEET."
-        },
-        {
-          "text": "Milk Chocolate",
-          "sourceUrl": "https://shop-phinf.pstatic.net/20260716_67/17841850913700kXx1_JPEG/118317918448735429_1806523458.jpg?type=f750_974",
-          "method": "image-model",
-          "group": "SWEET."
-        },
-        {
-          "text": "A Sophisticated Blend Crafted for the Best Morning Cup of Coffee",
-          "sourceUrl": "https://shop-phinf.pstatic.net/20260716_67/17841850913700kXx1_JPEG/118317918448735429_1806523458.jpg?type=f750_974",
-          "method": "image-model",
-          "group": "BLACK & MORE"
-        },
-        {
-          "text": "Mellow",
-          "sourceUrl": "https://shop-phinf.pstatic.net/20260716_67/17841850913700kXx1_JPEG/118317918448735429_1806523458.jpg?type=f750_974",
-          "method": "image-model",
-          "group": "BLACK & MORE"
-        },
-        {
-          "text": "Roasted Almond",
-          "sourceUrl": "https://shop-phinf.pstatic.net/20260716_67/17841850913700kXx1_JPEG/118317918448735429_1806523458.jpg?type=f750_974",
-          "method": "image-model",
-          "group": "BLACK & MORE"
-        },
-        {
-          "text": "Dark Chocolate",
-          "sourceUrl": "https://shop-phinf.pstatic.net/20260716_67/17841850913700kXx1_JPEG/118317918448735429_1806523458.jpg?type=f750_974",
-          "method": "image-model",
-          "group": "BLACK & MORE"
-        }
-      ],
-      "priceOptions": [
-        {
-          "id": "200g-12000",
-          "price": 12000,
-          "weight": 200,
-          "weightLabel": "200g",
-          "productUrl": "https://smartstore.naver.com/toch/products/6650495962",
-          "priceLabel": "12,000원",
-          "originalPriceLabel": "",
-          "unitPriceLabel": "6,000원/100g",
-          "discountRate": 0,
-          "discountLabel": ""
-        }
-      ],
-      "priceOptionsComplete": true,
-      "priceOptionsStatus": "complete",
-      "weightLabel": "200g",
-      "unitPriceLabel": "",
-      "acidityScore": -0.3272727272727272,
-      "acidityScoreSource": "tastingNotes"
-    },
-    {
-      "id": "toch-10130617351",
-      "roasterName": "토치 커피",
-      "productName": "(토치커피) 글램 앤 모어 블렌드 ( 요청불가)",
-      "origin": "토치 커피",
-      "process": "",
-      "roastLevel": "확인 필요",
-      "price": 42000,
-      "weight": 1000,
-      "score": 87,
-      "tastingNotes": [
-        "블루베리",
-        "포도",
-        "쥬시",
-        "크랜베리",
-        "석류"
-      ],
-      "productUrl": "https://smartstore.naver.com/toch/products/10130617351",
-      "storeUrl": "https://smartstore.naver.com/toch/category/046e927a14bc47dcbeb6c41524ff8bb4?cp=1",
-      "imageUrl": "https://shop-phinf.pstatic.net/20250204_59/1738638911967jEaHi_JPEG/20000600759360460_1959952668.jpg?type=f750_974",
-      "isSoldOut": false,
-      "isNew": true,
-      "lastCheckedAt": "방금",
-      "checkedMinutesAgo": 1,
-      "priceOptions": [
-        {
-          "id": "1kg-42000",
-          "price": 42000,
-          "originalPrice": 70000,
-          "weight": 1000,
-          "weightLabel": "1kg",
-          "productUrl": "https://smartstore.naver.com/toch/products/10130617351",
-          "priceLabel": "42,000원",
-          "originalPriceLabel": "70,000원",
-          "unitPriceLabel": "4,200원/100g",
-          "discountRate": 0.4,
-          "discountLabel": "40% 할인"
-        }
-      ],
-      "priceOptionsComplete": true,
-      "priceOptionsStatus": "complete",
-      "weightLabel": "1kg",
-      "tastingNoteEvidence": [
-        {
-          "text": "BLUEBERRY",
-          "sourceUrl": "https://shop-phinf.pstatic.net/20260604_204/1780551146090qCUKb_JPEG/%EC%83%81%EC%84%B8_%EA%B8%80%EB%9E%A8.jpg?type=w848",
-          "method": "image-model",
-          "process": "WASHED, NATURAL"
-        },
-        {
-          "text": "GRAPE",
-          "sourceUrl": "https://shop-phinf.pstatic.net/20260604_204/1780551146090qCUKb_JPEG/%EC%83%81%EC%84%B8_%EA%B8%80%EB%9E%A8.jpg?type=w848",
-          "method": "image-model",
-          "process": "WASHED, NATURAL"
-        },
-        {
-          "text": "POMEGRANATE",
-          "sourceUrl": "https://shop-phinf.pstatic.net/20260604_204/1780551146090qCUKb_JPEG/%EC%83%81%EC%84%B8_%EA%B8%80%EB%9E%A8.jpg?type=w848",
-          "method": "image-model",
-          "process": "WASHED, NATURAL"
-        },
-        {
-          "text": "CRANBERRY",
-          "sourceUrl": "https://shop-phinf.pstatic.net/20260604_204/1780551146090qCUKb_JPEG/%EC%83%81%EC%84%B8_%EA%B8%80%EB%9E%A8.jpg?type=w848",
-          "method": "image-model",
-          "process": "WASHED, NATURAL"
-        },
-        {
-          "text": "JUICY",
-          "sourceUrl": "https://shop-phinf.pstatic.net/20260604_204/1780551146090qCUKb_JPEG/%EC%83%81%EC%84%B8_%EA%B8%80%EB%9E%A8.jpg?type=w848",
-          "method": "image-model",
-          "process": "WASHED, NATURAL"
-        }
-      ],
-      "unitPriceLabel": "",
-      "discountRate": 0.4,
-      "acidityScore": 0.9090909090909091,
-      "acidityScoreSource": "tastingNotes"
-    },
-    {
-      "id": "toch-10130608793",
-      "roasterName": "토치 커피",
-      "productName": "(토치커피) 스윗 앤 모어 블렌드 ( 요청불가)",
-      "origin": "토치 커피",
-      "process": "",
-      "roastLevel": "확인 필요",
-      "price": 36000,
-      "weight": 1000,
-      "score": 86,
-      "tastingNotes": [
-        "밀크초콜릿",
-        "브라운슈가",
-        "견과류"
-      ],
-      "productUrl": "https://smartstore.naver.com/toch/products/10130608793",
-      "storeUrl": "https://smartstore.naver.com/toch/category/046e927a14bc47dcbeb6c41524ff8bb4?cp=1",
-      "imageUrl": "https://shop-phinf.pstatic.net/20250204_151/1738645481066ycD4f_JPEG/72778412070895600_979494050.jpg?type=f750_974",
-      "isSoldOut": false,
-      "isNew": false,
-      "lastCheckedAt": "방금",
-      "checkedMinutesAgo": 2,
-      "priceOptions": [
-        {
-          "id": "1kg-36000",
-          "price": 36000,
-          "originalPrice": 60000,
-          "weight": 1000,
-          "weightLabel": "1kg",
-          "productUrl": "https://smartstore.naver.com/toch/products/10130608793",
-          "priceLabel": "36,000원",
-          "originalPriceLabel": "60,000원",
-          "unitPriceLabel": "3,600원/100g",
-          "discountRate": 0.4,
-          "discountLabel": "40% 할인"
-        }
-      ],
-      "priceOptionsComplete": true,
-      "priceOptionsStatus": "complete",
-      "weightLabel": "1kg",
-      "tastingNoteEvidence": [
-        {
-          "text": "NUTS",
-          "sourceUrl": "https://shop-phinf.pstatic.net/20260604_288/178055151830631Mx3_JPEG/%EC%83%81%EC%84%B8_%EC%8A%A4%EC%9C%97.jpg?type=w848",
-          "method": "image-model"
-        },
-        {
-          "text": "BROWN SUGAR",
-          "sourceUrl": "https://shop-phinf.pstatic.net/20260604_288/178055151830631Mx3_JPEG/%EC%83%81%EC%84%B8_%EC%8A%A4%EC%9C%97.jpg?type=w848",
-          "method": "image-model"
-        },
-        {
-          "text": "MILK CHOCOLATE",
-          "sourceUrl": "https://shop-phinf.pstatic.net/20260604_288/178055151830631Mx3_JPEG/%EC%83%81%EC%84%B8_%EC%8A%A4%EC%9C%97.jpg?type=w848",
-          "method": "image-model"
-        },
-        {
-          "text": "MALIC",
-          "sourceUrl": "https://shop-phinf.pstatic.net/20260604_288/178055151830631Mx3_JPEG/%EC%83%81%EC%84%B8_%EC%8A%A4%EC%9C%97.jpg?type=w848",
-          "method": "image-model"
-        },
-        {
-          "text": "WELL BALANCED",
-          "sourceUrl": "https://shop-phinf.pstatic.net/20260604_288/178055151830631Mx3_JPEG/%EC%83%81%EC%84%B8_%EC%8A%A4%EC%9C%97.jpg?type=w848",
-          "method": "image-model"
-        }
-      ],
-      "unitPriceLabel": "",
-      "discountRate": 0.4,
-      "acidityScore": -0.6285714285714287,
-      "acidityScoreSource": "tastingNotes"
-    },
-    {
-      "id": "toch-10130602320",
-      "roasterName": "토치 커피",
-      "productName": "(토치커피)블랙 앤 모어 블렌드 ( 요청불가)",
-      "origin": "토치 커피",
-      "process": "",
-      "roastLevel": "확인 필요",
-      "price": 36000,
-      "weight": 1000,
-      "score": 85,
-      "tastingNotes": [
-        "다크초콜릿",
-        "볶은아몬드",
-        "긴 여운"
-      ],
-      "productUrl": "https://smartstore.naver.com/toch/products/10130602320",
-      "storeUrl": "https://smartstore.naver.com/toch/category/046e927a14bc47dcbeb6c41524ff8bb4?cp=1",
-      "imageUrl": "https://shop-phinf.pstatic.net/20250204_14/17386466166504KAFr_JPEG/72779445700209431_1924960634.jpg?type=f750_974",
-      "isSoldOut": false,
-      "isNew": false,
-      "lastCheckedAt": "방금",
-      "checkedMinutesAgo": 3,
-      "priceOptions": [
-        {
-          "id": "1kg-36000",
-          "price": 36000,
-          "originalPrice": 60000,
-          "weight": 1000,
-          "weightLabel": "1kg",
-          "productUrl": "https://smartstore.naver.com/toch/products/10130602320",
-          "priceLabel": "36,000원",
-          "originalPriceLabel": "60,000원",
-          "unitPriceLabel": "3,600원/100g",
-          "discountRate": 0.4,
-          "discountLabel": "40% 할인"
-        }
-      ],
-      "priceOptionsComplete": true,
-      "priceOptionsStatus": "complete",
-      "weightLabel": "1kg",
-      "tastingNoteEvidence": [
-        {
-          "text": "ROASTED ALMOND",
-          "sourceUrl": "https://shop-phinf.pstatic.net/20260604_77/1780552198107FdMHG_JPEG/%EC%83%81%EC%84%B8_%EB%B8%94%EB%9E%99.jpg?type=w848",
-          "method": "image-model",
-          "process": "WASHED"
-        },
-        {
-          "text": "DARK CHOCOLATE",
-          "sourceUrl": "https://shop-phinf.pstatic.net/20260604_77/1780552198107FdMHG_JPEG/%EC%83%81%EC%84%B8_%EB%B8%94%EB%9E%99.jpg?type=w848",
-          "method": "image-model",
-          "process": "WASHED"
-        },
-        {
-          "text": "CACAO",
-          "sourceUrl": "https://shop-phinf.pstatic.net/20260604_77/1780552198107FdMHG_JPEG/%EC%83%81%EC%84%B8_%EB%B8%94%EB%9E%99.jpg?type=w848",
-          "method": "image-model",
-          "process": "WASHED"
-        },
-        {
-          "text": "SWEET",
-          "sourceUrl": "https://shop-phinf.pstatic.net/20260604_77/1780552198107FdMHG_JPEG/%EC%83%81%EC%84%B8_%EB%B8%94%EB%9E%99.jpg?type=w848",
-          "method": "image-model",
-          "process": "WASHED"
-        },
-        {
-          "text": "LONG AFTERTASTE",
-          "sourceUrl": "https://shop-phinf.pstatic.net/20260604_77/1780552198107FdMHG_JPEG/%EC%83%81%EC%84%B8_%EB%B8%94%EB%9E%99.jpg?type=w848",
-          "method": "image-model",
-          "process": "WASHED"
-        }
-      ],
-      "unitPriceLabel": "",
-      "discountRate": 0.4,
-      "acidityScore": -0.4571428571428572,
-      "acidityScoreSource": "tastingNotes"
-    },
-    {
-      "id": "toch-13912822922",
-      "roasterName": "토치 커피",
-      "productName": "시즈널 블렌드 Begin & More",
-      "origin": "토치 커피",
-      "process": "",
-      "roastLevel": "확인 필요",
-      "price": 19500,
-      "weight": 150,
-      "score": 84,
-      "tastingNotes": [],
-      "productUrl": "https://smartstore.naver.com/toch/products/13912822922",
-      "storeUrl": "https://smartstore.naver.com/toch/category/046e927a14bc47dcbeb6c41524ff8bb4?cp=1",
-      "imageUrl": "https://shop-phinf.pstatic.net/20261201_82/1796099727459hJyId_JPEG/17291142908322951_34344096.jpg?type=f500_650_webp",
-      "isSoldOut": false,
-      "isNew": false,
-      "lastCheckedAt": "방금",
-      "checkedMinutesAgo": 4,
-      "tastingNoteEvidence": [],
-      "acidityScore": null,
-      "acidityScoreSource": "tastingNotes"
-    },
-    {
-      "id": "toch-13834647945",
-      "roasterName": "토치 커피",
-      "productName": "블렌드 3종",
-      "origin": "토치 커피",
-      "process": "",
-      "roastLevel": "확인 필요",
-      "price": 24000,
-      "weight": 500,
-      "score": 83,
-      "tastingNotes": [
-        "시트러스",
-        "라즈베리",
-        "다크초콜릿",
-        "밀크초콜릿",
-        "구운향"
-      ],
-      "productUrl": "https://smartstore.naver.com/toch/products/13834647945",
-      "storeUrl": "https://smartstore.naver.com/toch/category/046e927a14bc47dcbeb6c41524ff8bb4?cp=1",
-      "imageUrl": "https://shop-phinf.pstatic.net/20260716_67/17841850913700kXx1_JPEG/118317918448735429_1806523458.jpg?type=f500_650_webp",
-      "isSoldOut": false,
-      "isNew": false,
-      "lastCheckedAt": "방금",
-      "checkedMinutesAgo": 5,
-      "tastingNoteEvidence": [
-        {
-          "text": "Citrus",
-          "sourceUrl": "https://shop-phinf.pstatic.net/20260716_67/17841850913700kXx1_JPEG/118317918448735429_1806523458.jpg?type=f500_650_webp",
-          "method": "image-model",
-          "group": "GLAM."
-        },
-        {
-          "text": "Raspberry",
-          "sourceUrl": "https://shop-phinf.pstatic.net/20260716_67/17841850913700kXx1_JPEG/118317918448735429_1806523458.jpg?type=f500_650_webp",
-          "method": "image-model",
-          "group": "GLAM."
-        },
-        {
-          "text": "Nutty",
-          "sourceUrl": "https://shop-phinf.pstatic.net/20260716_67/17841850913700kXx1_JPEG/118317918448735429_1806523458.jpg?type=f500_650_webp",
-          "method": "image-model",
-          "group": "SWEET. & MORE"
-        },
-        {
-          "text": "Milk Chocolate",
-          "sourceUrl": "https://shop-phinf.pstatic.net/20260716_67/17841850913700kXx1_JPEG/118317918448735429_1806523458.jpg?type=f500_650_webp",
-          "method": "image-model",
-          "group": "SWEET. & MORE"
-        },
-        {
-          "text": "Mellow Milk",
-          "sourceUrl": "https://shop-phinf.pstatic.net/20260716_67/17841850913700kXx1_JPEG/118317918448735429_1806523458.jpg?type=f500_650_webp",
-          "method": "image-model",
-          "group": "BLACK & MORE"
-        },
-        {
-          "text": "Roasted Peanut",
-          "sourceUrl": "https://shop-phinf.pstatic.net/20260716_67/17841850913700kXx1_JPEG/118317918448735429_1806523458.jpg?type=f500_650_webp",
-          "method": "image-model",
-          "group": "BLACK & MORE"
-        },
-        {
-          "text": "Dark Chocolate",
-          "sourceUrl": "https://shop-phinf.pstatic.net/20260716_67/17841850913700kXx1_JPEG/118317918448735429_1806523458.jpg?type=f500_650_webp",
-          "method": "image-model",
-          "group": "BLACK & MORE"
-        }
-      ],
-      "priceOptions": [
-        {
-          "id": "500g-24000",
-          "price": 24000,
-          "weight": 500,
-          "weightLabel": "500g",
-          "productUrl": "https://smartstore.naver.com/toch/products/13834647945",
-          "priceLabel": "24,000원",
-          "originalPriceLabel": "",
-          "unitPriceLabel": "4,800원/100g",
-          "discountRate": 0,
-          "discountLabel": ""
-        }
-      ],
-      "priceOptionsComplete": true,
-      "priceOptionsStatus": "complete",
-      "weightLabel": "500g",
-      "unitPriceLabel": "",
-      "acidityScore": 0,
-      "acidityScoreSource": "tastingNotes"
-    },
-    {
-      "id": "토치커피-온두라스아르투로파즈엘탕고게이샤drd내추럴",
-      "roasterName": "토치 커피",
-      "productName": "온두라스 아르투로 파즈 엘 탕고 게이샤 DRD 내추럴",
-      "origin": "토치 커피",
-      "process": "",
-      "roastLevel": "확인 필요",
-      "price": 16000,
-      "weight": 50,
-      "score": 82,
-      "tastingNotes": [],
-      "productUrl": "https://smartstore.naver.com/toch/products/13794314262",
-      "storeUrl": "https://smartstore.naver.com/toch/category/6bd2883247b64b1d868dd3405acc63d1?cp=1",
-      "imageUrl": "https://shop-phinf.pstatic.net/20261201_269/1796091888728U0M3t_JPEG/50713626671346674_1575102925.jpg?type=f500_650_webp",
-      "isSoldOut": false,
-      "isNew": false,
-      "lastCheckedAt": "방금",
-      "checkedMinutesAgo": 6,
-      "priceLabel": "16,000원",
-      "unitPriceLabel": "",
-      "priceOptions": [
-        {
-          "id": "50g-16000",
-          "price": 16000,
-          "weight": 50,
-          "priceLabel": "16,000원",
-          "weightLabel": "50g",
-          "unitPriceLabel": "32,000원/100g",
-          "productUrl": "https://smartstore.naver.com/toch/products/13848061296",
-          "originalPriceLabel": "",
-          "discountRate": 0,
-          "discountLabel": ""
-        },
-        {
-          "id": "100g-30000",
-          "price": 30000,
-          "weight": 100,
-          "priceLabel": "30,000원",
-          "weightLabel": "100g",
-          "unitPriceLabel": "30,000원/100g",
-          "productUrl": "https://smartstore.naver.com/toch/products/13794314262",
-          "originalPriceLabel": "",
-          "discountRate": 0,
-          "discountLabel": ""
-        }
-      ],
-      "weightLabel": "50g / 100g",
-      "priceOptionsComplete": false,
-      "priceOptionsStatus": "partial",
-      "tastingNoteEvidence": [],
-      "acidityScore": null,
-      "acidityScoreSource": "tastingNotes",
-      "groupedProductCount": 2
-    },
-    {
-      "id": "toch-13825172429",
-      "roasterName": "토치 커피",
-      "productName": "니카라과 베스트 오브 마라고스 6위 라 네블리나 파카마라 워시드",
-      "origin": "토치 커피",
-      "process": "",
-      "roastLevel": "확인 필요",
-      "price": 20000,
-      "weight": 150,
-      "score": 81,
-      "tastingNotes": [],
-      "productUrl": "https://smartstore.naver.com/toch/products/13825172429",
-      "storeUrl": "https://smartstore.naver.com/toch/category/6bd2883247b64b1d868dd3405acc63d1?cp=1",
-      "imageUrl": "https://shop-phinf.pstatic.net/20261119_218/17950537409379nEPx_JPEG/129186662851141399_708810764.jpg?type=f500_650_webp",
-      "isSoldOut": false,
-      "isNew": false,
-      "lastCheckedAt": "방금",
-      "checkedMinutesAgo": 7,
-      "tastingNoteEvidence": [],
-      "acidityScore": null,
-      "acidityScoreSource": "tastingNotes"
-    },
-    {
-      "id": "toch-13825150638",
-      "roasterName": "토치 커피",
-      "productName": "온두라스 엘 라우렐 파라이네마 워시드 Lot. 1",
-      "origin": "토치 커피",
-      "process": "",
-      "roastLevel": "확인 필요",
-      "price": 18500,
-      "weight": 200,
-      "score": 80,
-      "tastingNotes": [],
-      "productUrl": "https://smartstore.naver.com/toch/products/13825150638",
-      "storeUrl": "https://smartstore.naver.com/toch/category/6bd2883247b64b1d868dd3405acc63d1?cp=1",
-      "imageUrl": "https://shop-phinf.pstatic.net/20261119_134/1795054220366JQdRJ_JPEG/71541528449498183_590682259.jpg?type=f500_650_webp",
-      "isSoldOut": false,
-      "isNew": false,
-      "lastCheckedAt": "방금",
-      "checkedMinutesAgo": 8,
-      "tastingNoteEvidence": [],
-      "acidityScore": null,
-      "acidityScoreSource": "tastingNotes"
-    },
-    {
-      "id": "토치커피-디카페인-콜롬비아우일라피탈리토디카페인슈가케인ea",
-      "roasterName": "토치 커피",
-      "productName": "디카페인 - 콜롬비아 우일라 피탈리토 디카페인 슈가케인 EA",
-      "origin": "토치 커피",
-      "process": "",
-      "roastLevel": "확인 필요",
-      "price": 13500,
-      "weight": 200,
-      "score": 79,
-      "tastingNotes": [
-        "사과",
-        "밀크초콜릿",
-        "호박",
-        "부드러움"
-      ],
-      "productUrl": "https://smartstore.naver.com/toch/products/13821252844",
-      "storeUrl": "https://smartstore.naver.com/toch/category/9ff908ee7a0341fc9e1789b13b68e6d1?cp=1",
-      "imageUrl": "https://shop-phinf.pstatic.net/20250203_270/1738559951834KvrEt_JPEG/50198853766752258_1428587337.jpg?type=f640_832_webp",
-      "isSoldOut": false,
-      "isNew": false,
-      "lastCheckedAt": "방금",
-      "checkedMinutesAgo": 9,
-      "tastingNoteEvidence": [
-        {
-          "text": "DRIED APPLE",
-          "sourceUrl": "https://shop-phinf.pstatic.net/20260609_247/1780984525042w3TaO_JPEG/%EC%83%81%EC%84%B8_%EB%94%94%EC%B9%B4%ED%8E%98%EC%9D%B8.jpg?type=w848",
-          "method": "image-model",
-          "process": "SUGAR CANE(EA)"
-        },
-        {
-          "text": "CHESTNUT",
-          "sourceUrl": "https://shop-phinf.pstatic.net/20260609_247/1780984525042w3TaO_JPEG/%EC%83%81%EC%84%B8_%EB%94%94%EC%B9%B4%ED%8E%98%EC%9D%B8.jpg?type=w848",
-          "method": "image-model",
-          "process": "SUGAR CANE(EA)"
-        },
-        {
-          "text": "PUMPKIN",
-          "sourceUrl": "https://shop-phinf.pstatic.net/20260609_247/1780984525042w3TaO_JPEG/%EC%83%81%EC%84%B8_%EB%94%94%EC%B9%B4%ED%8E%98%EC%9D%B8.jpg?type=w848",
-          "method": "image-model",
-          "process": "SUGAR CANE(EA)"
-        },
-        {
-          "text": "MILK CHOCOLATE",
-          "sourceUrl": "https://shop-phinf.pstatic.net/20260609_247/1780984525042w3TaO_JPEG/%EC%83%81%EC%84%B8_%EB%94%94%EC%B9%B4%ED%8E%98%EC%9D%B8.jpg?type=w848",
-          "method": "image-model",
-          "process": "SUGAR CANE(EA)"
-        },
-        {
-          "text": "SOFT",
-          "sourceUrl": "https://shop-phinf.pstatic.net/20260609_247/1780984525042w3TaO_JPEG/%EC%83%81%EC%84%B8_%EB%94%94%EC%B9%B4%ED%8E%98%EC%9D%B8.jpg?type=w848",
-          "method": "image-model",
-          "process": "SUGAR CANE(EA)"
-        }
-      ],
-      "priceLabel": "13,500원",
-      "unitPriceLabel": "",
-      "priceOptions": [
-        {
-          "id": "200g-13500",
-          "price": 13500,
-          "weight": 200,
-          "priceLabel": "13,500원",
-          "weightLabel": "200g",
-          "unitPriceLabel": "6,750원/100g",
-          "productUrl": "https://smartstore.naver.com/toch/products/12166525780",
-          "originalPriceLabel": "",
-          "discountRate": 0,
-          "discountLabel": ""
-        },
-        {
-          "id": "1kg-40500",
-          "price": 40500,
-          "weight": 1000,
-          "priceLabel": "40,500원",
-          "weightLabel": "1kg",
-          "unitPriceLabel": "4,050원/100g",
-          "productUrl": "https://smartstore.naver.com/toch/products/13821252844",
-          "originalPriceLabel": "",
-          "discountRate": 0,
-          "discountLabel": ""
-        }
-      ],
-      "weightLabel": "200g / 1kg",
-      "priceOptionsComplete": false,
-      "priceOptionsStatus": "partial",
-      "acidityScore": -0.04444444444444443,
-      "acidityScoreSource": "tastingNotes",
-      "groupedProductCount": 2
-    },
-    {
-      "id": "toch-13794297334",
-      "roasterName": "토치 커피",
-      "productName": "케냐 키리마라 에스테이트 랏 023 Sl28 루이루11 내추럴",
-      "origin": "토치 커피",
-      "process": "",
-      "roastLevel": "확인 필요",
-      "price": 17000,
-      "weight": 200,
-      "score": 77,
-      "tastingNotes": [],
-      "productUrl": "https://smartstore.naver.com/toch/products/13794297334",
-      "storeUrl": "https://smartstore.naver.com/toch/category/6bd2883247b64b1d868dd3405acc63d1?cp=1",
-      "imageUrl": "",
-      "isSoldOut": false,
-      "isNew": false,
-      "lastCheckedAt": "방금",
-      "checkedMinutesAgo": 11,
-      "tastingNoteEvidence": [],
-      "acidityScore": null,
-      "acidityScoreSource": "tastingNotes"
-    },
-    {
-      "id": "toch-13725054700",
-      "roasterName": "토치 커피",
-      "productName": "파나마 로스 라호네스 랏 밤부 8620 게이샤 허니",
-      "origin": "토치 커피",
-      "process": "",
-      "roastLevel": "확인 필요",
-      "price": 50000,
-      "weight": 200,
-      "score": 76,
-      "tastingNotes": [],
-      "productUrl": "https://smartstore.naver.com/toch/products/13725054700",
-      "storeUrl": "https://smartstore.naver.com/toch/category/6bd2883247b64b1d868dd3405acc63d1?cp=1",
-      "imageUrl": "",
-      "isSoldOut": false,
-      "isNew": false,
-      "lastCheckedAt": "방금",
-      "checkedMinutesAgo": 12,
-      "tastingNoteEvidence": [],
-      "acidityScore": null,
-      "acidityScoreSource": "tastingNotes"
-    },
-    {
-      "id": "toch-12459923606",
-      "roasterName": "토치 커피",
-      "productName": "에티오피아 알로 차리초 74158 내추럴",
-      "origin": "토치 커피",
-      "process": "",
-      "roastLevel": "확인 필요",
-      "price": 17500,
-      "weight": 200,
-      "score": 75,
-      "tastingNotes": [],
-      "productUrl": "https://smartstore.naver.com/toch/products/12459923606",
-      "storeUrl": "https://smartstore.naver.com/toch/category/6bd2883247b64b1d868dd3405acc63d1?cp=1",
-      "imageUrl": "",
-      "isSoldOut": false,
-      "isNew": false,
-      "lastCheckedAt": "방금",
-      "checkedMinutesAgo": 13,
-      "tastingNoteEvidence": [],
-      "acidityScore": null,
-      "acidityScoreSource": "tastingNotes"
-    },
-    {
-      "id": "toch-11523901330",
-      "roasterName": "토치 커피",
-      "productName": "에티오피아 게뎁 한데니 메츄어 에얼룸 모디파이드 워시드",
-      "origin": "토치 커피",
-      "process": "",
-      "roastLevel": "확인 필요",
-      "price": 18500,
-      "weight": 200,
-      "score": 73,
-      "tastingNotes": [
-        "자몽",
-        "블랙커런트",
-        "블랙베리",
-        "홍차",
-        "브라운슈가"
-      ],
-      "productUrl": "https://smartstore.naver.com/toch/products/11523901330",
-      "storeUrl": "https://smartstore.naver.com/toch/category/6bd2883247b64b1d868dd3405acc63d1?cp=1",
-      "imageUrl": "",
-      "isSoldOut": false,
-      "isNew": false,
-      "lastCheckedAt": "방금",
-      "checkedMinutesAgo": 15,
-      "tastingNoteEvidence": [
-        {
-          "text": "GRAPEFRUIT",
-          "sourceUrl": "https://shop-phinf.pstatic.net/20261103_43/1793673708868kkd7h_JPEG/11%EC%9B%94-06.jpg?type=w848",
-          "method": "image-model",
-          "process": "FULLY WASHED"
-        },
-        {
-          "text": "BLACK TEA",
-          "sourceUrl": "https://shop-phinf.pstatic.net/20261103_43/1793673708868kkd7h_JPEG/11%EC%9B%94-06.jpg?type=w848",
-          "method": "image-model",
-          "process": "FULLY WASHED"
-        },
-        {
-          "text": "BLACKCURRANT",
-          "sourceUrl": "https://shop-phinf.pstatic.net/20261103_43/1793673708868kkd7h_JPEG/11%EC%9B%94-06.jpg?type=w848",
-          "method": "image-model",
-          "process": "FULLY WASHED"
-        },
-        {
-          "text": "BLACKBERRY",
-          "sourceUrl": "https://shop-phinf.pstatic.net/20261103_43/1793673708868kkd7h_JPEG/11%EC%9B%94-06.jpg?type=w848",
-          "method": "image-model",
-          "process": "FULLY WASHED"
-        },
-        {
-          "text": "BROWN SUGAR",
-          "sourceUrl": "https://shop-phinf.pstatic.net/20261103_43/1793673708868kkd7h_JPEG/11%EC%9B%94-06.jpg?type=w848",
-          "method": "image-model",
-          "process": "FULLY WASHED"
-        }
-      ],
-      "acidityScore": 0.5636363636363636,
-      "acidityScoreSource": "tastingNotes",
-      "tastingNotesPreservedAt": "2026-12-02T13:50:31.756Z"
-    },
-    {
       "id": "로스터릭-만개블랜드",
       "roasterName": "로스터릭",
       "productName": "만개 블랜드",
@@ -22162,13 +22166,14 @@
         }
       ],
       "productUrl": "https://www.terarosa.com/product/detail/?ItemCode=100704",
-      "imageUrl": "https://www.terarosa.com/UpImg/item/detail/20261030020712_1793326032594_bKI3hvi72i.webp",
+      "imageUrl": "https://www.terarosa.com/UpImg/item/list/20261030020708_1793326028761_HHsSbJSCFG.png",
       "isSoldOut": false,
       "isNew": false,
       "lastCheckedAt": "방금 전",
       "checkedMinutesAgo": 0,
       "acidityScore": -0.19999999999999998,
-      "acidityScoreSource": "tastingNotes"
+      "acidityScoreSource": "tastingNotes",
+      "tastingNotesPreservedAt": "2026-12-09T13:00:04.814Z"
     },
     {
       "id": "terarosa-100643",
@@ -22465,147 +22470,6 @@
       "lastCheckedAt": "방금 전",
       "checkedMinutesAgo": 0,
       "acidityScore": -0.4571428571428572,
-      "acidityScoreSource": "tastingNotes"
-    },
-    {
-      "id": "헬카페-밸런스블렌드커피",
-      "roasterName": "헬카페",
-      "productName": "밸런스 블렌드 커피",
-      "origin": "Blend",
-      "process": "Blend",
-      "roastLevel": "확인 필요",
-      "price": 13000,
-      "weight": 200,
-      "weightLabel": "200g / 1kg",
-      "priceLabel": "13,000원",
-      "priceOptions": [
-        {
-          "id": "200g-13000",
-          "price": 13000,
-          "weight": 200,
-          "priceLabel": "13,000원",
-          "weightLabel": "200g",
-          "unitPriceLabel": "6,500원/100g",
-          "productUrl": "https://hellcafe.co.kr/product/detail.html?product_no=30&cate_no=1&display_group=2",
-          "originalPriceLabel": "",
-          "discountRate": 0,
-          "discountLabel": ""
-        },
-        {
-          "id": "1kg-48000",
-          "price": 48000,
-          "weight": 1000,
-          "priceLabel": "48,000원",
-          "weightLabel": "1kg",
-          "unitPriceLabel": "4,800원/100g",
-          "productUrl": "https://hellcafe.co.kr/product/detail.html?product_no=31&cate_no=1&display_group=2",
-          "originalPriceLabel": "",
-          "discountRate": 0,
-          "discountLabel": ""
-        }
-      ],
-      "priceOptionsComplete": true,
-      "score": 83,
-      "tastingNotes": [],
-      "tastingNoteEvidence": [],
-      "productUrl": "https://hellcafe.co.kr/product/detail.html?product_no=31&cate_no=1&display_group=2",
-      "imageUrl": "https://hellcafe.co.kr/web/product/medium/202101/52fd2f889a9c7dc89ad6cb63ac4bcdab.png",
-      "isSoldOut": false,
-      "isNew": false,
-      "lastCheckedAt": "방금 전",
-      "checkedMinutesAgo": 0,
-      "variety": "",
-      "farm": "",
-      "blendComposition": [],
-      "tasteScale": null,
-      "unitPriceLabel": "",
-      "priceOptionsStatus": "complete",
-      "acidityScore": null,
-      "acidityScoreSource": "tastingNotes",
-      "groupedProductCount": 3
-    },
-    {
-      "id": "헬카페-강배전블렌드커피",
-      "roasterName": "헬카페",
-      "productName": "강배전 블렌드 커피",
-      "origin": "Blend",
-      "process": "Blend",
-      "roastLevel": "Dark",
-      "price": 14000,
-      "weight": 200,
-      "weightLabel": "200g / 1kg",
-      "priceLabel": "14,000원",
-      "priceOptions": [
-        {
-          "id": "200g-14000",
-          "price": 14000,
-          "weight": 200,
-          "priceLabel": "14,000원",
-          "weightLabel": "200g",
-          "unitPriceLabel": "7,000원/100g",
-          "productUrl": "https://hellcafe.co.kr/product/detail.html?product_no=32&cate_no=1&display_group=2",
-          "originalPriceLabel": "",
-          "discountRate": 0,
-          "discountLabel": ""
-        },
-        {
-          "id": "1kg-52000",
-          "price": 52000,
-          "weight": 1000,
-          "priceLabel": "52,000원",
-          "weightLabel": "1kg",
-          "unitPriceLabel": "5,200원/100g",
-          "productUrl": "https://hellcafe.co.kr/product/detail.html?product_no=33&cate_no=1&display_group=2",
-          "originalPriceLabel": "",
-          "discountRate": 0,
-          "discountLabel": ""
-        }
-      ],
-      "priceOptionsComplete": true,
-      "score": 83,
-      "tastingNotes": [],
-      "tastingNoteEvidence": [],
-      "productUrl": "https://hellcafe.co.kr/product/detail.html?product_no=33&cate_no=1&display_group=2",
-      "imageUrl": "https://hellcafe.co.kr/web/product/medium/202101/d2ae871ab9537a8ecdace949d36632c5.png",
-      "isSoldOut": false,
-      "isNew": false,
-      "lastCheckedAt": "방금 전",
-      "checkedMinutesAgo": 0,
-      "variety": "",
-      "farm": "",
-      "blendComposition": [],
-      "tasteScale": null,
-      "unitPriceLabel": "",
-      "priceOptionsStatus": "complete",
-      "acidityScore": null,
-      "acidityScoreSource": "tastingNotes",
-      "groupedProductCount": 3
-    },
-    {
-      "id": "hellcafe-60",
-      "roasterName": "헬카페",
-      "productName": "헬카페 클래식 커피 1kg",
-      "origin": "확인 필요",
-      "process": "확인 필요",
-      "roastLevel": "확인 필요",
-      "price": 208000,
-      "weight": 1000,
-      "priceOptionsComplete": false,
-      "score": 86,
-      "tastingNotes": [],
-      "tastingNoteEvidence": [],
-      "productUrl": "https://hellcafe.co.kr/product/detail.html?product_no=60&cate_no=1&display_group=2",
-      "imageUrl": "https://hellcafe.co.kr/web/product/medium/202201/eab428a8b318e52f0fade8ae6711bb16.png",
-      "isSoldOut": true,
-      "isNew": false,
-      "lastCheckedAt": "방금 전",
-      "checkedMinutesAgo": 0,
-      "variety": "",
-      "farm": "",
-      "blendComposition": [],
-      "tasteScale": null,
-      "priceOptionsStatus": "partial",
-      "acidityScore": null,
       "acidityScoreSource": "tastingNotes"
     },
     {
@@ -23521,6 +23385,147 @@
       "priceOptionsStatus": "partial",
       "acidityScore": -0.2,
       "acidityScoreSource": "tasteScale"
+    },
+    {
+      "id": "헬카페-밸런스블렌드커피",
+      "roasterName": "헬카페",
+      "productName": "밸런스 블렌드 커피",
+      "origin": "Blend",
+      "process": "Blend",
+      "roastLevel": "확인 필요",
+      "price": 13000,
+      "weight": 200,
+      "weightLabel": "200g / 1kg",
+      "priceLabel": "13,000원",
+      "priceOptions": [
+        {
+          "id": "200g-13000",
+          "price": 13000,
+          "weight": 200,
+          "priceLabel": "13,000원",
+          "weightLabel": "200g",
+          "unitPriceLabel": "6,500원/100g",
+          "productUrl": "https://hellcafe.co.kr/product/detail.html?product_no=30&cate_no=1&display_group=2",
+          "originalPriceLabel": "",
+          "discountRate": 0,
+          "discountLabel": ""
+        },
+        {
+          "id": "1kg-48000",
+          "price": 48000,
+          "weight": 1000,
+          "priceLabel": "48,000원",
+          "weightLabel": "1kg",
+          "unitPriceLabel": "4,800원/100g",
+          "productUrl": "https://hellcafe.co.kr/product/detail.html?product_no=31&cate_no=1&display_group=2",
+          "originalPriceLabel": "",
+          "discountRate": 0,
+          "discountLabel": ""
+        }
+      ],
+      "priceOptionsComplete": true,
+      "score": 83,
+      "tastingNotes": [],
+      "tastingNoteEvidence": [],
+      "productUrl": "https://hellcafe.co.kr/product/detail.html?product_no=31&cate_no=1&display_group=2",
+      "imageUrl": "https://hellcafe.co.kr/web/product/medium/202101/52fd2f889a9c7dc89ad6cb63ac4bcdab.png",
+      "isSoldOut": false,
+      "isNew": false,
+      "lastCheckedAt": "방금 전",
+      "checkedMinutesAgo": 0,
+      "variety": "",
+      "farm": "",
+      "blendComposition": [],
+      "tasteScale": null,
+      "unitPriceLabel": "",
+      "priceOptionsStatus": "complete",
+      "acidityScore": null,
+      "acidityScoreSource": "tastingNotes",
+      "groupedProductCount": 3
+    },
+    {
+      "id": "헬카페-강배전블렌드커피",
+      "roasterName": "헬카페",
+      "productName": "강배전 블렌드 커피",
+      "origin": "Blend",
+      "process": "Blend",
+      "roastLevel": "Dark",
+      "price": 14000,
+      "weight": 200,
+      "weightLabel": "200g / 1kg",
+      "priceLabel": "14,000원",
+      "priceOptions": [
+        {
+          "id": "200g-14000",
+          "price": 14000,
+          "weight": 200,
+          "priceLabel": "14,000원",
+          "weightLabel": "200g",
+          "unitPriceLabel": "7,000원/100g",
+          "productUrl": "https://hellcafe.co.kr/product/detail.html?product_no=32&cate_no=1&display_group=2",
+          "originalPriceLabel": "",
+          "discountRate": 0,
+          "discountLabel": ""
+        },
+        {
+          "id": "1kg-52000",
+          "price": 52000,
+          "weight": 1000,
+          "priceLabel": "52,000원",
+          "weightLabel": "1kg",
+          "unitPriceLabel": "5,200원/100g",
+          "productUrl": "https://hellcafe.co.kr/product/detail.html?product_no=33&cate_no=1&display_group=2",
+          "originalPriceLabel": "",
+          "discountRate": 0,
+          "discountLabel": ""
+        }
+      ],
+      "priceOptionsComplete": true,
+      "score": 83,
+      "tastingNotes": [],
+      "tastingNoteEvidence": [],
+      "productUrl": "https://hellcafe.co.kr/product/detail.html?product_no=33&cate_no=1&display_group=2",
+      "imageUrl": "https://hellcafe.co.kr/web/product/medium/202101/d2ae871ab9537a8ecdace949d36632c5.png",
+      "isSoldOut": false,
+      "isNew": false,
+      "lastCheckedAt": "방금 전",
+      "checkedMinutesAgo": 0,
+      "variety": "",
+      "farm": "",
+      "blendComposition": [],
+      "tasteScale": null,
+      "unitPriceLabel": "",
+      "priceOptionsStatus": "complete",
+      "acidityScore": null,
+      "acidityScoreSource": "tastingNotes",
+      "groupedProductCount": 3
+    },
+    {
+      "id": "hellcafe-60",
+      "roasterName": "헬카페",
+      "productName": "헬카페 클래식 커피 1kg",
+      "origin": "확인 필요",
+      "process": "확인 필요",
+      "roastLevel": "확인 필요",
+      "price": 208000,
+      "weight": 1000,
+      "priceOptionsComplete": false,
+      "score": 86,
+      "tastingNotes": [],
+      "tastingNoteEvidence": [],
+      "productUrl": "https://hellcafe.co.kr/product/detail.html?product_no=60&cate_no=1&display_group=2",
+      "imageUrl": "https://hellcafe.co.kr/web/product/medium/202201/eab428a8b318e52f0fade8ae6711bb16.png",
+      "isSoldOut": true,
+      "isNew": false,
+      "lastCheckedAt": "방금 전",
+      "checkedMinutesAgo": 0,
+      "variety": "",
+      "farm": "",
+      "blendComposition": [],
+      "tasteScale": null,
+      "priceOptionsStatus": "partial",
+      "acidityScore": null,
+      "acidityScoreSource": "tastingNotes"
     },
     {
       "id": "namusairo-658",
@@ -32971,7 +32976,7 @@
     "preservedRoasterProductCount": 0,
     "preservedDiscountCount": 0,
     "preservedOfficialDetailCount": 2,
-    "preservedTastingNoteCount": 10,
+    "preservedTastingNoteCount": 11,
     "staleProductCount": 0,
     "collectionRuns": [
       {
@@ -33010,17 +33015,17 @@
         "usedFallback": false
       },
       {
-        "sourceId": "michelecoffee",
-        "roasterName": "미켈레커피",
-        "status": "complete",
-        "itemCount": 30,
-        "usedFallback": false
-      },
-      {
         "sourceId": "alegriacoffee",
         "roasterName": "ACR 알레그리아 커피",
         "status": "complete",
         "itemCount": 18,
+        "usedFallback": false
+      },
+      {
+        "sourceId": "michelecoffee",
+        "roasterName": "미켈레커피",
+        "status": "complete",
+        "itemCount": 30,
         "usedFallback": false
       },
       {
@@ -33045,17 +33050,17 @@
         "usedFallback": false
       },
       {
-        "sourceId": "lubia",
-        "roasterName": "루비아 커피",
-        "status": "complete",
-        "itemCount": 91,
-        "usedFallback": false
-      },
-      {
         "sourceId": "toch",
         "roasterName": "토치 커피",
         "status": "complete",
         "itemCount": 16,
+        "usedFallback": false
+      },
+      {
+        "sourceId": "lubia",
+        "roasterName": "루비아 커피",
+        "status": "complete",
+        "itemCount": 91,
         "usedFallback": false
       },
       {
@@ -33080,17 +33085,17 @@
         "usedFallback": false
       },
       {
-        "sourceId": "hellcafe",
-        "roasterName": "헬카페",
-        "status": "complete",
-        "itemCount": 7,
-        "usedFallback": false
-      },
-      {
         "sourceId": "coffeelibre",
         "roasterName": "커피리브레",
         "status": "complete",
         "itemCount": 20,
+        "usedFallback": false
+      },
+      {
+        "sourceId": "hellcafe",
+        "roasterName": "헬카페",
+        "status": "complete",
+        "itemCount": 7,
         "usedFallback": false
       },
       {
