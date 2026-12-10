@@ -35,6 +35,7 @@ const {
   SMARTSTORE_SOURCES,
   applySmartStoreDetailInfo,
   buildSmartStoreDetailImageUrlsScript,
+  buildSmartStoreDetailProbeScript,
   buildSmartStorePriceOptionsFromDetail,
   getSmartStorePriceOptionsStatus,
   countRecognizedTastingNotes,
@@ -47,6 +48,11 @@ const {
   normalizeSmartStoreCategoryItems,
   planSmartStoreDetailTargets,
   readSmartStoreDetailCache,
+  SMARTSTORE_DETAIL_IMAGE_LIMIT,
+  readCachedSmartStoreDetailImageUrls,
+  hasUnseenSmartStoreDetailImages,
+  hasFetchedSmartStoreDetailsToday,
+  markSmartStoreDetailsFetchedToday,
   readOfficialMallImageText,
   searchNaverCommerce,
   searchNaverShopping,
@@ -689,9 +695,15 @@ async function fetchSmartStoreDetailContents(
       const needsNotesRetry = Boolean(cached)
         && (!Array.isArray(target.product?.tastingNotes) || target.product.tastingNotes.length === 0)
         && !cached.detailImagesChecked;
+      // 예전 상한(4장)을 꽉 채운 저장본은 뒤쪽 이미지에 노트가 있을 수 있어, 노트가 부족하면 한 번 더 연다.
+      const needsMoreImages = Boolean(cached)
+        && (!Array.isArray(target.product?.tastingNotes) || target.product.tastingNotes.length <= 1)
+        && hasUnseenSmartStoreDetailImages(cached);
       return {
         ...target,
-        cached: shouldRetryOptions || needsNotesRetry ? null : cached,
+        cached: shouldRetryOptions || needsNotesRetry || needsMoreImages ? null : cached,
+        // 다시 열 차례가 올 때까지는 기존 저장본을 그대로 쓴다(용량별 가격·노트가 회차마다 빠지지 않게).
+        fallback: needsMoreImages ? cached : null,
         retryEmptyOptions: shouldRetryOptions,
         lastOptionAttemptAt: Date.parse(cached?.cachedAt || '') || 0,
       };
@@ -700,7 +712,11 @@ async function fetchSmartStoreDetailContents(
 
   const { cachedTargets, pendingTargets } = planSmartStoreDetailTargets(targets, maxCount);
   cachedTargets.forEach(({ productNo, cached }) => contents.set(String(productNo), cached));
+  targets.forEach(({ productNo, fallback }) => { if (fallback) contents.set(String(productNo), fallback); });
   if (pendingTargets.length === 0) return contents;
+  // 네이버 상세 페이지 열기는 스토어별 하루 1회. 같은 날 나머지 회차는 저장본만 쓴다(요청 수를 줄여 차단을 피한다).
+  if (hasFetchedSmartStoreDetailsToday(storeHomeUrl)) return contents;
+  markSmartStoreDetailsFetchedToday(storeHomeUrl);
 
   const hiddenWindow = new BrowserWindow({
     width: 1280,
@@ -732,6 +748,8 @@ async function fetchSmartStoreDetailContents(
 
     const startedAt = Date.now();
     let consecutiveApiFailures = 0;
+    let processedCount = 0;
+    const storeKey = storeHomeUrl.replace(/^https:\/\/smartstore\.naver\.com\//i, '');
 
     // 상태 스냅샷(후보 상품·원문 문자열)은 상품 루프 전에 1회만 뽑는다.
     // 매 상품마다 전체 상태(수 MB)를 재귀 탐색·직렬화하면 45초 예산이 이미지 단계 전에 소진된다(에어리커피 실측).
@@ -847,7 +865,7 @@ async function fetchSmartStoreDetailContents(
             headers: { accept: 'application/json' },
             credentials: 'include',
             signal: AbortSignal.timeout(8000),
-          }).then((res) => (res.ok ? res.json() : null))
+          }).then((res) => { window.__BEANPICK_DETAIL_API_STATUS__ = '${productNo}:' + res.status; return res.ok ? res.json() : null; })
             .then((json) => {
               if (!json) return null;
               // 필드 이름이 바뀌어도 동작하도록, HTML로 보이는 가장 긴 문자열을 본문으로 삼는다.
@@ -893,6 +911,7 @@ async function fetchSmartStoreDetailContents(
 
       let detailImageUrls = [];
       let detailImagesChecked = false;
+      let detailImageStep = 'budget';
       const needsRenderedDetailImages = typeof product === 'object'
         && (!Array.isArray(product.tastingNotes) || product.tastingNotes.length <= 1)
         && product.productUrl;
@@ -908,8 +927,27 @@ async function fetchSmartStoreDetailContents(
           if (String(loadedProductNo) !== String(productNo)) throw new Error('SmartStore product page redirected.');
           detailImageUrls = await waitForSmartStoreDetailImageUrls(detailImageWindow);
           detailImagesChecked = true;
-        } catch {
+          detailImageStep = 'loaded';
+        } catch (error) {
           // 다음 수집에서 다시 시도할 수 있도록 확인 완료로 기록하지 않는다.
+          detailImageStep = `error:${String(error?.message || error).slice(0, 80)}`;
+        }
+      }
+      // 진단 전용: 본문 이미지를 한 장도 못 얻은 이유를 로그에 남긴다. 수집 결과에는 쓰지 않는다.
+      // 로그 파일에서 한글이 깨지므로 영문·숫자 밖의 글자는 \uXXXX로 적는다.
+      if (needsRenderedDetailImages && detailImageUrls.length === 0) {
+        try {
+          const page = detailImageStep === 'budget' ? '' : await executeJavaScriptWithTimeout(detailImageWindow, buildSmartStoreDetailProbeScript(), 2000, '');
+          // 상태값에 상품번호를 같이 적어 두어, 이번 상품의 응답이 아니면(응답 자체가 없었으면) 구분한다.
+          const apiStatusRaw = triedApi
+            ? await executeJavaScriptWithTimeout(hiddenWindow, 'String(window.__BEANPICK_DETAIL_API_STATUS__ || \'\')', 2000, '')
+            : 'skip';
+          const apiStatus = !triedApi ? 'skip'
+            : apiStatusRaw.startsWith(`${productNo}:`) ? apiStatusRaw.slice(String(productNo).length + 1) : 'no-response';
+          const line = JSON.stringify({ store: storeKey, productNo, step: detailImageStep, apiStatus, gotApiDetail: Boolean(detailPayload), page });
+          console.log(`[beanpick:smartstore-detail] no-images ${line.replace(/[^\x20-\x7e]/g, (ch) => `\\u${ch.charCodeAt(0).toString(16).padStart(4, '0')}`)}`);
+        } catch {
+          // 진단 실패는 수집에 영향을 주지 않는다.
         }
       }
 
@@ -950,9 +988,11 @@ async function fetchSmartStoreDetailContents(
         );
         consecutiveApiFailures = apiReturnedDetail ? 0 : consecutiveApiFailures + 1;
       }
+      processedCount += 1;
       await delay(400);
     }
 
+    console.log(`[beanpick:smartstore-detail] done store=${storeKey} waiting=${targets.filter((target) => !target.cached).length} picked=${pendingTargets.length} processed=${processedCount} ms=${Date.now() - startedAt}`);
     return contents;
   } finally {
     hiddenWindow.close();
@@ -971,13 +1011,16 @@ async function enrichSmartStoreProductsWithDetailInfo(source, products) {
   const detailContents = await fetchSmartStoreDetailContents(storeHomeUrl, products, {
     retryEmptyOptionCaches: source?.retryEmptyOptionCaches === true,
   });
-  if (detailContents.size === 0) return products;
-
   return mapWithConcurrency(products, 2, async (product) => {
-    const detailInfo = detailContents.get(getSmartStoreProductNo(product));
-    if (!detailInfo) return product;
+    const productNo = getSmartStoreProductNo(product);
+    const fetchedInfo = detailContents.get(productNo);
+    // 이번 회차에 상세 이미지를 새로 받지 못한 상품은 저장해 둔 이미지 주소로 맛정보를 계산한다.
+    // (옵션 재확인 대기열이 시간 제한에 걸리면 노트가 회차마다 빠졌다 — 필아웃 2026-11.) 옵션·가격은 새로 받은 값만 쓴다.
+    const cachedImageUrls = fetchedInfo?.detailImageUrls?.length ? [] : readCachedSmartStoreDetailImageUrls(productNo, product);
+    if (!fetchedInfo && cachedImageUrls.length === 0) return product;
+    const detailInfo = cachedImageUrls.length > 0 ? { ...fetchedInfo, detailImageUrls: cachedImageUrls } : fetchedInfo;
 
-    let nextProduct = applySmartStoreDetailInfo(product, detailInfo);
+    let nextProduct = fetchedInfo ? applySmartStoreDetailInfo(product, detailInfo) : product;
     // FIX-3: 상세 텍스트에서 로스팅 추출. '확인 필요'/빈 값일 때만 채우고 기존 값은 유지.
     // 상세 본문은 컵노트·바디감 표현이 많아 로스팅 표기가 붙은 값만 인정하는 엄격 추출을 쓴다.
     if (isRoastLevelUnknown(nextProduct.roastLevel) && detailInfo.detailText) {
@@ -986,7 +1029,7 @@ async function enrichSmartStoreProductsWithDetailInfo(source, products) {
     }
     const evidence = extractTastingNoteEvidence(detailInfo.detailText, product.productUrl);
     if (detailInfo.detailHtml || detailInfo.detailImageUrls?.length) {
-      const maxImages = nextProduct.tastingNotes.length <= 1 ? 4 : 0;
+      const maxImages = nextProduct.tastingNotes.length <= 1 ? SMARTSTORE_DETAIL_IMAGE_LIMIT : 0;
       const notes = await extractNotesFromDetail(detailInfo.detailHtml, {
         maxImages,
         imageUrls: detailInfo.detailImageUrls,

@@ -73,7 +73,7 @@ async function main() {
   equal(pageLoads, 2);
   equal(storePage.webContents.listenerCount('did-navigate'), 0);
   const raw = ['백도', '라즈베리잼', '오렌지 블로섬', '화이트 와인'];
-  equal(notes.normalizeTastingNotes(['BERRY', 'BLUEBERRY', 'BLACKBERRY']), ['블루베리', '검은딸기']);
+  equal(notes.normalizeTastingNotes(['BERRY', 'BLUEBERRY', 'BLACKBERRY']), ['블루베리', '블랙베리']);
   const evidence = notes.createTastingNoteEvidence(raw, sourceUrl);
   equal(evidence.map((entry) => entry.text), raw);
   equal(notes.createTastingNoteEvidence(raw, 'javascript:alert(1)'), []);

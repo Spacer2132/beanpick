@@ -183,6 +183,23 @@ async function main() {
   expect(putBody?.sha === oldSha, '기존 파일이 있으면 sha를 넣어 갱신해야 합니다', putBody?.sha);
   expect(decoded?.products?.length === 2 && decoded.count === 2, 'PUT 본문에는 base64 JSON 스냅샷이 들어가야 합니다', JSON.stringify(decoded));
 
+  const missingBodyCalls = [];
+  const missingBody = await githubPublisher.publishProductsToGitHub({
+    products,
+    token: 'ghp_test',
+    fetchImpl: async (url, options = {}) => {
+      missingBodyCalls.push({ url, method: options.method ?? 'GET' });
+      if (url.endsWith(`/git/blobs/${oldSha}`)) {
+        return { ok: true, json: async () => ({ encoding: 'base64', content: '' }) };
+      }
+      return { ok: true, json: async () => ({ sha: oldSha, encoding: 'none', content: '' }) };
+    },
+  });
+  expect(missingBody.ok === false && /기존 게시본 본문/.test(missingBody.error),
+    '같은 SHA의 blob에도 본문이 없으면 게시를 중단해야 합니다', missingBody.error);
+  expect(missingBodyCalls.length === 2 && missingBodyCalls[1]?.url.endsWith(`/git/blobs/${oldSha}`)
+    && missingBodyCalls.every(({ method }) => method === 'GET'),
+    '기존 게시본을 읽지 못했을 때 PUT으로 덮어쓰면 안 됩니다', JSON.stringify(missingBodyCalls));
   const largeSha = 'a'.repeat(40);
   const newerSha = 'b'.repeat(40);
   const responseJson = (json) => ({ ok: true, json: async () => json });

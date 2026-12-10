@@ -102,7 +102,7 @@ const NOTE_RULES = [
   { label: '쥬시', group: 'fruit', aliases: ['juicy', '쥬시', '주시'] },
   { label: '달콤한 산미', group: 'fruit', aliases: ['sweet acidity', '달콤한 산미'] },
   { label: '청량감', group: 'fruit', aliases: ['sparkling', 'sparkly', '청량감', '스파클링'] },
-  { label: '검은딸기', group: 'fruit', aliases: ['blackberry', '검은딸기', '블랙베리'] },
+  { label: '블랙베리', group: 'fruit', aliases: ['blackberry', '블랙베리', '검은딸기'] },
   { label: '까치밥', group: 'fruit', aliases: ['currant', '까치밥'] },
   { label: '크랜베리', group: 'fruit', aliases: ['cranberry', '크랜베리'] },
   { label: '보이센베리', group: 'fruit', aliases: ['boysenberry', '보이센베리'] },
@@ -186,7 +186,6 @@ const NOTE_RULES = [
   { label: '코코넛', group: 'sweet', aliases: ['coconut', '코코넛'] },
   { label: '호박', group: 'sweet', aliases: ['pumpkin', '호박', '단호박'] },
   { label: '조청', group: 'sweet', aliases: ['조청'] },
-  { label: '뉘앙스', group: 'sweet', aliases: ['nuance', '뉘앙스'] },
 
   { label: '토피', group: 'sweet', aliases: ['toffee', '토피'] },
   { label: '사탕수수', group: 'sweet', aliases: ['sugarcane', 'sugar cane', '사탕수수', '슈가케인', '슈거케인', '사탕수수당'] },
@@ -367,7 +366,7 @@ function removeOverlappingNotes(notes) {
   if (set.has('청포도') || set.has('적포도') || set.has('건포도')) {
     set.delete('포도');
   }
-  if (['블랙커런트', '블루베리', '딸기', '라즈베리', '검은딸기', '크랜베리', '보이센베리'].some((note) => set.has(note))) {
+  if (['블랙커런트', '블루베리', '딸기', '라즈베리', '블랙베리', '크랜베리', '보이센베리'].some((note) => set.has(note))) {
     set.delete('베리');
   }
   if (set.has('블랙커런트')) {

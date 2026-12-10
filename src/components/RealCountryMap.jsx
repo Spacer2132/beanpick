@@ -38,16 +38,23 @@ export default function RealCountryMap({ countryCode, bounds, regions, otherRegi
   const onSelectOtherRef = useRef(onSelectOtherRegion);
   onSelectOtherRef.current = onSelectOtherRegion;
   const [ready, setReady] = useState(false);
+  const [failed, setFailed] = useState(false);
+  const [tilesFailed, setTilesFailed] = useState(false);
 
   // 지도 라이브러리는 이 화면을 처음 열 때만 불러와 첫 화면 로딩을 무겁게 하지 않는다.
   useEffect(() => {
     let cancelled = false;
+    setFailed(false);
+    setTilesFailed(false);
     Promise.all([
       import('maplibre-gl'),
       // 지도 계산용 워커는 Vite가 따로 묶은 파일 주소를 알려 줘야 한다(기본값은 번들 옆 파일을 찾는다).
       import('maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url'),
       import('maplibre-gl/dist/maplibre-gl.css'),
-      fetch(STYLE_URL).then((response) => response.json()),
+      fetch(STYLE_URL).then((response) => {
+        if (!response.ok) throw new Error(`지도 스타일 응답 ${response.status}`);
+        return response.json();
+      }),
       import('../services/coffeeRegionAreas.js'),
     ]).then(([maplibregl, { default: workerUrl }, , style, { COFFEE_REGION_AREAS }]) => {
       if (cancelled) return;
@@ -64,6 +71,29 @@ export default function RealCountryMap({ countryCode, bounds, regions, otherRegi
       });
       map.touchZoomRotate.disableRotation();
       mapRef.current = { maplibregl, map, areas: COFFEE_REGION_AREAS };
+      // 바탕 타일 오류가 나면 잠시 모아 본다. 그 사이 한 장도 안 오고 두 장 이상 실패했으면 안내하고(스타일 주소 자체의 실패는 두 장으로 센다),
+      // 한 장이라도 오면 지운다. 한 장 실패는 일시 오류로 보고, 지도를 옮겨 새 영역이 계속 실패하는 경우도 같은 방식으로 잡는다.
+      const baseIds = Object.keys(style.sources).filter((id) => style.sources[id].type === 'vector');
+      let tileErrors = 0;
+      let tileLoads = 0;
+      let judge = null;
+      map.on('error', (event) => {
+        console.error(event.error);
+        if (!baseIds.includes(event.sourceId)) return;
+        tileErrors += event.tile ? 1 : 2;
+        if (!judge) tileLoads = 0; // 이전에 받은 타일은 지금 보는 영역의 것이 아니므로 세지 않는다.
+        judge ??= setTimeout(() => {
+          judge = null;
+          if (!cancelled) setTilesFailed(tileLoads === 0 && tileErrors >= 2);
+          tileErrors = 0;
+          tileLoads = 0;
+        }, 1500);
+      });
+      map.on('sourcedata', (event) => {
+        if (event.tile?.state !== 'loaded' || !baseIds.includes(event.sourceId)) return;
+        tileLoads += 1;
+        setTilesFailed(false);
+      });
       // 고른 산지의 행정구역 경계를 반투명으로 칠한다. 지명이 가려지지 않게 글자 층 아래에 넣는다.
       map.on('load', () => {
         const accent = getComputedStyle(containerRef.current).getPropertyValue('--accent').trim() || '#7a4a2a';
@@ -73,6 +103,9 @@ export default function RealCountryMap({ countryCode, bounds, regions, otherRegi
         map.addLayer({ id: 'region-area-line', type: 'line', source: 'region-area', paint: { 'line-color': accent, 'line-width': 1.5, 'line-opacity': 0.7 } }, beforeId);
         setReady(true);
       });
+    }).catch((error) => {
+      console.error(error);
+      if (!cancelled) setFailed(true);
     });
     return () => {
       cancelled = true;
@@ -126,5 +159,10 @@ export default function RealCountryMap({ countryCode, bounds, regions, otherRegi
     }
   }, [ready, regions, otherRegions, selectedRegion, countryCode, bounds]);
 
-  return <div ref={containerRef} className="real-country-map" role="region" aria-label="실제 지도" />;
+  return (
+    <div ref={containerRef} className="real-country-map" role="region" aria-label="실제 지도">
+      {failed && <p className="real-map-error" role="alert">실제 지도를 불러오지 못했습니다. 인터넷 연결을 확인한 뒤 새로고침해 주세요.</p>}
+      {tilesFailed && <p className="real-map-error is-tiles" role="alert">바탕 지도를 불러오지 못했습니다. 인터넷 연결을 확인한 뒤 새로고침해 주세요.</p>}
+    </div>
+  );
 }

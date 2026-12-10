@@ -728,7 +728,7 @@ function ExplorePage({ products, isLoading, onSelectVariety, onSelectProduct, on
                   <button key={product.id} className="explore-card" type="button" onClick={() => onSelectProduct(product)}>
                     <span className="explore-card-image">{product.imageUrl && <img src={thumbUrl(product.imageUrl)} alt="" loading="lazy" decoding="async" onError={(event) => useOriginalImage(event, product.imageUrl)} />}</span>
                     <span className="explore-card-roaster">{product.roasterName}</span>
-                    <strong>{product.productName}</strong>
+                    <strong>{formatProductDisplayInfo(product).primary}</strong>
                     <span className="explore-card-price">{product.priceLabel || formatPrice(product.price)}</span>
                   </button>
                 ))}
@@ -778,7 +778,7 @@ function AlertsPage({ favoriteProducts, onBrowse, onSelectProduct, onToggleFavor
             {favoriteProducts.map((product) => (
               <article className="favorite-row" key={product.id}>
                 <div>
-                  <strong><button className="detail-variety-link" type="button" onClick={() => onSelectProduct(product)}>{product.productName}</button></strong>
+                  <strong><button className="detail-variety-link" type="button" onClick={() => onSelectProduct(product)}>{formatProductDisplayInfo(product).primary}</button></strong>
                   <span>{product.roasterName} · {formatPrice(product.price)} · {product.isSoldOut ? '품절' : '판매 중'}</span>
                 </div>
                 <button className="btn btn-small" type="button" onClick={() => onToggleFavorite(product.id)}>관심 해제</button>
@@ -1761,7 +1761,7 @@ function MapPage({
         <>
           <section className="variety-guide" aria-label="빈픽 추천 등급">
             <div className="variety-guide-head">
-              <h2 className="section-title">빈픽 추천 등급</h2>
+              <h2>빈픽 추천 등급</h2>
               <span className="variety-guide-note">
                 단일 품종 원두 {[...varietyIdsByProduct.values()].filter((ids) => ids.length).length}개 / 전체 {products.length}개 기준 (블렌드 제외)
               </span>
@@ -1922,10 +1922,10 @@ function MapPage({
       )}
 
       {/* 3. 섹션 타이틀 */}
-      <div className="section-head atlas-list-head" ref={listHeadRef} tabIndex={-1} style={{ marginBottom: '16px' }}>
+      <div className="atlas-list-head" ref={listHeadRef} tabIndex={-1} style={{ marginBottom: '16px' }}>
         <div>
-          <span className="section-eyebrow">원두 목록</span>
-          <h2 className="section-title" style={{ fontSize: '18px' }}>
+          <span className="eyebrow">원두 목록</span>
+          <h2 style={{ fontSize: '18px', margin: '4px 0 0' }}>
             {mapMode === 'variety'
               ? `${selectedVariety ? selectedVariety.ko : '단일 품종'} 원두 (${shownProducts.length}개)`
               : selectedCountry
@@ -2027,6 +2027,16 @@ function BrowsePage({ activeNotes, budget, capacityFilter, dataMode, decafOnly, 
   const [visibleCount, setVisibleCount] = React.useState(PAGE_SIZE);
   const [notesExpanded, setNotesExpanded] = React.useState(false);
   const [filtersExpanded, setFiltersExpanded] = React.useState(false);
+  // 시트를 닫으면 열었던 버튼으로 초점을 돌려준다.
+  const filterOpener = React.useRef(null);
+  function openFilters(event) {
+    filterOpener.current = event.currentTarget;
+    setFiltersExpanded(true);
+  }
+  function closeFilters() {
+    setFiltersExpanded(false);
+    filterOpener.current?.focus();
+  }
   const [showBackToTop, setShowBackToTop] = React.useState(false);
 
   // 필터나 데이터가 바뀌면 다시 첫 페이지부터 보여준다.
@@ -2042,6 +2052,13 @@ function BrowsePage({ activeNotes, budget, capacityFilter, dataMode, decafOnly, 
     window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
+
+  React.useEffect(() => {
+    if (!filtersExpanded) return undefined;
+    const closeOnEscape = (event) => { if (event.key === 'Escape') closeFilters(); };
+    window.addEventListener('keydown', closeOnEscape);
+    return () => window.removeEventListener('keydown', closeOnEscape);
+  }, [filtersExpanded]);
 
   const isLoading = loadState.status === 'loading';
   const showSkeleton = isLoading && dataMode === 'mock';
@@ -2121,7 +2138,7 @@ function BrowsePage({ activeNotes, budget, capacityFilter, dataMode, decafOnly, 
       <div className="results-toolbar">
         {/* 정렬(하나만 고름)은 펼치는 버튼, 필터(여러 개 켬)는 칩으로 모양부터 나눈다. */}
         <div className="browse-chips" role="toolbar" aria-label="정렬과 필터">
-          <button className="chip chip-filter" type="button" aria-haspopup="dialog" onClick={() => setFiltersExpanded(true)}>
+          <button className="chip chip-filter" type="button" aria-haspopup="dialog" onClick={openFilters}>
             <Icon name="filter" size={16} />
             필터
             {filterCount > 0 && <em>{filterCount}</em>}
@@ -2153,7 +2170,7 @@ function BrowsePage({ activeNotes, budget, capacityFilter, dataMode, decafOnly, 
             할인 중
           </button>
           <button className={`chip ${decafOnly ? 'active' : ''}`} type="button" aria-pressed={decafOnly} onClick={() => setDecafOnly(!decafOnly)}>디카페인</button>
-          <button className={`chip ${tasteAxis !== null ? 'active' : ''}`} type="button" aria-haspopup="dialog" onClick={() => setFiltersExpanded(true)}>입맛 맞춤</button>
+          <button className={`chip ${tasteAxis !== null ? 'active' : ''}`} type="button" aria-haspopup="dialog" onClick={openFilters}>입맛 맞춤</button>
           {/* 로스터리 선택처럼 필터를 열지 않고 걸린 조건도 바로 되돌릴 수 있게 한다. */}
           {hasActiveFilters && <button className="chip chip-reset" type="button" onClick={onClearFilters}>초기화</button>}
         </div>
@@ -2175,13 +2192,13 @@ function BrowsePage({ activeNotes, budget, capacityFilter, dataMode, decafOnly, 
       )}
 
       {filtersExpanded && (
-        <div className="sheet-overlay" onClick={() => setFiltersExpanded(false)}>
+        <div className="sheet-overlay" onClick={closeFilters}>
           <section className="filter-sheet" role="dialog" aria-modal="true" aria-label="필터" onClick={(event) => event.stopPropagation()}>
             <header className="filter-sheet-head">
               <h2>필터</h2>
               <div>
                 <button className="sheet-text-btn" type="button" disabled={!hasActiveFilters} onClick={onClearFilters}>초기화</button>
-                <button className="sheet-close" type="button" aria-label="닫기" onClick={() => setFiltersExpanded(false)}>
+                <button className="sheet-close" type="button" aria-label="닫기" autoFocus onClick={closeFilters}>
                   <Icon name="close" size={22} />
                 </button>
               </div>
@@ -2287,7 +2304,7 @@ function BrowsePage({ activeNotes, budget, capacityFilter, dataMode, decafOnly, 
             )}
             </div>
             <footer className="filter-sheet-foot">
-              <button className="btn btn-primary" type="button" onClick={() => setFiltersExpanded(false)}>원두 {products.length}개 보기</button>
+              <button className="btn btn-primary" type="button" onClick={closeFilters}>원두 {products.length}개 보기</button>
             </footer>
           </section>
         </div>
@@ -2334,7 +2351,10 @@ function BrowsePage({ activeNotes, budget, capacityFilter, dataMode, decafOnly, 
           className="back-to-top"
           type="button"
           aria-label="맨 위로"
-          onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+          onClick={() => window.scrollTo({
+            top: 0,
+            behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth',
+          })}
         >
           <Icon name="arrowUp" size={20} />
         </button>

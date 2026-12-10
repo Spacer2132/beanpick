@@ -741,11 +741,10 @@ export default function WorldCoffeeMap({
               x={viewBox.x + 10 * pxScale}
               y={COFFEE_BELT_BOUNDS.topY - 6 * pxScale}
               className="atlas-tropic-label"
-              fill="#4a6663"
+              fill="#2f4745"
               fontSize={9 * pxScale}
               fontWeight="700"
               letterSpacing={pxScale}
-              opacity="0.85"
             >
               {!isCompact && !isZoomed ? '23.5° N' : ''}
             </text>
@@ -753,24 +752,33 @@ export default function WorldCoffeeMap({
               x={viewBox.x + 10 * pxScale}
               y={COFFEE_BELT_BOUNDS.bottomY + 14 * pxScale}
               className="atlas-tropic-label"
-              fill="#4a6663"
+              fill="#2f4745"
               fontSize={9 * pxScale}
               fontWeight="700"
               letterSpacing={pxScale}
-              opacity="0.85"
             >
               {!isCompact && !isZoomed ? '23.5° S' : ''}
             </text>
+            {/* 글자 뒤에서 적도 점선이 비치지 않게 바다색 바탕을 깐다. 글자 폭을 고정해 바탕과 맞춘다. */}
+            {!isCompact && (
+              <rect
+                x={viewBox.x + viewBox.w - 122 * pxScale}
+                y={250 - 7 * pxScale}
+                width={112 * pxScale}
+                height={14 * pxScale}
+                fill="#bccecb"
+              />
+            )}
             {!isCompact && (
               <text
                 x={viewBox.x + viewBox.w - 14 * pxScale}
                 y={250 + 4 * pxScale}
+                textLength={104 * pxScale}
                 textAnchor="end"
-                fill="#4a6663"
+                fill="#2f4745"
                 fontSize={11 * pxScale}
                 fontWeight="800"
                 letterSpacing={3 * pxScale}
-                opacity="0.7"
               >
                 COFFEE BELT
               </text>

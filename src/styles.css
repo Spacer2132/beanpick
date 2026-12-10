@@ -210,12 +210,12 @@ a {
 
 .stock-pill.available {
   background: rgba(93, 139, 98, 0.12);
-  color: var(--green);
+  color: #3b6940;
 }
 
 .stock-pill.soldout {
   background: rgba(187, 98, 88, 0.11);
-  color: var(--red);
+  color: #9e443a;
 }
 
 /* 세그먼트 탭 — 붙어 있는 전환 단추. 고른 칸만 흰 면이 떠오른다. */
@@ -887,8 +887,13 @@ a {
   margin-top: 8px;
 }
 
+/* 품절은 바탕과 사진만 낮추고 글자는 그대로 읽히게 둔다. */
 .bean-card.is-soldout {
-  opacity: 0.68;
+  background: var(--surface-muted);
+}
+
+.bean-card.is-soldout .bean-image img {
+  opacity: 0.6;
 }
 
 .bean-image {
@@ -1743,7 +1748,7 @@ a {
   position: sticky;
   top: 0;
   z-index: 6;
-  margin: -22px -22px 16px;
+  margin: 0 0 16px;
   padding: 18px 22px 12px;
   border-bottom: 1px solid var(--line);
   border-radius: var(--radius) var(--radius) 0 0;
@@ -2328,7 +2333,7 @@ a {
 }
 
 .source-card.is-disabled {
-  opacity: 0.66;
+  background: var(--surface-muted);
 }
 
 .source-top {
@@ -2522,6 +2527,12 @@ a {
     font-weight: 800;
     line-height: 1.4;
     text-align: center;
+  }
+
+  /* 고른 칸은 갈색이므로 배지는 색을 뒤집는다. */
+  .mobile-nav-item.active em {
+    background: var(--on-accent);
+    color: var(--accent);
   }
 
   .brand {
@@ -3059,6 +3070,9 @@ a {
 .real-map-label { padding: 2px 8px; border-radius: 999px; background: rgb(255 255 255 / 0.94); color: var(--ink); font: 700 12px/1.4 var(--sans); white-space: nowrap; box-shadow: 0 2px 8px rgb(var(--ink-rgb) / 0.18); }
 .real-map-marker.is-active { z-index: 1; }
 .real-map-marker.is-other { opacity: 0.6; }
+.real-map-error { position: absolute; inset: 0; display: grid; place-items: center; margin: 0; padding: 0 24px; color: var(--ink); font-size: 14px; text-align: center; }
+/* 타일만 실패하면 산지 점은 쓸 수 있으므로 위쪽 띠로만 알린다. */
+.real-map-error.is-tiles { inset: 8px 8px auto; z-index: 2; padding: 8px 12px; border-radius: 10px; background: var(--surface-strong); font-size: 13px; pointer-events: none; }
 .real-map-marker.is-other .real-map-dot { width: 10px; height: 10px; }
 .real-map-marker.is-other .real-map-label { font-size: 11px; font-weight: 600; }
 .real-map-marker.is-active .real-map-dot { width: 18px; height: 18px; background: var(--accent-dark); }
@@ -3081,19 +3095,19 @@ a {
 .atlas-origin-copy h2 { font: 600 30px/1.5 var(--serif); letter-spacing: -1px; margin: 8px 0 10px; }
 .atlas-origin-copy p { margin: 0; color: #756b5f; font-size: 14px; max-width: 52ch; line-height: 1.8; }
 .atlas-origin-regions { margin-top: 14px; color: #4e4438; font-size: 13px; line-height: 1.8; }
-.atlas-region-hint { margin-top: 12px !important; color: #8a8070 !important; font-size: 12px !important; }
+.atlas-region-hint { margin-top: 12px !important; color: var(--muted) !important; font-size: 12px !important; }
 .atlas-region-specs { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 8px 18px; margin: 16px 0 0; }
 .atlas-spec { display: flex; gap: 10px; align-items: baseline; border-top: 1px solid #e6ddcd; padding-top: 8px; }
-.atlas-spec dt { flex: 0 0 48px; color: #8a8070; font-size: 11px; letter-spacing: 0.5px; }
+.atlas-spec dt { flex: 0 0 48px; color: var(--muted); font-size: 11px; letter-spacing: 0.5px; }
 .atlas-spec dd { margin: 0; color: #4e4438; font-size: 13px; line-height: 1.7; }
 .atlas-region-farms { margin-top: 18px; }
 .atlas-region-farms h3 { margin: 0 0 8px; font: 600 13px/1.4 var(--serif); color: #5d4a35; letter-spacing: 0.3px; }
 .atlas-region-farms ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; }
 .atlas-region-farms li { background: #f6f1e6; border-radius: 6px; padding: 9px 12px; font-size: 13px; color: #4e4438; }
 .atlas-region-farms strong { font-weight: 700; }
-.atlas-farm-en { margin-left: 6px; color: #8a8070; font-size: 11px; }
+.atlas-farm-en { margin-left: 6px; color: var(--muted); font-size: 11px; }
 .atlas-region-farms em { display: block; margin-top: 3px; color: #756b5f; font-size: 12px; font-style: normal; line-height: 1.6; }
-.atlas-region-sources { margin-top: 14px !important; color: #8a8070 !important; font-size: 11px !important; }
+.atlas-region-sources { margin-top: 14px !important; color: var(--muted) !important; font-size: 11px !important; }
 .atlas-region-sources a { margin-left: 8px; color: #8a6a45; text-decoration: underline; }
 @media (max-width: 640px) {
   .atlas-region-specs { grid-template-columns: 1fr; gap: 6px; }
@@ -3106,9 +3120,9 @@ a {
 
 .atlas-map-guide { border-top: 1px solid #e4ddd1; border-bottom: 1px solid #e4ddd1; padding: 12px 0; }
 .atlas-map-guide summary { cursor: pointer; color: #5c5145; font-size: 12px; min-height: 24px; }
-.atlas-map-guide summary span { color: #8b7d6c; font-size: 11px; padding-left: 8px; }
+.atlas-map-guide summary span { color: var(--muted); font-size: 11px; padding-left: 8px; }
 .atlas-map-guide p { margin: 10px 0; color: #73695d; font-size: 12px; }
-.atlas-map-guide .atlas-map-credit { font-size: 10px; color: #8a7b6b; }
+.atlas-map-guide .atlas-map-credit { font-size: 10px; color: var(--muted); }
 .coffee-map-legend { display: flex; flex-wrap: wrap; gap: 10px 16px; padding: 16px 0 4px; font-size: 12px; color: #72685a; }
 .legend-caption { font-weight: 600; }
 .legend-item { display: inline-flex; gap: 6px; align-items: center; }
@@ -3143,7 +3157,7 @@ a {
 .map-mode-toggle button { min-width: 72px; padding: 0 18px; }
 .variety-guide { margin-bottom: 24px; }
 .variety-guide-head { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 12px; margin-bottom: 8px; }
-.variety-guide-head .section-title { font-size: 18px; margin: 0; }
+.variety-guide-head h2 { font-size: 18px; margin: 0; }
 .variety-guide-note { font-size: 12px; color: #7d6f63; }
 .variety-tier { display: grid; grid-template-columns: 84px minmax(0, 1fr); gap: 12px; align-items: center; padding: 14px 0; border-top: 1px solid #ddd2c1; }
 .variety-tier-label strong { display: block; font: 600 24px/1.2 var(--serif); }
@@ -3152,11 +3166,13 @@ a {
 .variety-chip { display: grid; justify-items: start; gap: 2px; min-height: 44px; padding: 8px 14px; border: 1px solid #dcd5c9; border-radius: 12px; color: #3f342b; background: transparent; text-align: left; cursor: pointer; }
 .variety-chip:hover { background: #eee6d9; }
 .variety-chip.is-active { color: #fffaf2; background: #684630; border-color: #684630; }
-.variety-chip.is-empty:not(.is-active) { opacity: 0.55; }
+.variety-chip.is-empty:not(.is-active) { color: var(--muted); background: #f4efe6; }
+.variety-chip.is-empty:not(.is-active) :is(.variety-chip-ko, .variety-chip-count) { opacity: 1; }
 .variety-chip-name { font-size: 14px; font-weight: 600; }
 .variety-chip-ko { font-size: 11px; opacity: 0.8; }
 .variety-chip-count { font-weight: 400; opacity: 0.7; }
 .detail-variety-link { padding: 0; border: 0; border-bottom: 1px solid currentColor; color: #684630; background: none; font: inherit; cursor: pointer; }
+.favorite-row .detail-variety-link { border-bottom: 0; text-align: left; text-decoration: underline; text-underline-offset: 4px; }
 .variety-intro { margin: 0 0 4px; line-height: 1.7; }
 .variety-story-item { padding-top: 14px; }
 .variety-story-item strong { display: block; margin-bottom: 4px; font-size: 13px; color: #3f342b; }
@@ -3178,7 +3194,7 @@ a {
 }
 
 @media (max-width: 640px) {
-  .main:has(.atlas-page) { padding: 20px 20px 40px; }
+  .main:has(.atlas-page) { padding: 20px 20px calc(104px + env(safe-area-inset-bottom)); }
   .coffee-map-header { padding-top: 0; }
   .atlas-heading { padding: 6px 0 22px; }
   .atlas-eyebrow { font-size: 10px; letter-spacing: 2.6px; }
@@ -3211,5 +3227,5 @@ a {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .atlas-page *, .atlas-page *::before, .atlas-page *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
 }

@@ -35,6 +35,8 @@ const SMARTSTORE_DETAIL_FAILURE_TTL_MS = 24 * 60 * 60 * 1000;
 const SMARTSTORE_DETAIL_OPTION_CACHE_TTL_MS = 7 * 24 * 60 * 60 * 1000;
 const SMARTSTORE_DETAIL_OPTION_RETRY_DELAY_MS = 6 * 60 * 60 * 1000;
 const SMARTSTORE_DETAIL_OPTION_PARSER_VERSION = 1;
+// 상세 본문 이미지를 앞에서 몇 장까지 모으고 읽을지. 판매자가 공지 이미지를 위에 끼워 넣으면 노트 이미지가 뒤로 밀린다(호커스포커스 2026-11).
+const SMARTSTORE_DETAIL_IMAGE_LIMIT = 8;
 const OPTION_ONLY_PRICE_MAX = 1000;
 const OPTION_ONLY_ORIGINAL_MIN = 10000;
 const MIN_BEAN_WEIGHT = 30;
@@ -264,6 +266,40 @@ const SMARTSTORE_SOURCES = {
       'https://smartstore.naver.com/hocuspocus_roasters/category/f3cde73217694416b8caf58be088e907?cp=1', // 원두(사용자 제공, 이름 미확인)
     ],
     mallNames: ['호커스포커스 로스터스', '호커스포커스로스터스', '호커스포커스', 'hocuspocus_roasters'],
+  },
+  bunkercompany: {
+    sourceId: 'bunkercompany',
+    roasterName: '벙커컴퍼니',
+    query: '벙커컴퍼니 원두',
+    // 원두 카테고리만 직접 크롤링한다. (EASY·BARISTA TOOLS·MD 카테고리는 제외)
+    categoryUrls: [
+      'https://smartstore.naver.com/bunkercompany/category/d3ee8a9ac2de40ddbad81a89fa74f807?cp=1', // 원두
+    ],
+    mallNames: ['벙커컴퍼니', '벙커 컴퍼니', '벙커컴퍼니 원두샵', 'bunkercompany'],
+  },
+  alegriacoffee: {
+    sourceId: 'alegriacoffee',
+    roasterName: 'ACR 알레그리아 커피',
+    query: '알레그리아 커피 원두',
+    // 원두 카테고리만 직접 크롤링한다. (정기구독·EASY COFFEE·GOODS·GIFT BOX는 제외)
+    categoryUrls: [
+      'https://smartstore.naver.com/alegriacoffee/category/6c867b24231b4e3ab54c61b8bbd4c06c?cp=1', // BLEND
+      'https://smartstore.naver.com/alegriacoffee/category/0621ebc56c404395bb69054ce248a654?cp=1', // SINGLE ORIGINS
+      'https://smartstore.naver.com/alegriacoffee/category/1191322a7f7b41aba6bd6daef10888ca?cp=1', // 대용량
+    ],
+    mallNames: ['ACR 알레그리아 커피', '알레그리아 커피', '알레그리아커피', 'alegriacoffee'],
+  },
+  michelecoffee: {
+    sourceId: 'michelecoffee',
+    roasterName: '미켈레커피',
+    query: '미켈레커피 원두',
+    // 원두 카테고리만 직접 크롤링한다. (정기구독·드립백·상품은 제외, 생두 스토어 michelecoffeegreenbean도 제외)
+    categoryUrls: [
+      'https://smartstore.naver.com/michelecoffee/category/0920b36235ee46499c7cab88aadcb8e0?cp=1', // 블렌딩
+      'https://smartstore.naver.com/michelecoffee/category/6d4180c95a0547eeb88787fbc03e3b18?cp=1', // 싱글오리진
+      'https://smartstore.naver.com/michelecoffee/category/94b3522980d3495a900945ac0b970ad3?cp=1', // 상업용 블렌딩
+    ],
+    mallNames: ['미켈레 커피', '미켈레커피', 'michelecoffee'],
   },
 };
 
@@ -704,6 +740,52 @@ function readSmartStoreDetailCache(productNo, product = {}) {
   }
 }
 
+// 유효기간과 무관하게 마지막으로 확인한 상세 이미지 주소만 읽는다(가격·옵션은 읽지 않는다).
+function readCachedSmartStoreDetailImageUrls(productNo, product = {}) {
+  try {
+    const urls = JSON.parse(fs.readFileSync(smartStoreDetailCachePath(productNo, product), 'utf8')).detailImageUrls;
+    return Array.isArray(urls) ? urls : [];
+  } catch {
+    return [];
+  }
+}
+
+// 지금보다 적은 장수까지만 모으던 때의 저장본이 그 상한을 꽉 채웠으면, 못 본 뒤쪽 이미지가 더 있을 수 있다.
+function hasUnseenSmartStoreDetailImages(cache) {
+  const collectedLimit = Number(cache?.detailImageLimit) || 4;
+  return cache?.detailImagesChecked === true
+    && collectedLimit < SMARTSTORE_DETAIL_IMAGE_LIMIT
+    && (cache.detailImageUrls?.length || 0) >= collectedLimit;
+}
+
+// 네이버 상세 페이지 열기는 스토어별 하루 1회(한국 날짜 기준)로 제한한다. 표시 파일에 적힌 날짜가 오늘이면 이미 연 것이다.
+function smartStoreDetailDayStamp(storeHomeUrl, now) {
+  const key = crypto.createHash('sha1').update(String(storeHomeUrl)).digest('hex').slice(0, 12);
+  return {
+    file: path.join(SMARTSTORE_DETAIL_CACHE_DIR, `_day-${key}.txt`),
+    day: new Date(now + 9 * 60 * 60 * 1000).toISOString().slice(0, 10),
+  };
+}
+
+function hasFetchedSmartStoreDetailsToday(storeHomeUrl, now = Date.now()) {
+  const { file, day } = smartStoreDetailDayStamp(storeHomeUrl, now);
+  try {
+    return fs.readFileSync(file, 'utf8').trim() === day;
+  } catch {
+    return false;
+  }
+}
+
+function markSmartStoreDetailsFetchedToday(storeHomeUrl, now = Date.now()) {
+  const { file, day } = smartStoreDetailDayStamp(storeHomeUrl, now);
+  try {
+    fs.mkdirSync(SMARTSTORE_DETAIL_CACHE_DIR, { recursive: true });
+    fs.writeFileSync(file, day);
+  } catch {
+    // 표시를 못 남기면 다음 회차에 한 번 더 열 뿐이다.
+  }
+}
+
 function writeSmartStoreDetailCache(productNo, product = {}, detailInfo = {}) {
   try {
     fs.mkdirSync(SMARTSTORE_DETAIL_CACHE_DIR, { recursive: true });
@@ -740,6 +822,10 @@ function writeSmartStoreDetailCache(productNo, product = {}, detailInfo = {}) {
       detailHtml,
       detailText,
       detailImageUrls,
+      // 이번에 이미지를 실제로 모았을 때만 그때의 상한을 남긴다(못 모았으면 예전 값 유지 → 다음에 다시 확인).
+      detailImageLimit: !isEmpty && detailInfo.detailImagesChecked === true && detailInfo.detailImageUrls?.length
+        ? SMARTSTORE_DETAIL_IMAGE_LIMIT
+        : previous.detailImageLimit,
       detailImagesChecked: detailInfo.detailImagesChecked === true || previous.detailImagesChecked === true,
       detailImagesCheckedVersion: detailInfo.detailImagesChecked === true || previous.detailImagesChecked === true
         ? 1
@@ -795,7 +881,9 @@ function hasSmartStoreBeanSignal(title) {
 
 function isSmartStoreGoodsTitle(title) {
   const text = String(title || '').toLowerCase();
-  if (SMARTSTORE_GOODS_PHRASES.some((word) => text.includes(word))) return true;
+  // '가배(珈琲)지화' 같은 원두 이름 속 '배지'는 굿즈(뱃지)로 치지 않는다.
+  const phraseText = text.replace(/가배지/g, '');
+  if (SMARTSTORE_GOODS_PHRASES.some((word) => phraseText.includes(word))) return true;
   if (!hasSmartStoreBeanSignal(text) && SMARTSTORE_GOODS_SET_PHRASES.some((word) => text.includes(word))) return true;
   // 디저트 이름(정경 파운드)은 치고, 원두 포장 단위(1파운드·1 파운드)는 치지 않는다.
   if (/(^|[^a-z0-9가-힣])파운드(?=$|[^a-z0-9가-힣])/.test(text) && !/\d\s*파운드/.test(text)) return true;
@@ -1070,7 +1158,7 @@ const TASTING_NOTE_PATTERNS = [
   ['블랙커런트', /블랙커런트|blackcurrant/i],
   ['블루베리', /블루베리|blueberry/i],
   ['라즈베리', /라즈베리|raspberry/i],
-  ['검은딸기', /검은딸기|blackberry/i],
+  ['블랙베리', /검은딸기|blackberry/i],
   ['딸기', /딸기|strawberry/i],
   ['베리', /(?<![가-힣])베리(?:향|류)?(?![가-힣])|\bberr(?:y|ies)\b/i],
   ['까치밥', /까치밥|(?<!black)currant/i],
@@ -1155,7 +1243,6 @@ const TASTING_NOTE_PATTERNS = [
   ['달고나', /달고나/i],
   // 단맛·신맛은 신맛↔단맛 축(tasteScale/acidityScore) 라벨이라 향미 노트로 수집하지 않는다.
   ['메이플', /메이플|maple/i],
-  ['뉘앙스', /뉘앙스|nuance/i],
   // Sour (신맛)
   ['와이니', /와이니|winey|winy|wine/i],
   ['발효', /발효|fermented/i],
@@ -1553,7 +1640,23 @@ function buildSmartStoreDetailImageUrlsScript() {
       [...document.querySelectorAll('img.se-image-resource')]
         .map((img) => img.getAttribute('data-src') || img.currentSrc || img.src || '')
         .filter((url) => /^https?:\\/\\//i.test(url))
-    )].slice(0, 4))()
+    )].slice(0, ${SMARTSTORE_DETAIL_IMAGE_LIMIT}))()
+  `;
+}
+
+// 진단 전용: 본문 이미지를 못 얻은 상품 페이지가 어떤 상태였는지 요약한다(수집에는 쓰지 않는다).
+function buildSmartStoreDetailProbeScript() {
+  return `
+    (() => JSON.stringify({
+      title: String(document.title || '').slice(0, 60),
+      path: String(location.pathname || '').slice(0, 80),
+      seImages: document.querySelectorAll('img.se-image-resource').length,
+      allImages: document.querySelectorAll('img').length,
+      seContainer: Boolean(document.querySelector('.se-main-container')),
+      iframes: document.querySelectorAll('iframe').length,
+      textLength: String(document.body?.innerText || '').length,
+      text: String(document.body?.innerText || '').replace(/\\s+/g, ' ').trim().slice(0, 100),
+    }))()
   `;
 }
 
@@ -1907,6 +2010,7 @@ module.exports = {
     extractNotesFromPreloadedDetailText,
     countRecognizedTastingNotes,
     extractSmartStoreDetailImageUrls,
+    buildSmartStoreDetailProbeScript,
     mergeNotesFromMatchedProducts,
     mergeNotesFromSearchResults,
     normalizeSmartStoreProductUrl,
@@ -1917,6 +2021,10 @@ module.exports = {
     smartStoreDetailCachePath,
     isSmartStoreDetailCacheUsable,
     readSmartStoreDetailCache,
+    readCachedSmartStoreDetailImageUrls,
+    hasUnseenSmartStoreDetailImages,
+    hasFetchedSmartStoreDetailsToday,
+    markSmartStoreDetailsFetchedToday,
     writeSmartStoreDetailCache,
     planSmartStoreDetailTargets,
     createNaverCommerceSignature,
@@ -1926,6 +2034,7 @@ module.exports = {
   },
   enrichProductsWithThumbnailOcr,
   buildSmartStoreDetailImageUrlsScript,
+  buildSmartStoreDetailProbeScript,
   extractNotesFromDetail,
   extractNotesFromPreloadedDetailText,
   countRecognizedTastingNotes,
@@ -1934,6 +2043,11 @@ module.exports = {
   getSmartStorePriceOptionsStatus,
   applySmartStoreDetailInfo,
   readSmartStoreDetailCache,
+  SMARTSTORE_DETAIL_IMAGE_LIMIT,
+  readCachedSmartStoreDetailImageUrls,
+  hasUnseenSmartStoreDetailImages,
+  hasFetchedSmartStoreDetailsToday,
+  markSmartStoreDetailsFetchedToday,
   writeSmartStoreDetailCache,
   planSmartStoreDetailTargets,
   mergeNotesFromMatchedProducts,

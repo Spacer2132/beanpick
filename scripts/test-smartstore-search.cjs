@@ -272,6 +272,12 @@ if (!_test.isCollectableSmartStoreProductTitle('가방산 블렌드 원두 200g'
 if (_test.isCollectableSmartStoreProductTitle('말릭커피 로고 가방')) {
   throw new Error('검색 API 공통 필터가 단독 가방 굿즈를 제외하지 못했습니다.');
 }
+if (!_test.isCollectableSmartStoreProductTitle('미켈레커피 가배지화 블렌딩 200g')) {
+  throw new Error('원두 이름 속 "가배지"를 굿즈(배지)로 잘못 제외했습니다.');
+}
+if (_test.isCollectableSmartStoreProductTitle('로고 핀배지') || _test.isCollectableSmartStoreProductTitle('가배지화 블렌딩 배지')) {
+  throw new Error('배지 굿즈를 제외하지 못했습니다.');
+}
 const brewGoodsTitles = [
   '[UFO DRIPPER] UFO 드리퍼 Ceramic / White',
   '[UFO DRIPPER X aery] UFO DRIPPER Ceramic / White',
@@ -518,6 +524,62 @@ if (clearedEmptyCache.detailText !== successfulDetailCache.detailText
   || clearedEmptyCache.detailImageUrls.length !== 1
   || clearedEmptyCache.status !== 'success') {
   throw new Error('정상 상세수집 후 일시 실패가 발생해도 기존 상세 내용은 보존해야 합니다.');
+}
+// 옵션 재확인 회차에 상세 이미지를 새로 못 받아도, 저장해 둔 이미지 주소는 유효기간과 무관하게 읽을 수 있어야 한다.
+const cachedDetailImageUrls = _test.readCachedSmartStoreDetailImageUrls('1234', detailCacheProduct);
+if (cachedDetailImageUrls.length !== 1 || cachedDetailImageUrls[0] !== 'https://example.com/old-detail.png') {
+  throw new Error('저장된 상세 이미지 주소를 그대로 돌려줘야 합니다.');
+}
+if (_test.readCachedSmartStoreDetailImageUrls('999999999', detailCacheProduct).length !== 0) {
+  throw new Error('저장본이 없는 상품은 빈 목록이어야 합니다.');
+}
+// 네이버 상세 페이지 열기는 스토어별 하루 1회(한국 날짜 기준)만 한다.
+const dayGateStore = 'https://smartstore.naver.com/day-gate-test';
+const dayGateNow = Date.parse('2026-11-12T23:30:00+09:00');
+if (_test.hasFetchedSmartStoreDetailsToday(dayGateStore, dayGateNow)) {
+  throw new Error('표시를 남기기 전에는 오늘 상세를 연 적이 없어야 합니다.');
+}
+_test.markSmartStoreDetailsFetchedToday(dayGateStore, dayGateNow);
+if (!_test.hasFetchedSmartStoreDetailsToday(dayGateStore, dayGateNow + 20 * 60 * 1000)) {
+  throw new Error('같은 한국 날짜 안에서는 이미 상세를 연 것으로 봐야 합니다.');
+}
+if (_test.hasFetchedSmartStoreDetailsToday(dayGateStore, dayGateNow + 40 * 60 * 1000)) {
+  throw new Error('한국 날짜가 바뀌면 상세를 다시 열 수 있어야 합니다.');
+}
+if (_test.hasFetchedSmartStoreDetailsToday('https://smartstore.naver.com/other-store', dayGateNow)) {
+  throw new Error('하루 1회 표시는 스토어별로 따로여야 합니다.');
+}
+if (!/if \(pendingTargets\.length === 0\) return contents;\s+(\/\/[^\n]*\n\s+)*if \(hasFetchedSmartStoreDetailsToday\(storeHomeUrl\)\) return contents;\s+markSmartStoreDetailsFetchedToday\(storeHomeUrl\);/.test(mainSource)) {
+  throw new Error('상세 페이지를 열기 전에 하루 1회 표시를 확인하고 남겨야 합니다.');
+}
+// 상세 이미지는 앞에서 8장까지 모으고 읽는다. 예전 상한(4장)을 꽉 채운 저장본만 한 번 더 연다.
+const fourDetailImages = ['a', 'b', 'c', 'd'].map((name) => `https://example.com/${name}.png`);
+if (!_test.hasUnseenSmartStoreDetailImages({ detailImagesChecked: true, detailImageUrls: fourDetailImages })) {
+  throw new Error('예전 상한 4장을 꽉 채운 저장본은 뒤쪽 이미지를 다시 확인해야 합니다.');
+}
+if (_test.hasUnseenSmartStoreDetailImages({ detailImagesChecked: true, detailImageUrls: fourDetailImages.slice(0, 3) })) {
+  throw new Error('4장 미만이던 저장본은 더 볼 이미지가 없습니다.');
+}
+if (_test.hasUnseenSmartStoreDetailImages({
+  detailImagesChecked: true,
+  detailImageLimit: 8,
+  detailImageUrls: [...fourDetailImages, ...fourDetailImages],
+})) {
+  throw new Error('현재 상한으로 모은 저장본은 다시 열지 않습니다.');
+}
+if (_test.hasUnseenSmartStoreDetailImages({ detailImagesChecked: false, detailImageUrls: fourDetailImages })) {
+  throw new Error('이미지 확인이 안 된 저장본은 기존 재확인 경로가 맡습니다.');
+}
+if (clearedEmptyCache.detailImageLimit !== 8) {
+  throw new Error('이미지를 모은 저장본에는 그때의 상한(8장)을 남기고, 이후 빈 응답이 와도 유지해야 합니다.');
+}
+if (!/\.slice\(0, 8\)/.test(_test.buildSmartStoreDetailImageUrlsScript())) {
+  throw new Error('렌더링된 상세 이미지는 앞에서 8장까지 모아야 합니다.');
+}
+if (!/fallback: needsMoreImages \? cached : null/.test(mainSource)
+  || !/targets\.forEach\(\(\{ productNo, fallback \}\) => \{ if \(fallback\) contents\.set\(String\(productNo\), fallback\); \}\);/.test(mainSource)
+  || !/tastingNotes\.length <= 1 \? SMARTSTORE_DETAIL_IMAGE_LIMIT : 0/.test(mainSource)) {
+  throw new Error('뒤쪽 이미지를 다시 확인하는 동안에는 기존 저장본을 쓰고, 노트가 부족한 상품은 8장까지 읽어야 합니다.');
 }
 const confirmedOptionProduct = {
   ...detailCacheProduct,
