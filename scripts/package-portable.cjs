@@ -90,6 +90,11 @@ function copyElectronRuntime() {
 function copyAppFiles() {
   ensureDir(appDir);
 
+  // 패키징 대상 폴더는 먼저 비운다. 안 비우면 이전 빌드의 낡은 해시 청크(dist/assets)가 누적된다.
+  ['dist', 'electron', 'src', 'public', 'scripts'].forEach((dirName) => {
+    fs.rmSync(path.join(appDir, dirName), { recursive: true, force: true });
+  });
+
   [
     'dist',
     'electron',
@@ -98,6 +103,13 @@ function copyAppFiles() {
   ].forEach((dirName) => {
     copyDir(path.join(rootDir, dirName), path.join(appDir, dirName));
   });
+
+  // 메인 프로세스가 require하는 순수 JS 의존성(bcryptjs)은 패키징에 포함한다.
+  // 없으면 저장소 밖으로 폴더를 옮겼을 때 MODULE_NOT_FOUND로 앱이 켜지지 않는다.
+  const bcryptDir = path.join(rootDir, 'node_modules', 'bcryptjs');
+  if (fs.existsSync(bcryptDir)) {
+    copyDir(bcryptDir, path.join(appDir, 'node_modules', 'bcryptjs'));
+  }
 
   [
     'package.json',
