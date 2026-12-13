@@ -1,4 +1,5 @@
 import React from 'react';
+import { mapWithConcurrency } from './services/mapWithConcurrency.js';
 import { mockBeans } from './data/mockBeans.ts';
 import { CHANNEL_LABEL, SOURCE_STATUS_LABEL, roasterySources } from './data/roasterySources.ts';
 import { normalizeCafe24Pages } from './services/adapters/cafe24OfficialAdapter.ts';
@@ -126,22 +127,6 @@ function canLoadLiveProducts() {
 }
 
 const LIVE_SOURCE_LOAD_CONCURRENCY = 3;
-
-async function mapWithConcurrency(items, limit, mapper) {
-  const results = new Array(items.length);
-  let nextIndex = 0;
-
-  async function worker() {
-    while (nextIndex < items.length) {
-      const currentIndex = nextIndex;
-      nextIndex += 1;
-      results[currentIndex] = await mapper(items[currentIndex], currentIndex);
-    }
-  }
-
-  await Promise.all(Array.from({ length: Math.min(limit, items.length) }, worker));
-  return results;
-}
 
 async function promoteCollectionProducts(sourceId, products) {
   const promoted = await window.beanpick.promoteCollectionProducts(sourceId, products);

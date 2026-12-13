@@ -1,155 +1,49 @@
 # 네이버 스마트스토어 로스터리 추가 방법
 
-스마트스토어 기반 로스터리를 BeanPick에 추가할 때 **지금까지 안정적으로 통한 절차**를 정리한 문서입니다.
-새 스토어를 추가할 때 이 순서를 그대로 따라가면 됩니다.
+## 1. 수집할 원두 목록 확인
 
-> 예시는 "커피정경 로스터리"(`https://smartstore.naver.com/coffeejg`) 추가 사례 기준입니다.
+스토어에서 원두만 나오는 카테고리를 열고 상품 이름과 목록 주소를 확인합니다. 여러 카테고리에 나뉘면 각각 확인하고 드립백·캡슐·굿즈 전용 목록은 제외합니다.
 
----
+기존 네이버 쇼핑 검색 API는 종료됐습니다. 현재 `electron/main.cjs`의 `fetchSmartStoreProducts`는 카테고리 목록을 먼저 읽습니다. 목록에 상품이 없을 때 커머스 API를 추가로 시도하는 판매처는 커피정경(`coffeejg`)뿐입니다.
 
-## 0. 준비물
+## 2. 이름과 화면 주소 등록 — `src/data/roasteries.mjs`
 
-- 추가할 스토어의 주소 (예: `https://smartstore.naver.com/coffeejg`)
-  - 주소 끝부분(`coffeejg`)이 그 스토어의 **고유 ID**이자 우리가 쓸 `sourceId`가 됩니다.
-- `.env`에 네이버 검색 API 키가 들어 있어야 합니다.
-  (`NAVER_COMMERCE_CLIENT_ID`, `NAVER_COMMERCE_CLIENT_SECRET` — 이미 설정되어 있음)
-
----
-
-## 1. 매장명(mallName) 확인 — 가장 중요
-
-네이버 쇼핑 검색 결과에서 **그 스토어 상품만 골라내는 기준**이 `mallName`입니다.
-이 값이 정확해야 다른 스토어 상품이 섞이지 않습니다.
-
-아래 임시 스크립트를 `scripts/_tmp-probe.cjs`로 만들어 한 번 돌려보고, 출력에서 `mallName="..."` 값을 그대로 복사합니다.
-(확인이 끝나면 이 임시 파일은 지웁니다.)
+`roasteries`에 새 판매처를 추가합니다. 화면에는 등록 순서대로 표시됩니다. 아래 예시의 키와 꺾쇠 안의 값은 실제 판매처에 맞게 바꿉니다.
 
 ```js
-const path = require('node:path');
-const { loadLocalEnv } = require('../electron/naverShoppingSearch.cjs');
-loadLocalEnv(path.resolve(__dirname, '..'));
-
-async function search(query) {
-  const config = {
-    clientId: (process.env.NAVER_SHOPPING_CLIENT_ID || process.env.NAVER_COMMERCE_CLIENT_ID || '').trim(),
-    clientSecret: (process.env.NAVER_SHOPPING_CLIENT_SECRET || process.env.NAVER_COMMERCE_CLIENT_SECRET || '').trim(),
-  };
-  const url = new URL('https://openapi.naver.com/v1/search/shop.json');
-  url.searchParams.set('query', query);
-  url.searchParams.set('display', '20');
-  const res = await fetch(url, {
-    headers: {
-      'X-Naver-Client-Id': config.clientId,
-      'X-Naver-Client-Secret': config.clientSecret,
-    },
-  });
-  const body = await res.json();
-  (body.items || []).forEach((item) => {
-    const title = String(item.title).replace(/<[^>]*>/g, '');
-    console.log(`mallName="${item.mallName}" | ${title}`);
-  });
-}
-
-search('커피정경 원두'); // ← 추가할 로스터리 이름으로 바꿔서 실행
-```
-
-```bash
-node scripts/_tmp-probe.cjs
-```
-
-- 출력에서 우리가 원하는 스토어가 `mallName="커피정경"` 처럼 나오면 그 값을 메모합니다.
-- 같은 로스터가 여러 표기(`커피정경`, `커피정경커피` 등)로 나오면 모두 `mallNames` 배열에 넣습니다.
-- 확인 후 `scripts/_tmp-probe.cjs` 삭제.
-
----
-
-## 2. 수집 소스 등록 — `electron/naverShoppingSearch.cjs`
-
-`SMARTSTORE_SOURCES` 객체에 항목을 하나 추가합니다.
-**카테고리 주소가 없을 때**(대부분의 신규 추가)는 검색 API 방식으로만 등록하면 됩니다.
-
-```js
-coffeejg: {
-  sourceId: 'coffeejg',          // 스토어 주소 끝부분
-  roasterName: '커피정경 로스터리', // 화면에 표시할 이름
-  query: '커피정경 원두',          // 네이버 쇼핑 검색어 (보통 "이름 + 원두")
-  // 원두 카테고리 주소가 없어 네이버 쇼핑 검색 API로만 수집한다.
-  mallNames: ['커피정경'],         // 1단계에서 확인한 매장명
-},
-```
-
-### (선택) 더 정확하게: 원두 카테고리 직접 수집
-
-스토어에 **"원두" 전용 카테고리 페이지**가 있고 그 주소를 알면, `categoryUrls`를 넣으면 검색 API보다 정확합니다.
-드립백·캡슐·굿즈 같은 비원두 카테고리는 빼고 **원두 카테고리만** 넣습니다.
-
-```js
-categoryUrls: [
-  'https://smartstore.naver.com/<스토어ID>/category/<카테고리해시>?cp=1',
-],
-```
-
-- 카테고리 주소는 PC 브라우저에서 스토어의 원두 카테고리를 연 뒤 주소창에서 복사합니다.
-  (Claude는 smartstore.naver.com을 직접 열 수 없으므로, 이 주소는 사용자가 직접 알려줘야 합니다.)
-- `categoryUrls`가 있으면 그쪽을 우선 사용하고, 결과가 비면 검색 API로 자동 대체됩니다.
-
----
-
-## 3. 화면 목록에 등록 — `src/data/roasterySources.ts`
-
-앱 화면(로스터 목록)에 보이도록 `roasterySources` 배열에 항목을 추가합니다.
-
-```ts
-{
-  id: 'coffeejg',
-  roasterName: '커피정경 로스터리',
+newRoaster: {
+  roasterName: '<로스터리 이름>',
   channelType: 'smartStore',
-  sourceUrl: 'https://smartstore.naver.com/coffeejg',
-  adapterKey: 'naverShoppingSearchAdapter',
-  enabled: true,
-  status: 'ready',
-  productCount: 0,
-  lastCheckedAt: '수동 확인 전',
-  memo: '네이버 쇼핑 검색 API로 커피정경 로스터리 스마트스토어 원두를 가져옵니다.',
+  sourceUrl: '<원두 카테고리 주소>',
+  memo: '스마트스토어 원두 목록에서 가져옵니다.',
 },
 ```
 
-- `id`는 2단계의 `sourceId`와 **반드시 같아야** 합니다.
-- `sourceUrl`은 스토어 주소(또는 원두 카테고리 주소)를 넣습니다.
+## 3. 수집 방식 등록 — `electron/naverShoppingSearch.cjs`
 
----
-
-## 3-1. "불러오기" 수집 대상에 등록 — `src/App.jsx` ⚠️ 빠뜨리면 0건
-
-**이 단계를 빠뜨리면 로스터 목록에는 보여도 "불러오기"가 0건이 됩니다.**
-화면 코드에 스마트스토어 수집 대상이 **하드코딩**되어 있어서, 여기에 직접 추가해야 실제로 수집됩니다.
-
-`src/App.jsx`에서 두 곳을 고칩니다.
+`SMARTSTORE_SOURCES`에 같은 키로 등록합니다. 판매처 번호와 이름은 자동으로 채워집니다. 화면은 `registry.cjs`에서 수집 대상을 가져오므로 `App.jsx`에 목록을 추가할 필요가 없습니다.
 
 ```js
-const SMARTSTORE_SOURCE_LABELS = {
-  // ...기존 항목...
-  coffeejg: '커피정경 로스터리',  // ← 추가
-};
-
-function getSmartStoreSourceIds() {
-  return ['roasterick', 'lubia', 'hitte', 'identity', 'toch', 'fillout', 'cafedoan', 'coffeejg']; // ← 끝에 추가
-}
+newRoaster: {
+  query: '<로스터리 이름> 원두',
+  categoryUrl: roasteries.newRoaster.sourceUrl,
+  mallNames: ['<스토어 매장명>'],
+},
 ```
 
-- 배열의 `sourceId`와 라벨 맵의 키는 2·3단계의 `sourceId`/`id`와 **모두 같아야** 합니다.
-
----
+카테고리가 여러 개라면 `categoryUrl` 대신 `categoryUrls: [roasteries.newRoaster.sourceUrl, '<두 번째 카테고리 주소>']`처럼 작성합니다. 같은 주소를 두 속성에 중복해서 넣지 않습니다. 화면 주소와 실제 수집 주소가 다르면 각각의 용도에 맞는 값을 사용합니다.
 
 ## 4. 검증
 
+새 판매처가 실제로 추가된 수만큼 `scripts/test-collection-contract.cjs`의 예상 판매처 수와 오류 문구를 함께 갱신합니다. 기존 판매처가 빠지거나 중복되지 않았는지 확인합니다.
+
 ```bash
-npm run smartstore:test   # 새 스토어가 목록에 뜨고 상품이 연결되는지 확인
-npm run build             # 타입 오류 없는지 확인
+npm run contract:test
+npm run smartstore:test
+npm run build
 ```
 
-- `smartstore:test` 출력 맨 아래에 새 항목(`coffeejg: ... 연결 상품 N개`)이 보이고,
-  상품 이름이 그 로스터 것이 맞으면 성공입니다.
+`contract:test`는 화면과 수집 설정을 대조합니다. `smartstore:test`는 일반 카테고리 판매처의 실시간 상품 수를 확인하지 않습니다. 새 판매처는 앱에서 원두를 직접 불러와 이름·용량·가격·품절 상태를 원본 목록과 비교합니다.
 
 ---
 
@@ -176,24 +70,16 @@ npm run package:portable
 
 ## 6. 배포 (사용자 승인 후에만)
 
-```bash
-git add electron/naverShoppingSearch.cjs src/data/roasterySources.ts
-git commit -m "Add <로스터명> smartstore source"
-git push origin v1-snapshot:main
-```
-
-- 작업 브랜치는 `v1-snapshot`, 배포는 `v1-snapshot:main`으로 푸시합니다.
-- **커밋·푸시는 사용자가 명확히 승인했을 때만** 합니다.
+현재 브랜치와 배포 대상을 먼저 확인합니다. 커밋·푸시·배포는 사용자가 명시적으로 승인한 범위에서만 진행합니다.
 
 ---
 
 ## 빠른 체크리스트
 
-- [ ] 1단계 임시 스크립트로 `mallName` 확인 → 임시 파일 삭제
-- [ ] `naverShoppingSearch.cjs`의 `SMARTSTORE_SOURCES`에 항목 추가
-- [ ] `roasterySources.ts`의 `roasterySources`에 항목 추가 (`id` 일치 확인)
-- [ ] **`App.jsx`의 `getSmartStoreSourceIds()`·`SMARTSTORE_SOURCE_LABELS`에 추가** (안 하면 불러오기 0건)
-- [ ] `npm run smartstore:test` 통과
+- [ ] 원두 카테고리와 스토어 매장명 확인
+- [ ] `roasteries.mjs`와 `SMARTSTORE_SOURCES`에 동일한 키로 등록
+- [ ] `npm run smartstore:test`와 `npm run contract:test` 통과
 - [ ] `npm run build` 통과
+- [ ] 앱에서 수집한 원두와 원본 목록 대조
 - [ ] **BeanPick 앱 종료 후** `npm run package:portable` → `app\BeanPick.exe`에 반영 확인
-- [ ] 승인 후 커밋 + `v1-snapshot:main` 푸시
+- [ ] 배포 대상과 승인 범위 확인

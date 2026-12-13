@@ -12,6 +12,7 @@ function loadModule(file) {
   const output = esbuild.transformSync(fs.readFileSync(file, 'utf8'), { loader: 'ts', format: 'cjs' }).code;
   const module = { exports: {} };
   new Function('module', 'exports', 'require', output)(module, module.exports, (name) => {
+    if (name === '../../data/roasteries.mjs') return require('../src/data/roasteries.mjs');
     if (name.includes('tastingNotes')) return notes;
     if (name.includes('roastLevel')) return require('../src/services/roastLevel.cjs');
     if (name.includes('stockStatus')) return require('../src/services/adapters/stockStatus.cjs');
@@ -288,7 +289,11 @@ async function main() {
   const terarosa = loadModule('src/services/adapters/terarosaOfficialAdapter.ts');
   const tera = terarosa.parseTerarosaDetailProduct(`<input name="ItemName" value="에티오피아 구지 200g"><div class="cont_title_info">Tasting Note: ${raw.join(', ')}</div>`, sourceUrl);
   equal(tera.tastingNoteEvidence.map((entry) => entry.text), raw);
-  equal(fs.readFileSync('src/services/tastingNotes.js', 'utf8').replace('export {', 'module.exports = {'), fs.readFileSync('src/services/tastingNotes.cjs', 'utf8'));
+  equal({ ...await import('../src/services/tastingNotes.js') }, notes);
+  const stock = await import('../src/services/adapters/stockStatus.js');
+  const collectorStock = require('../src/services/adapters/stockStatus.cjs');
+  equal(stock.isSoldOutFromHtml, collectorStock.isSoldOutFromHtml);
+  equal(stock.stripHiddenStockMarkup, collectorStock.stripHiddenStockMarkup);
 
   if (process.argv.includes('--write-browser-fixture')) {
     const directory = 'output/tasting-note-review/browser';

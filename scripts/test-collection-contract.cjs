@@ -276,9 +276,26 @@ expect(registry.findChannelByUrl('https://smartstore.naver.com/rick/products/1')
 expect(registry.findChannelByUrl('https://coffeelibre.kr/product/detail.html?product_no=1')?.sourceId === 'coffeelibre', '공식몰 주소로 판매처를 못 찾음');
 
 // 화면용 로스터리 목록이 실제 수집 설정과 어긋나면 죽은 주소를 사용자에게 보여주게 된다.
-const roasterySourceText = fs.readFileSync(path.join(__dirname, '..', 'src', 'data', 'roasterySources.ts'), 'utf8');
-const displayEntries = [...roasterySourceText.matchAll(/id: '([^']+)',\s*roasterName: '([^']+)',\s*channelType: '([^']+)',\s*sourceUrl: '([^']+)'/g)]
-  .map((match) => ({ id: match[1], roasterName: match[2], channelType: match[3], sourceUrl: match[4] }));
+function loadSettings(file) {
+  const { outputFiles } = require('esbuild').buildSync({
+    entryPoints: [path.join(__dirname, '..', file)], bundle: true, write: false, format: 'cjs',
+  });
+  const settings = { exports: {} };
+  new Function('module', 'exports', outputFiles[0].text)(settings, settings.exports);
+  return settings.exports;
+}
+
+const displayEntries = loadSettings('src/data/roasterySources.ts').roasterySources;
+const mallConfigs = loadSettings('src/services/adapters/officialMallConfigs.ts').OFFICIAL_MALL_CONFIGS;
+const pages = require('../electron/collection/officialMallSources.cjs').OFFICIAL_MALL_PAGE_CONFIGS;
+expect(new Set(displayEntries.map(entry => entry.id)).size === channels.length, '화면 판매처 ID 중복 또는 누락');
+expect(Object.keys(mallConfigs).length === Object.keys(pages).length, '공식몰 설정 수 불일치');
+for (const [id, page] of Object.entries(pages)) {
+  const config = mallConfigs[id];
+  expect(config?.sourceId === id && config.roasterName === page.roasterName
+    && config.sourceUrl === page.sourceUrl && config.origin === page.detailOrigin
+    && config.categoryNo === page.categoryNo, '공식몰 수집과 상품 분석 설정 불일치', id);
+}
 
 expect(displayEntries.length === channels.length, '화면 목록과 등록 계층의 판매처 수가 다름', `${displayEntries.length} vs ${channels.length}`);
 for (const entry of displayEntries) {
@@ -287,6 +304,7 @@ for (const entry of displayEntries) {
     failures.push(`화면 목록의 ${entry.id}에 해당하는 수집 설정이 없습니다`);
     continue;
   }
+  expect(channel.roasterName === entry.roasterName, '화면과 수집 판매처 이름 불일치', entry.id);
   if (channel.channelType !== entry.channelType) failures.push(`${entry.id}의 판매 경로가 다릅니다: ${entry.channelType} vs ${channel.channelType}`);
   const matched = registry.findChannelByUrl(entry.sourceUrl);
   if (matched?.sourceId !== entry.id) {

@@ -1,4 +1,5 @@
 const { app, BrowserWindow, ipcMain, shell } = require('electron');
+const { mapWithConcurrency } = require('../src/services/mapWithConcurrency.js');
 const path = require('node:path');
 const { extractTastingNoteEvidence, mergeTastingNoteEvidence } = require('../src/services/tastingNotes.cjs');
 const { extractRoastLevelFromDetail, isRoastLevelUnknown } = require('../src/services/roastLevel.cjs');
@@ -1460,22 +1461,6 @@ function extractTerarosaDetailImageUrls(html) {
 
 function hasTerarosaTastingNoteText(text) {
   return /tasting\s*note|flavo[u]?r\s*&\s*aroma|cup\s*note|dried\s*fruits?|sweet\s*acidity|long\s*aftertaste|nectarine|tropical\s*fruit|pecan|baked\s*apple|butterscotch|prune|cashew|white\s*chocolate/i.test(text);
-}
-
-async function mapWithConcurrency(items, limit, mapper) {
-  const results = new Array(items.length);
-  let nextIndex = 0;
-
-  async function worker() {
-    while (nextIndex < items.length) {
-      const currentIndex = nextIndex;
-      nextIndex += 1;
-      results[currentIndex] = await mapper(items[currentIndex], currentIndex);
-    }
-  }
-
-  await Promise.all(Array.from({ length: Math.min(limit, items.length) }, worker));
-  return results;
 }
 
 // 행 목록에서 ItemCode → 목록 썸네일 주소 지도를 만든다. (노트가 박힌 이미지는 보통 이 썸네일)

@@ -116,6 +116,7 @@ function loadTsModule(filePath) {
   const module = { exports: {} };
 
   new Function('exports', 'module', 'require', output)(module.exports, module, (request) => {
+    if (request === '../../data/roasteries.mjs') return require('../src/data/roasteries.mjs');
     if (String(request).includes('tastingNotes')) return tastingNoteTools;
     if (String(request).includes('stockStatus')) return stockStatusTools;
     return {};

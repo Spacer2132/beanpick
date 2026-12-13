@@ -165,12 +165,3 @@ export const mockBeans: BeanProduct[] = [
     checkedMinutesAgo: 60,
   },
 ];
-
-export const dashboardStats = [
-  { label: '추천 원두', value: String(mockBeans.length), delta: '+8' },
-  { label: '새 상품', value: String(mockBeans.filter((bean) => bean.isNew).length), delta: '+3' },
-  { label: '판매 중', value: String(mockBeans.filter((bean) => !bean.isSoldOut).length), delta: '+5' },
-  { label: '품절', value: String(mockBeans.filter((bean) => bean.isSoldOut).length), delta: '-1' },
-];
-
-export const priceTrend = [72, 68, 74, 79, 76, 82, 85, 80, 88, 84, 91, 87, 93, 90];

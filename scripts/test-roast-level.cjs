@@ -1,8 +1,6 @@
 // FIX-3 roastLevel 단위 테스트
 // 실행: npm run roast:test
 const assert = require('node:assert');
-const { readFileSync } = require('node:fs');
-const { join, dirname } = require('node:path');
 const { extractRoastLevel, extractRoastLevelFromDetail, getDisplayRoastLevel, isRoastLevelUnknown, ROAST_LEVELS } = require('../src/services/roastLevel.cjs');
 
 let pass = 0;
@@ -138,16 +136,9 @@ const DETAIL_ROAST = [
 ];
 for (const [text, level] of DETAIL_ROAST) check(`detail-roast:${text}`, extractRoastLevelFromDetail(text), level);
 
-// ---- .js/.cjs 동일성 (export 구문 외) ----
-const ROOT = join(dirname(__filename), '..');
-const js = readFileSync(join(ROOT, 'src/services/roastLevel.js'), 'utf8')
-  .split(/\r?\n/).filter((l) => l !== 'export {' && l !== '};').join('\n');
-const cjs = readFileSync(join(ROOT, 'src/services/roastLevel.cjs'), 'utf8')
-  .split(/\r?\n/).filter((l) => l !== 'module.exports = {' && l !== '};').join('\n');
-check('js-cjs-identical', js === cjs, true);
-
 // ---- .js ESM 로드 확인 ----
 import('../src/services/roastLevel.js').then((m) => {
+  check('js-cjs-identical', m === require('../src/services/roastLevel.cjs'), true);
   check('esm:extract', m.extractRoastLevel('로스팅 강배전'), 'Dark');
   check('esm:display', m.getDisplayRoastLevel({ roastLevel: '확인 필요', productName: '미디엄 로스트' }), 'Medium');
   console.log(`roast-level:test — ${pass} checks passed`);

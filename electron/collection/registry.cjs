@@ -9,19 +9,20 @@ const { SMARTSTORE_SOURCES } = require('../naverShoppingSearch.cjs');
 const { OFFICIAL_MALL_PAGE_CONFIGS } = require('./officialMallSources.cjs');
 
 // 별도 수집 경로를 쓰는 판매처. 주소는 main.cjs의 상수와 같아야 하며 테스트가 이를 확인한다.
+const { roasteries } = require('../../src/data/roasteries.mjs');
 const STANDALONE_CHANNELS = [
   {
     sourceId: 'momos',
-    roasterName: '모모스커피',
-    channelType: 'officialMall',
+    roasterName: roasteries.momos.roasterName,
+    channelType: roasteries.momos.channelType,
     platform: 'imweb',
     driver: 'momosShop',
-    listUrls: ['https://momos.co.kr/shop'],
+    listUrls: [roasteries.momos.sourceUrl],
   },
   {
     sourceId: 'terarosa',
-    roasterName: '테라로사',
-    channelType: 'officialMall',
+    roasterName: roasteries.terarosa.roasterName,
+    channelType: roasteries.terarosa.channelType,
     platform: 'api',
     driver: 'terarosaApi',
     listUrls: ['https://www.terarosa.com/product/list/?category=12'],

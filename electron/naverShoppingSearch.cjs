@@ -1,4 +1,5 @@
 const fs = require('node:fs');
+const { mapWithConcurrency } = require('../src/services/mapWithConcurrency.js');
 const os = require('node:os');
 const path = require('node:path');
 const crypto = require('node:crypto');
@@ -151,10 +152,9 @@ function normalizePaddleOcrLang(lang) {
   return value;
 }
 
+const { roasteries } = require('../src/data/roasteries.mjs');
 const SMARTSTORE_SOURCES = {
   roasterick: {
-    sourceId: 'roasterick',
-    roasterName: '로스터릭',
     query: '로스터릭 원두',
     // 원두 카테고리만 직접 크롤링한다. (드립백·더치원액 카테고리는 제외)
     categoryUrls: [
@@ -168,8 +168,6 @@ const SMARTSTORE_SOURCES = {
     mallNames: ['로스터릭'],
   },
   lubia: {
-    sourceId: 'lubia',
-    roasterName: '루비아 커피',
     query: '루비아 원두',
     // 원두 카테고리만 직접 크롤링한다. (캡슐·티백·용품 카테고리는 제외)
     categoryUrls: [
@@ -182,8 +180,6 @@ const SMARTSTORE_SOURCES = {
     mallNames: ['루비아 커피', '루비아'],
   },
   hitte: {
-    sourceId: 'hitte',
-    roasterName: '히떼 로스터리',
     query: '히떼 원두',
     // 원두 카테고리만 직접 크롤링한다. (EASY COFFEE·GOODS 카테고리는 제외)
     categoryUrls: [
@@ -193,15 +189,11 @@ const SMARTSTORE_SOURCES = {
     mallNames: ['히떼 로스터리'],
   },
   identity: {
-    sourceId: 'identity',
-    roasterName: '아이덴티티 커피랩',
     query: '아이덴티티 커피랩 원두',
-    categoryUrl: 'https://smartstore.naver.com/identity_coffeelab/category/0b4e173f072040e4b682a7ca248ac875?cp=1',
+    categoryUrl: roasteries.identity.sourceUrl,
     mallNames: ['아이덴티티커피랩', '아이덴티티 커피랩', 'identity_coffeelab'],
   },
   toch: {
-    sourceId: 'toch',
-    roasterName: '토치 커피',
     query: '토치 커피 원두',
     // 원두 카테고리만 직접 크롤링한다. (이지커피 카테고리는 제외)
     categoryUrls: [
@@ -212,8 +204,6 @@ const SMARTSTORE_SOURCES = {
     mallNames: ['토치 커피', '토치커피', 'toch'],
   },
   fillout: {
-    sourceId: 'fillout',
-    roasterName: '필아웃커피',
     query: '필아웃커피 원두',
     // 커피 원두 카테고리만 직접 크롤링한다. (파우더 커피·굿즈 카테고리는 제외)
     categoryUrls: [
@@ -224,32 +214,24 @@ const SMARTSTORE_SOURCES = {
     mallNames: ['필아웃커피', '필아웃 커피', 'fillout'],
   },
   cafedoan: {
-    sourceId: 'cafedoan',
     enabled: false,
-    roasterName: '카페도안',
     query: '도안셀렉트샵 원두',
     categoryUrl: 'https://smartstore.naver.com/doanselectshop/category/6758314878ef4d478904279d7065dfba?cp=1',
     mallNames: ['도안 셀렉트 샵', '도안셀렉트샵', 'doanselectshop'],
   },
   coffeejg: {
-    sourceId: 'coffeejg',
-    roasterName: '커피정경 로스터리',
     query: '커피정경 원두',
     // 검색 API가 종료되어 스토어 홈에서 상품 목록을 읽는다.
-    categoryUrl: 'https://smartstore.naver.com/coffeejg',
-    storeUrl: 'https://smartstore.naver.com/coffeejg',
+    categoryUrl: roasteries.coffeejg.sourceUrl,
+    storeUrl: roasteries.coffeejg.sourceUrl,
     mallNames: ['커피정경'],
   },
   malik: {
-    sourceId: 'malik',
-    roasterName: '말릭커피',
     query: '말릭커피 원두',
-    categoryUrl: 'https://smartstore.naver.com/undercrema/category/be5659b19f7e4ce0b7cb3f5829607bbc?cp=1',
+    categoryUrl: roasteries.malik.sourceUrl,
     mallNames: ['말릭커피'],
   },
   aerycoffee: {
-    sourceId: 'aerycoffee',
-    roasterName: '에어리커피',
     query: '에어리커피 원두',
     // 원두 전용 카테고리가 없어 전체 상품 카테고리를 읽는다. (공식몰 aerycoffee.com은 달러 가격 영문몰이라 제외)
     categoryUrls: [
@@ -258,8 +240,6 @@ const SMARTSTORE_SOURCES = {
     mallNames: ['에어리커피', '에어리 커피', 'aery coffee', 'aerycoffee'],
   },
   hocuspocus: {
-    sourceId: 'hocuspocus',
-    roasterName: '호커스포커스 로스터스',
     query: '호커스포커스 원두',
     // 원두 카테고리만 직접 크롤링한다. (공식몰 hocuspocus.co.kr은 싱글오리진 메뉴가 비어 있어 스마트스토어 사용)
     categoryUrls: [
@@ -268,8 +248,6 @@ const SMARTSTORE_SOURCES = {
     mallNames: ['호커스포커스 로스터스', '호커스포커스로스터스', '호커스포커스', 'hocuspocus_roasters'],
   },
   bunkercompany: {
-    sourceId: 'bunkercompany',
-    roasterName: '벙커컴퍼니',
     query: '벙커컴퍼니 원두',
     // 원두 카테고리만 직접 크롤링한다. (EASY·BARISTA TOOLS·MD 카테고리는 제외)
     categoryUrls: [
@@ -278,8 +256,6 @@ const SMARTSTORE_SOURCES = {
     mallNames: ['벙커컴퍼니', '벙커 컴퍼니', '벙커컴퍼니 원두샵', 'bunkercompany'],
   },
   alegriacoffee: {
-    sourceId: 'alegriacoffee',
-    roasterName: 'ACR 알레그리아 커피',
     query: '알레그리아 커피 원두',
     // 원두 카테고리만 직접 크롤링한다. (정기구독·EASY COFFEE·GOODS·GIFT BOX는 제외)
     categoryUrls: [
@@ -290,8 +266,6 @@ const SMARTSTORE_SOURCES = {
     mallNames: ['ACR 알레그리아 커피', '알레그리아 커피', '알레그리아커피', 'alegriacoffee'],
   },
   michelecoffee: {
-    sourceId: 'michelecoffee',
-    roasterName: '미켈레커피',
     query: '미켈레커피 원두',
     // 원두 카테고리만 직접 크롤링한다. (정기구독·드립백·상품은 제외, 생두 스토어 michelecoffeegreenbean도 제외)
     categoryUrls: [
@@ -302,6 +276,11 @@ const SMARTSTORE_SOURCES = {
     mallNames: ['미켈레 커피', '미켈레커피', 'michelecoffee'],
   },
 };
+for (const [sourceId, source] of Object.entries(SMARTSTORE_SOURCES)) {
+  source.sourceId = sourceId;
+  source.roasterName = roasteries[sourceId].roasterName;
+}
+
 
 function getSmartStoreListUrl(source, item = {}) {
   return item.categoryUrl
@@ -1679,22 +1658,6 @@ async function extractNotesFromDetail(detailHtml, { maxImages = 4, imageUrls = [
   }
 
   return [];
-}
-
-async function mapWithConcurrency(items, limit, mapper) {
-  const results = new Array(items.length);
-  let nextIndex = 0;
-
-  async function worker() {
-    while (nextIndex < items.length) {
-      const currentIndex = nextIndex;
-      nextIndex += 1;
-      results[currentIndex] = await mapper(items[currentIndex], currentIndex);
-    }
-  }
-
-  await Promise.all(Array.from({ length: Math.min(limit, items.length) }, worker));
-  return results;
 }
 
 async function fetchNaverCommerceJson(url, options = {}) {

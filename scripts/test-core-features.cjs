@@ -851,12 +851,13 @@ const fritzDecafDisplayInfo = core.formatProductDisplayInfo({
 });
 expect(!fritzDecafDisplayInfo.primary.startsWith('블렌드 -'), '프릳츠 디카페인은 고유 블렌드명 목록에 없으면 블렌드로 추정하면 안 됩니다', JSON.stringify(fritzDecafDisplayInfo));
 
-const sourceText = `${fs.readFileSync('src/data/roasterySources.ts', 'utf8')}\n${fs.readFileSync('src/data/mockBeans.ts', 'utf8')}`;
+const sourceText = `${fs.readFileSync('src/data/roasterySources.ts', 'utf8')}\n${fs.readFileSync('src/data/roasteries.mjs', 'utf8')}\n${fs.readFileSync('src/data/mockBeans.ts', 'utf8')}`;
 expect(!/펠트|felt/i.test(sourceText), '펠트커피는 로스터리와 샘플 원두에서 제외되어 있어야 합니다');
 
 const removedRoasteryText = [
   'src/App.jsx',
   'src/data/roasterySources.ts',
+  'src/data/roasteries.mjs',
   'src/data/mockBeans.ts',
   'src/services/adapters/officialMallConfigs.ts',
   'src/services/monitoring.ts',
