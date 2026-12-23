@@ -37,6 +37,11 @@ const MOMOS_CATALOG_MIGRATION = {
   ]),
 };
 const MAX_PUBLISH_ATTEMPTS = 3;
+const INCOMPLETE_RUN_STATUSES = ['partial', 'blocked', 'failed', 'empty'];
+// 한 곳이 막혀도 그 판매처만 마지막 정상본으로 바꿔 나머지는 게시한다(2026-12-23 사용자 승인).
+// 대신 여러 곳이 한꺼번에 무너지거나 대체한 자료가 낡으면 전체를 막는다. 늘리려면 사용자 승인이 필요하다.
+const SUBSTITUTED_ROASTER_BLOCK_COUNT = 3;
+const SUBSTITUTED_ROASTER_MAX_AGE_MS = 7 * 24 * 60 * 60 * 1000;
 const SMARTSTORE_SLUG_BY_ROASTER = {
   '커피정경 로스터리': 'coffeejg',
 };
@@ -535,6 +540,59 @@ function findCollapsedOptionRoaster(previousProducts, nextProducts) {
   return null;
 }
 
+// 직전 게시본의 상품이 실제로 마지막 확인된 시각. 이미 이월된 상품은 그때의 시각을 이어받는다.
+// 직전 게시 시각을 매번 새로 적으면 며칠째 못 받은 자료도 늘 방금 것으로 보인다.
+function getObservedAt(previousProduct, previousSnapshot) {
+  return previousProduct?.isStale || previousProduct?.roasterPreservedReason
+    ? previousProduct.lastObservedAt || null
+    : previousSnapshot?.publishedAt || null;
+}
+
+// 불완전하게 수집된 판매처는 이번 수집분을 버리고 직전 게시본의 그 판매처 상품으로 통째로 바꾼다.
+// 불완전한 판매처는 이렇게만 게시되므로, 직전 게시본이 곧 판매처별 마지막 정상본이다.
+function substituteIncompleteRoasters(products, previousSnapshot, collectionRuns) {
+  const previousProducts = Array.isArray(previousSnapshot?.products) ? previousSnapshot.products : [];
+  let nextProducts = Array.isArray(products) ? products : [];
+  const substituted = new Map();
+
+  for (const run of normalizeCollectionRuns(collectionRuns)) {
+    if (!INCOMPLETE_RUN_STATUSES.includes(run.status)) continue;
+    const name = normalizeText(run.roasterName);
+    const lastGood = previousProducts.filter((product) => normalizeText(product?.roasterName) === name);
+    // 정상본이 없으면 대체하지 않는다. 게시 가드가 막는다.
+    if (lastGood.length === 0) continue;
+    nextProducts = nextProducts
+      .filter((product) => normalizeText(product?.roasterName) !== name)
+      .concat(lastGood.map((product) => ({
+        ...product,
+        roasterPreservedAt: getObservedAt(product, previousSnapshot),
+        roasterPreservedReason: '수집 실패로 이전 데이터 유지',
+      })));
+    substituted.set(name, { roasterName: run.roasterName, status: run.status });
+  }
+
+  return { products: nextProducts, substituted };
+}
+
+// 대체한 판매처마다 자료가 얼마나 오래됐는지 적는다. 시각을 모르면 ageHours가 null이고, 게시 가드가 막는다.
+function describeSubstitutedRoasters(products, substituted, preservedRoasters, publishedAt) {
+  const targets = new Map(substituted);
+  for (const roasterName of preservedRoasters) {
+    const name = normalizeText(roasterName);
+    if (!targets.has(name)) targets.set(name, { roasterName, status: 'collapsed' });
+  }
+  return [...targets].map(([name, target]) => {
+    const observedMs = Math.max(0, ...products
+      .filter((product) => product?.roasterPreservedReason && normalizeText(product?.roasterName) === name)
+      .map((product) => Date.parse(product.roasterPreservedAt || '') || 0));
+    return {
+      ...target,
+      observedAt: observedMs ? new Date(observedMs).toISOString() : null,
+      ageHours: observedMs ? Math.max(0, (Date.parse(publishedAt) - observedMs) / 3600000) : null,
+    };
+  });
+}
+
 // 한두 곳 로스터리 수집이 네트워크 지연이나 네이버 차단으로 실패(0개 또는 절반 이하 급감)한 경우,
 // 이전 정상 스냅샷에 있던 해당 로스터리의 상품들을 보존하여 전체 발행 중단과 상품 소실을 방지한다.
 function preservePreviousCollapsedRoasters(products, previousSnapshot) {
@@ -582,7 +640,7 @@ function preservePreviousCollapsedRoasters(products, previousSnapshot) {
         if (!alreadyExists) {
           safeProducts.push({
             ...prevProduct,
-            roasterPreservedAt: previousSnapshot?.publishedAt || new Date().toISOString(),
+            roasterPreservedAt: getObservedAt(prevProduct, previousSnapshot),
             roasterPreservedReason: '수집 결손으로 직전 정상 스냅샷에서 보존',
           });
           preservedCount += 1;
@@ -608,10 +666,13 @@ function normalizeCollectionRuns(collectionRuns) {
     .filter((run) => run.sourceId || run.roasterName);
 }
 
-function getCollectionRunBlockReason(collectionRuns) {
-  const incomplete = normalizeCollectionRuns(collectionRuns)
-    .find((run) => ['partial', 'blocked', 'failed', 'empty'].includes(run.status) && !run.usedFallback);
-  if (!incomplete) return '';
+function getCollectionRunBlockReason(collectionRuns, substitutedRoasters = undefined) {
+  const incompleteRuns = normalizeCollectionRuns(collectionRuns).filter((run) => INCOMPLETE_RUN_STATUSES.includes(run.status));
+  const substitutedNames = new Set((substitutedRoasters || []).map((item) => normalizeText(item.roasterName)));
+  // 게시본을 만들 때 정상본으로 바꾼 판매처만 통과시킨다. 화면이 자체 보관본으로 메웠다는 표시만으로는 부족하다.
+  const incomplete = incompleteRuns
+    .find((run) => (substitutedRoasters ? !substitutedNames.has(normalizeText(run.roasterName)) : !run.usedFallback));
+  if (!incomplete) return getSubstitutionBlockReason(incompleteRuns, substitutedRoasters || []);
   const label = incomplete.roasterName || incomplete.sourceId || '알 수 없는 판매처';
   const statusLabel = {
     partial: '부분 수집',
@@ -622,13 +683,26 @@ function getCollectionRunBlockReason(collectionRuns) {
   return `'${label}'이(가) ${statusLabel} 상태라 게시를 중단했습니다. 전체 목록을 확인한 뒤 다시 시도해주세요.`;
 }
 
+function getSubstitutionBlockReason(incompleteRuns, substitutedRoasters) {
+  const names = new Map([...incompleteRuns, ...substitutedRoasters].map((item) => [normalizeText(item.roasterName), item.roasterName]));
+  if (names.size >= SUBSTITUTED_ROASTER_BLOCK_COUNT) {
+    return `판매처 ${names.size}곳(${[...names.values()].join(', ')})이 한꺼번에 제대로 수집되지 않아 게시를 중단했습니다. 네트워크나 차단 여부를 확인해주세요.`;
+  }
+  const tooOld = substitutedRoasters
+    .find((item) => item.ageHours === null || !(item.ageHours * 3600000 <= SUBSTITUTED_ROASTER_MAX_AGE_MS));
+  if (tooOld) {
+    return `'${tooOld.roasterName}' 자료가 7일 넘게 갱신되지 않아 게시를 중단했습니다(마지막 확인: ${tooOld.observedAt || '알 수 없음'}). 해당 판매처 수집을 고쳐주세요.`;
+  }
+  return '';
+}
+
 function getPublishBlockReason(previousSnapshot, snapshot, collectionRuns = undefined) {
   const previousProducts = Array.isArray(previousSnapshot?.products) ? previousSnapshot.products : [];
   const nextProducts = Array.isArray(snapshot?.products) ? snapshot.products : [];
   const observedCollectionRuns = collectionRuns === undefined
     ? snapshot?.quality?.collectionRuns
     : collectionRuns;
-  const collectionBlockReason = getCollectionRunBlockReason(observedCollectionRuns);
+  const collectionBlockReason = getCollectionRunBlockReason(observedCollectionRuns, snapshot?.quality?.substitutedRoasters);
   if (collectionBlockReason) return collectionBlockReason;
   if (previousProducts.length === 0) return '';
 
@@ -678,13 +752,21 @@ function getPublishBlockReason(previousSnapshot, snapshot, collectionRuns = unde
 // 수집에 실패해 직전 스냅샷에서 살린 상품은 "방금 전 확인"으로 내보내지 않는다.
 // 값 자체는 그대로 둔다. 가격·정상가를 지우면 할인 가드가 수집 실패로 오해한다.
 function markPreservedProductFreshness(products, previousSnapshot, publishedAt) {
-  const fallbackObservedAt = previousSnapshot?.publishedAt || null;
+  // 이월 시각이 안 적힌 상품(화면 보관본)은 직전 게시본에 남은 그 판매처의 마지막 확인 시각을 쓴다.
+  const observedByRoaster = new Map();
+  for (const product of previousSnapshot?.products || []) {
+    const name = normalizeText(product?.roasterName);
+    const observedAt = getObservedAt(product, previousSnapshot) || '';
+    if (observedAt > (observedByRoaster.get(name) || '')) observedByRoaster.set(name, observedAt);
+  }
   const nowMs = new Date(publishedAt).getTime() || Date.now();
   let staleCount = 0;
 
   const next = products.map((product) => {
     if (!product?.roasterPreservedReason) return product;
-    const observedAt = product.roasterPreservedAt || fallbackObservedAt;
+    const observedAt = product.roasterPreservedAt
+      || observedByRoaster.get(normalizeText(product.roasterName))
+      || previousSnapshot?.publishedAt;
     staleCount += 1;
     return markStaleProduct(product, {
       observedAtMs: observedAt ? new Date(observedAt).getTime() : null,
@@ -713,8 +795,11 @@ function preservePreviousImages(products, previousSnapshot) {
 }
 
 function buildGithubSnapshot(products, publishedAt = new Date().toISOString(), { previousSnapshot = null, collectionRuns = [] } = {}) {
-  const safeProducts = Array.isArray(products) ? products : [];
-  const preservedRoastersResult = preservePreviousCollapsedRoasters(safeProducts, previousSnapshot);
+  const substitution = substituteIncompleteRoasters(products, previousSnapshot, collectionRuns);
+  const preservedRoastersResult = preservePreviousCollapsedRoasters(substitution.products, previousSnapshot);
+  const substitutedRoasters = describeSubstitutedRoasters(
+    preservedRoastersResult.products, substitution.substituted, preservedRoastersResult.preservedRoasters, publishedAt,
+  );
   const preservedDiscounts = preservePreviousSmartStoreDiscounts(preservedRoastersResult.products, previousSnapshot);
   const preservedDetails = preservePreviousOfficialDetails(preservedDiscounts.products, previousSnapshot, publishedAt);
   const preservedNotes = preservePreviousTastingNotes(preservedDetails.products, previousSnapshot, publishedAt);
@@ -737,6 +822,7 @@ function buildGithubSnapshot(products, publishedAt = new Date().toISOString(), {
       preservedOfficialDetailCount: preservedDetails.preservedCount,
       preservedTastingNoteCount: preservedNotes.preservedCount,
       staleProductCount: staleMarked.staleCount,
+      substitutedRoasters,
       collectionRuns: normalizeCollectionRuns(collectionRuns),
     },
   };
@@ -841,6 +927,7 @@ async function publishProductsToGitHub({
           ok: false,
           error: blockReason,
           count: snapshot.count,
+          substitutedRoasters: snapshot.quality.substitutedRoasters,
           preservedDiscountCount: snapshot.quality.preservedDiscountCount,
           preservedOfficialDetailCount: snapshot.quality.preservedOfficialDetailCount,
           preservedTastingNoteCount: snapshot.quality.preservedTastingNoteCount,
@@ -900,6 +987,7 @@ async function publishProductsToGitHub({
       commitSha: json?.commit?.sha || '',
       excludedCount: snapshot.quality.excludedCount,
       flaggedCount: snapshot.quality.flaggedCount,
+      substitutedRoasters: snapshot.quality.substitutedRoasters,
       preservedRoasters: snapshot.quality.preservedRoasters,
       preservedRoasterProductCount: snapshot.quality.preservedRoasterProductCount,
       preservedDiscountCount: snapshot.quality.preservedDiscountCount,

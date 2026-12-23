@@ -13,6 +13,7 @@ const { putRawObservation, pruneRawObservations } = require('./collection/rawSto
 const { getChannelId, findChannelByUrl } = require('./collection/registry.cjs');
 const { pruneRuns } = require('./collection/runManager.cjs');
 const { createCollectionEngine } = require('./collection/engine.cjs');
+const { fetchFollowingCookies } = require('./collection/cookieFetch.cjs');
 
 // 목록 원문을 해석한 추출기 버전. 원문은 그대로 두고 이 값만 올려 재해석할 수 있다.
 const OFFICIAL_MALL_LIST_EXTRACTOR = 'officialMallList@1';
@@ -99,6 +100,9 @@ const SMARTSTORE_DEFAULT_PAGE_SIZE = 40;
 const SMARTSTORE_PAGE_LOAD_RETRIES = 1;
 const SMARTSTORE_PAGE_CHANGE_RETRIES = 1;
 const MOMOS_LIST_RETRIES = 1;
+// 목록 쪽 재시도는 판매처마다 한 실행에 이만큼만 한다. 사이트가 통째로 죽었을 때 판매처 제한 시간(300초)을 넘기지 않기 위해서다.
+const LIST_PAGE_RETRY_BUDGET = 3;
+const LIST_PAGE_RETRY_DELAY_MS = 1000;
 // 공식몰 상세보강(노트·재고)은 부가 기능이라 전체 시간 예산을 둔다.
 // 예산을 넘겨도 상품 목록은 항상 반환되어, 한 곳의 상세수집이 멈춰도 그 로스터 상품이 통째로 사라지지 않는다.
 const OFFICIAL_ENRICH_BUDGET_MS = 90000;
@@ -144,14 +148,6 @@ function extractCsrfToken(html) {
   const match = html.match(/<meta\s+name=["']csrf-token["']\s+content=["']([^"']+)["']/i)
     || html.match(/window\.CSRF_TOKEN\s*=\s*["']([^"']+)["']/i);
   return match ? match[1] : '';
-}
-
-function createCookieHeader(headers) {
-  const setCookies = typeof headers.getSetCookie === 'function'
-    ? headers.getSetCookie()
-    : String(headers.get('set-cookie') || '').split(/,(?=\s*[^;]+?=)/);
-
-  return setCookies.map((cookie) => cookie.split(';')[0]).filter(Boolean).join('; ');
 }
 
 function delay(ms) {
@@ -1320,73 +1316,91 @@ function extractTerarosaRows(payload) {
   return Array.isArray(payload) ? payload : [];
 }
 
-async function fetchTerarosaApiRows(cookie, csrfToken) {
+// 목록 한 쪽이 잠깐 끊겼다고 판매처 전체가 '부분 수집'이 되지 않도록, 실패한 쪽만 한 번 더 받는다.
+async function loadListPage(label, budget, load) {
+  try {
+    const page = await load();
+    if (page || budget.left <= 0) return page;
+  } catch (error) {
+    if (budget.left <= 0) throw error;
+  }
+  budget.left -= 1;
+  console.log(`[beanpick:list-retry] ${label}`);
+  await delay(LIST_PAGE_RETRY_DELAY_MS);
+  return load();
+}
+
+async function fetchTerarosaApiRows(cookie, csrfToken, retryBudget) {
   const rows = [];
   let totalPages = 1;
 
   for (let pageNumber = 1; pageNumber <= totalPages && pageNumber <= MAX_CATEGORY_PAGES; pageNumber += 1) {
-    const controller = new AbortController();
-    const timeoutId = setTimeout(() => controller.abort(), 5000);
-    try {
-      const apiResponse = await fetch(TERAROSA_PRODUCT_API_URL, {
-        method: 'POST',
-        headers: {
-          Accept: 'application/json, text/javascript, */*; q=0.01',
-          'Content-Type': 'application/x-www-form-urlencoded; charset=UTF-8',
-          'User-Agent': 'BeanPick/0.1 local desktop app',
-          'X-Requested-With': 'XMLHttpRequest',
-          Referer: TERAROSA_PRODUCT_LIST_URL,
-          ...(cookie ? { Cookie: cookie } : {}),
-          ...(csrfToken ? { 'X-CSRF-TOKEN': csrfToken } : {}),
-        },
-        body: new URLSearchParams({
-          Category: TERAROSA_CATEGORY_NO,
-          OrderBy: '',
-          SearchText: '',
-          Event: '',
-          rmin: '',
-          rmax: '',
-          sub: '',
-          gubun: 'product-list',
-          GotoPage: String(pageNumber),
-          PageSize: String(TERAROSA_PAGE_SIZE),
-        }),
-        signal: controller.signal,
-      });
+    const apiJson = await loadListPage(`terarosa page=${pageNumber}`, retryBudget, () => fetchTerarosaApiPage(pageNumber, cookie, csrfToken));
+    const pageRows = extractTerarosaRows(apiJson);
+    if (pageRows.length === 0) break;
 
-      if (!apiResponse.ok) {
-        throw new Error('Terarosa product API request failed (' + apiResponse.status + ')');
-      }
-
-      const apiText = await apiResponse.text();
-      // 해석 전 API 응답 본문을 그대로 남긴다. 추출 규칙을 고쳐도 이 원문으로 다시 해석할 수 있다.
-      storeRawObservation({
-        channelId: getChannelId('terarosa'),
-        url: `${TERAROSA_PRODUCT_API_URL}#page=${pageNumber}`,
-        body: apiText,
-        contentType: 'application/json',
-        extractorVersion: TERAROSA_LIST_EXTRACTOR,
-      });
-      const apiJson = JSON.parse(apiText);
-      if (apiJson?.guard === 'fail') {
-        throw new Error('Terarosa product API guard failed: ' + (apiJson.reason || 'unknown'));
-      }
-
-      const pageRows = extractTerarosaRows(apiJson);
-      if (pageRows.length === 0) break;
-
-      const pageCount = Number(pageRows[0]?.totalpage || apiJson?.totalpage || totalPages);
-      if (Number.isFinite(pageCount) && pageCount > 0) totalPages = pageCount;
-      rows.push(...pageRows);
-    } catch (error) {
-      console.error(`[beanpick:fetchTerarosaApiRows-fail] page=${pageNumber} error:`, error);
-      throw error;
-    } finally {
-      clearTimeout(timeoutId);
-    }
+    const pageCount = Number(pageRows[0]?.totalpage || apiJson?.totalpage || totalPages);
+    if (Number.isFinite(pageCount) && pageCount > 0) totalPages = pageCount;
+    rows.push(...pageRows);
   }
 
   return rows;
+}
+
+async function fetchTerarosaApiPage(pageNumber, cookie, csrfToken) {
+  const controller = new AbortController();
+  const timeoutId = setTimeout(() => controller.abort(), 5000);
+  try {
+    const apiResponse = await fetch(TERAROSA_PRODUCT_API_URL, {
+      method: 'POST',
+      headers: {
+        Accept: 'application/json, text/javascript, */*; q=0.01',
+        'Content-Type': 'application/x-www-form-urlencoded; charset=UTF-8',
+        'User-Agent': 'BeanPick/0.1 local desktop app',
+        'X-Requested-With': 'XMLHttpRequest',
+        Referer: TERAROSA_PRODUCT_LIST_URL,
+        ...(cookie ? { Cookie: cookie } : {}),
+        ...(csrfToken ? { 'X-CSRF-TOKEN': csrfToken } : {}),
+      },
+      body: new URLSearchParams({
+        Category: TERAROSA_CATEGORY_NO,
+        OrderBy: '',
+        SearchText: '',
+        Event: '',
+        rmin: '',
+        rmax: '',
+        sub: '',
+        gubun: 'product-list',
+        GotoPage: String(pageNumber),
+        PageSize: String(TERAROSA_PAGE_SIZE),
+      }),
+      signal: controller.signal,
+    });
+
+    if (!apiResponse.ok) {
+      throw new Error('Terarosa product API request failed (' + apiResponse.status + ')');
+    }
+
+    const apiText = await apiResponse.text();
+    // 해석 전 API 응답 본문을 그대로 남긴다. 추출 규칙을 고쳐도 이 원문으로 다시 해석할 수 있다.
+    storeRawObservation({
+      channelId: getChannelId('terarosa'),
+      url: `${TERAROSA_PRODUCT_API_URL}#page=${pageNumber}`,
+      body: apiText,
+      contentType: 'application/json',
+      extractorVersion: TERAROSA_LIST_EXTRACTOR,
+    });
+    const apiJson = JSON.parse(apiText);
+    if (apiJson?.guard === 'fail') {
+      throw new Error('Terarosa product API guard failed: ' + (apiJson.reason || 'unknown'));
+    }
+    return apiJson;
+  } catch (error) {
+    console.error(`[beanpick:fetchTerarosaApiRows-fail] page=${pageNumber} error:`, error);
+    throw error;
+  } finally {
+    clearTimeout(timeoutId);
+  }
 }
 
 async function fetchDetailPages(urls, cookie) {
@@ -1521,35 +1535,31 @@ async function attachTerarosaOcrText(detailPages, thumbnailByItemCode = {}) {
 }
 
 async function fetchTerarosaProducts() {
-  const controller = new AbortController();
-  const timeoutId = setTimeout(() => controller.abort(), 5000);
-  let htmlResponse;
+  const retryBudget = { left: LIST_PAGE_RETRY_BUDGET };
+  let listPage;
   try {
-    htmlResponse = await fetch(TERAROSA_PRODUCT_LIST_URL, {
-      headers: {
-        Accept: 'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8',
-        'User-Agent': 'BeanPick/0.1 local desktop app',
-        Referer: TERAROSA_SOURCE_URL,
-      },
-      signal: controller.signal,
+    listPage = await loadListPage('terarosa list', retryBudget, async () => {
+      const page = await fetchFollowingCookies(TERAROSA_PRODUCT_LIST_URL, {
+        headers: {
+          Accept: 'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8',
+          'User-Agent': 'BeanPick/0.1 local desktop app',
+          Referer: TERAROSA_SOURCE_URL,
+        },
+      });
+      if (!page.ok) throw new Error(`HTTP ${page.status}`);
+      return page;
     });
   } catch (error) {
     console.error('[beanpick:fetchTerarosaProducts-fail] list request error:', error);
     throw new Error('Terarosa product page request failed: ' + error.message);
-  } finally {
-    clearTimeout(timeoutId);
   }
 
-  if (!htmlResponse.ok) {
-    throw new Error('Terarosa product page request failed (' + htmlResponse.status + ')');
-  }
-
-  const html = await htmlResponse.text();
+  const html = listPage.text;
   const csrfToken = extractCsrfToken(html);
-  const cookie = createCookieHeader(htmlResponse.headers);
+  const { cookie } = listPage;
 
   try {
-    const apiRows = await fetchTerarosaApiRows(cookie, csrfToken);
+    const apiRows = await fetchTerarosaApiRows(cookie, csrfToken, retryBudget);
     const thumbnailByItemCode = buildTerarosaThumbnailMap(apiRows);
     const detailUrls = buildTerarosaDetailUrlsFromRows(apiRows);
     const detailPages = await attachTerarosaOcrText(await fetchDetailPages(detailUrls, cookie), thumbnailByItemCode);
@@ -1954,6 +1964,7 @@ async function fetchOfficialMallProducts(sourceId) {
   const seenSignatures = new Set();
   const pageItemCounts = [];
   const maxPages = config.maxPages || (config.categoryNo ? MAX_CATEGORY_PAGES : 1);
+  const retryBudget = { left: LIST_PAGE_RETRY_BUDGET };
   let pagesFailed = 0;
   let pagesWithProducts = 0;
   // 같은 목록이 반복되면 끝에 도달한 것이다. 상한까지 다 받고 끝났으면 끝을 확인하지 못한 것이다.
@@ -1964,7 +1975,7 @@ async function fetchOfficialMallProducts(sourceId) {
   for (let pageNumber = 1; pageNumber <= maxPages; pageNumber += 1) {
     try {
       const url = buildOfficialMallPageUrl(config, pageNumber);
-      const page = await fetchHtmlPage(url, config.sourceUrl);
+      const page = await loadListPage(`${sourceId} page=${pageNumber}`, retryBudget, () => fetchHtmlPage(url, config.sourceUrl));
       if (!page) {
         pagesFailed += 1;
         continue;
@@ -2028,12 +2039,6 @@ async function fetchOfficialMallProducts(sourceId) {
     itemsFound: pagesWithProducts,
   });
   console.log(`[beanpick:source-run] ${sourceId} ${listCompleteness}(${endReason}) 페이지 ${pages.length}개 ${Date.now() - startedMs}ms`);
-
-  try {
-    pruneRawObservations();
-  } catch {
-    // 정리 실패는 수집 결과에 영향을 주지 않는다.
-  }
 
   return {
     ok: true,
@@ -2112,10 +2117,27 @@ ipcMain.handle('beanpick:publish-iphone', async (_event, payload) => {
   const products = Array.isArray(payload?.products) ? payload.products : [];
   // 판매처별 수집 상태를 그대로 넘겨야 게시 가드가 부분/실패 수집을 막을 수 있다.
   const collectionRuns = Array.isArray(payload?.collectionRuns) ? payload.collectionRuns : [];
-  return await publishProductsToGitHub({ products, collectionRuns });
+  const result = await publishProductsToGitHub({ products, collectionRuns });
+  // run-publish.ps1이 이 줄을 읽어 오래 못 받은 판매처를 알린다. 형식을 바꾸면 그쪽도 함께 고칠 것.
+  for (const item of result.substitutedRoasters || []) {
+    console.log(`[beanpick:substituted] ${item.roasterName} status=${item.status} ageHours=${item.ageHours === null ? 'unknown' : Math.floor(item.ageHours)} observedAt=${item.observedAt}`);
+  }
+  return result;
 });
 
 
+
+// 원문 정리는 파일 수천 개를 동기로 읽어 본체를 통째로 멈춘다(2026-12-18~23 실측 24~47초).
+// 수집 중에 부르면 옆에서 받던 목록이 12초 제한에 걸려 '부분 수집'으로 게시가 막히므로, 일이 모두 끝난 뒤에만 부른다.
+function pruneRawStoreAfterWork() {
+  const startedMs = Date.now();
+  try {
+    const { removed, kept } = pruneRawObservations();
+    console.log(`[beanpick:raw-prune] removed=${removed} kept=${kept} ms=${Date.now() - startedMs}`);
+  } catch {
+    // 정리 실패는 수집·게시 결과에 영향을 주지 않는다.
+  }
+}
 
 app.whenReady().then(() => {
   // Windows 토스트 알림에 필요한 앱 식별자
@@ -2132,6 +2154,7 @@ app.whenReady().then(() => {
         process.exitCode = 1;
       })
       .finally(() => {
+        pruneRawStoreAfterWork();
         app.exit(process.exitCode || 0);
       });
     return;
@@ -2145,5 +2168,6 @@ app.whenReady().then(() => {
 });
 
 app.on('window-all-closed', () => {
+  if (!shouldPublishIphoneSnapshot) pruneRawStoreAfterWork();
   if (process.platform !== 'darwin') app.quit();
 });

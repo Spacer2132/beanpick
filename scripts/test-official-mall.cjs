@@ -99,6 +99,7 @@ const SOURCE_BLOCKED_WORDS = {
   terarosa: ['선물', '쿨러백', '드립백', '머그', '스틱', '액상', '카페라테', '블록', '케이크', '파우더'],
 };
 
+const { fetchFollowingCookies } = require('../electron/collection/cookieFetch.cjs');
 const mainSource = fs.readFileSync(require.resolve('../electron/main.cjs'), 'utf8');
 if (!mainSource.includes("const MOMOS_SOURCE_URL = 'https://momos.co.kr/shop';")) {
   throw new Error('모모스가 원두 기획전 목록을 수집하고 있습니다. 쇼핑 전체 목록을 써야 합니다.');
@@ -744,14 +745,6 @@ function explainExclusion(row, config, source) {
   return blockedWord ? `제외어: ${blockedWord}` : '원두 규칙 미통과';
 }
 
-function getCookieHeader(headers) {
-  return String(headers.get('set-cookie') || '')
-    .split(/,(?=\s*[^;]+?=)/)
-    .map((cookie) => cookie.split(';')[0])
-    .filter(Boolean)
-    .join('; ');
-}
-
 function extractCsrfToken(html) {
   return html.match(/<meta\s+name=["']csrf-token["']\s+content=["']([^"']+)["']/i)?.[1]
     || html.match(/window\.CSRF_TOKEN\s*=\s*["']([^"']+)["']/i)?.[1]
@@ -880,14 +873,13 @@ async function enrichPagesWithDetailStock(pages, source) {
 }
 
 async function fetchTerarosaRows(source) {
-  const pageResponse = await fetch(source.sourceUrl, {
+  // 실제 수집과 같은 요청 함수를 쓴다. 테라로사는 쿠키를 이어 보내지 않으면 끝없이 이동한다.
+  const { text: html, cookie } = await fetchFollowingCookies(source.sourceUrl, {
     headers: {
       Accept: 'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8',
       'User-Agent': 'BeanPick/0.1 official mall test',
     },
   });
-  const html = await pageResponse.text();
-  const cookie = getCookieHeader(pageResponse.headers);
   const csrfToken = extractCsrfToken(html);
   const rows = [];
   let totalPages = 1;

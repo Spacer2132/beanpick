@@ -120,6 +120,59 @@ function Get-LiveLockProcessId($lockInfo) {
     return $null
 }
 
+# 게시가 며칠씩 조용히 멈춰 있던 일을 막는다(2026-07~08에 350시간 방치). 외부로 보내지 않고 이 PC에만 알림을 띄운다.
+function Show-PublishAlert($title, $text) {
+    try {
+        [Windows.UI.Notifications.ToastNotificationManager, Windows.UI.Notifications, ContentType = WindowsRuntime] | Out-Null
+        $xml = [Windows.UI.Notifications.ToastNotificationManager]::GetTemplateContent([Windows.UI.Notifications.ToastTemplateType]::ToastText02)
+        $lines = $xml.GetElementsByTagName("text")
+        $lines.Item(0).AppendChild($xml.CreateTextNode($title)) | Out-Null
+        $lines.Item(1).AppendChild($xml.CreateTextNode($text)) | Out-Null
+        $toast = New-Object Windows.UI.Notifications.ToastNotification $xml
+        $toast.Tag = "beanpick-publish"  # 새 알림이 이전 알림을 대신한다.
+        $powershellAppId = "{1AC14E77-02E7-4E5D-B744-2EB1AE5198B7}\WindowsPowerShell\v1.0\powershell.exe"
+        [Windows.UI.Notifications.ToastNotificationManager]::CreateToastNotifier($powershellAppId).Show($toast)
+        Write-Marker "ALERT: $title / $text"
+    } catch {
+        Write-Marker "ALERT FAILED: $($_.Exception.Message)"
+    }
+}
+
+function Get-PublishStreak {
+    # 최근 2주 로그의 END 기록만으로 연속 실패 수와 마지막 성공 시각을 센다. 상태 파일은 따로 두지 않는다.
+    $files = Get-ChildItem -Path (Split-Path $logFile) -Filter "auto-publish-2*.log" | Sort-Object Name | Select-Object -Last 14
+    $ends = @($files | ForEach-Object { Select-String -LiteralPath $_.FullName -Encoding UTF8 -Pattern '^\[(.+?)\] END auto-publish \(exit (-?\d+)\)' })
+    $failures = 0
+    for ($i = $ends.Count - 1; $i -ge 0; $i--) {
+        if ($ends[$i].Matches[0].Groups[2].Value -eq "0") {
+            return @{ Failures = $failures; LastSuccess = $ends[$i].Matches[0].Groups[1].Value }
+        }
+        $failures++
+    }
+    return @{ Failures = $failures; LastSuccess = $null }
+}
+
+function Send-PublishAlertIfNeeded($exitCode, $outputLines) {
+    if ($exitCode -ne 0) {
+        $streak = Get-PublishStreak
+        if ($streak.Failures -lt 2) { return }
+        $lastSuccess = if ($streak.LastSuccess) { $streak.LastSuccess.Substring(5, 11) } else { "2주 안에 없음" }
+        $reason = $outputLines | Where-Object { $_ -match '중단했습니다|게시 실패|초과됐습니다' } | Select-Object -Last 1
+        if (-not $reason) { $reason = "종료 코드 $exitCode" }
+        Show-PublishAlert "빈픽 게시 $($streak.Failures)회 연속 실패" "마지막 성공: $lastSuccess. $reason"
+        return
+    }
+    # 7일을 넘기면 전체 게시가 멈추므로 이틀째부터 미리 알린다.
+    $stale = @($outputLines | ForEach-Object {
+        if ($_ -match '\[beanpick:substituted\] (.+) status=\S+ ageHours=(\d+)' -and [int]$Matches[2] -ge 48) {
+            "$($Matches[1]) $([Math]::Floor([int]$Matches[2] / 24))일째"
+        }
+    })
+    if ($stale.Count -gt 0) {
+        Show-PublishAlert "빈픽 판매처 갱신 안 됨" "$($stale -join ', ') 이전 자료로 게시 중입니다. 7일을 넘으면 전체 게시가 멈춥니다."
+    }
+}
+
 # PC가 꺼져 있다 켜지면 밀린 작업들이 동시에 발화한다. 두 게시가 같이 돌면
 # 네이버 수집이 서로 간섭해 데이터가 나빠지므로, 이미 실행 중이면 건너뛴다.
 $mutex = New-Object System.Threading.Mutex($false, "Global\BeanPickAutoPublish")
@@ -211,14 +264,15 @@ try {
         }
     }
 
-    if ($stdoutFile -and (Test-Path $stdoutFile)) {
-        Get-Content -Path $stdoutFile | Out-File -FilePath $logFile -Append -Encoding utf8
+    # PS5.1은 -Encoding을 안 주면 UTF-8 출력을 cp949로 읽어 한글이 깨진다.
+    $outputLines = @()
+    foreach ($file in @($stdoutFile, $stderrFile)) {
+        if ($file -and (Test-Path $file)) { $outputLines += @(Get-Content -Path $file -Encoding UTF8) }
     }
-    if ($stderrFile -and (Test-Path $stderrFile)) {
-        Get-Content -Path $stderrFile | Out-File -FilePath $logFile -Append -Encoding utf8
-    }
+    $outputLines | Out-File -FilePath $logFile -Append -Encoding utf8
 
     Write-Marker "END auto-publish (exit $exitCode)"
+    Send-PublishAlertIfNeeded $exitCode $outputLines
 } finally {
     if ($stdoutFile -and (Test-Path $stdoutFile)) { Remove-Item -LiteralPath $stdoutFile -Force -ErrorAction SilentlyContinue }
     if ($stderrFile -and (Test-Path $stderrFile)) { Remove-Item -LiteralPath $stderrFile -Force -ErrorAction SilentlyContinue }

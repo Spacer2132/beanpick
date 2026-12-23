@@ -319,6 +319,10 @@ for (const sourceId of ['momos', 'terarosa']) {
   expect(mainSourceText.includes(`'${listUrl}'`), `${sourceId}의 등록 주소가 수집기 상수와 다릅니다`, listUrl);
 }
 
+// 원문 정리는 본체를 수십 초 멈추므로 수집 함수 안에서 부르면 안 된다(2026-12-23 게시 연속 실패 원인).
+expect((mainSourceText.match(/pruneRawObservations\(/g) || []).length === 1 && /function pruneRawStoreAfterWork\(\)[\s\S]{0,120}pruneRawObservations\(/.test(mainSourceText),
+  '원문 정리가 수집 도중에 실행됩니다');
+
 // ── Part 10. 원문 저장소 ──────────────────────────────────────
 // 실제 캐시를 건드리지 않도록 임시 폴더를 쓴다.
 const os = require('node:os');
@@ -457,6 +461,53 @@ const runManager = require(path.join(__dirname, '..', 'electron', 'collection', 
     // 개수만 맞추면 최근 기록을 지우고도 통과한다. 어떤 파일이 남았는지를 본다.
     expect(after.join(',') === [olderNames[2], before[before.length - 1]].sort().join(','), '정리가 최근 기록을 지웠다', after.join(','));
     expect(after.includes(olderNames[0]) === false && after.includes(olderNames[1]) === false, '가장 오래된 기록이 남아 있음', after.join(','));
+
+    // ── Part 13. 쿠키를 이어 주는 이동과 목록 재시도 ─────────────
+    const { fetchFollowingCookies } = require(path.join(__dirname, '..', 'electron', 'collection', 'cookieFetch.cjs'));
+    const seen = [];
+    // 쿠키 없이 오면 다른 도메인으로 돌렸다가 쿠키를 심어 되돌려 보내는 사이트(테라로사)를 흉내 낸다.
+    const ssoSite = async (url, init) => {
+      const cookie = init.headers.Cookie || '';
+      seen.push(`${new URL(url).host}|${cookie}`);
+      const reply = (status, headers, body = '') => {
+        const response = new Response(body || null, { status });
+        for (const [name, value] of headers) response.headers.append(name, value);
+        return response;
+      };
+      if (url === 'https://shop.test/list') {
+        return cookie.includes('checked=1')
+          ? reply(200, [['set-cookie', 'token=t; Path=/']], '<html>목록</html>')
+          : reply(302, [['location', 'https://sso.test/check'], ['set-cookie', 'session=abc=; Path=/; HttpOnly']]);
+      }
+      if (url === 'https://sso.test/check') return reply(302, [['location', 'https://shop.test/callback'], ['set-cookie', 'sso=s; Path=/']]);
+      return reply(302, [['location', '/list'], ['set-cookie', 'checked=1; Path=/']]);
+    };
+    const landed = await fetchFollowingCookies('https://shop.test/list', { fetchImpl: ssoSite });
+    expect(landed.ok && landed.text === '<html>목록</html>', '쿠키 확인 이동을 끝까지 따라가지 못함', JSON.stringify(landed));
+    expect(landed.cookie === 'session=abc=; checked=1; token=t', '다음 요청에 쓸 쿠키가 틀림', landed.cookie);
+    expect(seen.join(' > ') === 'shop.test| > sso.test| > shop.test|session=abc= > shop.test|session=abc=; checked=1', '쿠키가 다른 호스트로 새거나 이어지지 않음', seen.join(' > '));
+    let looped = false;
+    await fetchFollowingCookies('https://shop.test/loop', { maxRedirects: 3, fetchImpl: async () => new Response(null, { status: 302, headers: { location: '/loop' } }) })
+      .catch((error) => { looped = error.message.includes('3회'); });
+    expect(looped, '끝없는 이동을 멈추지 않음');
+
+    const loaderStart = mainSourceText.indexOf('async function loadListPage(');
+    const loadListPage = new Function('delay', 'LIST_PAGE_RETRY_DELAY_MS', 'console', `${mainSourceText.slice(loaderStart, mainSourceText.indexOf('async function fetchTerarosaApiRows('))}; return loadListPage;`)(async () => {}, 0, { log() {} });
+    const budget = { left: 2 };
+    const replay = (results) => {
+      const queue = [...results];
+      const load = async () => {
+        const next = queue.shift();
+        if (next instanceof Error) throw next;
+        return next;
+      };
+      return loadListPage('t', budget, load).then((page) => `${page}/${queue.length}`, (error) => `오류 ${error.message}/${queue.length}`);
+    };
+    expect(await replay(['A', 'B']) === 'A/1' && budget.left === 2, '성공한 쪽을 다시 받음');
+    expect(await replay([null, 'B']) === 'B/0' && budget.left === 1, '실패한 쪽을 다시 받지 않음');
+    expect(await replay([new Error('끊김'), new Error('또 끊김'), 'C']) === '오류 또 끊김/1' && budget.left === 0, '재시도가 1회를 넘거나 오류를 숨김');
+    expect(await replay([null, 'B']) === 'null/1', '재시도 한도를 넘겨 다시 받음');
+    expect((mainSourceText.match(/loadListPage\(`\$\{sourceId\} page=/g) || []).length === 1, '공식몰 목록이 재시도를 쓰지 않음');
   } finally {
     fs.rmSync(runDir, { recursive: true, force: true });
     delete process.env.BEANPICK_COLLECTION_RUN_DIR;

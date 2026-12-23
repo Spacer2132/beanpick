@@ -232,6 +232,61 @@ expect(
   String(healedSnapshot.quality.preservedRoasterProductCount),
 );
 
+// 10) 불완전한 판매처는 직전 게시본의 그 판매처 상품으로 통째로 바꾸고 나머지는 게시한다. (2026-12-23 사용자 승인)
+const HOUR = 60 * 60 * 1000;
+const T0 = Date.parse('2026-12-20T00:00:00.000Z');
+const at = (hours) => new Date(T0 + hours * HOUR).toISOString();
+const failedRun = (roasterName, status = 'partial', extra = {}) => ({ sourceId: roasterName, roasterName, status, itemCount: 1, ...extra });
+const goodSnapshot = publisher.buildGithubSnapshot(validBaseline, at(0));
+// 가격이 바뀐 수집분을 준다. 불완전한 판매처의 새 값이 섞여 나가면 바로 드러난다.
+const recollected = validBaseline.map((p) => ({ ...p, price: 16000 }));
+const publishStep = (previousSnapshot, runs, hours, products = recollected) => {
+  const snapshot = publisher.buildGithubSnapshot(products, at(hours), { previousSnapshot, collectionRuns: runs });
+  return { snapshot, reason: publisher.getPublishBlockReason(previousSnapshot, snapshot, runs) };
+};
+
+for (const status of ['partial', 'blocked', 'failed', 'empty']) {
+  // 카페도안 유형: 20종 중 12종만 받았다.
+  const cut = recollected.filter((p) => p.roasterName !== '로스터리1' || Number(p.productName.split(' ').pop()) < 12);
+  const { snapshot, reason } = publishStep(goodSnapshot, [failedRun('로스터리1', status)], 4, cut);
+  const replaced = snapshot.products.filter((p) => p.roasterName === '로스터리1');
+  expect(reason === '', `한 곳의 ${status} 때문에 전체 게시가 막힘`, reason);
+  expect(replaced.length === 20 && replaced.every((p) => p.price === 15000), `${status} 판매처가 마지막 정상본으로 통째로 바뀌지 않음`, `${replaced.length}종`);
+  expect(replaced.every((p) => p.isStale && p.lastObservedAt === at(0)), `${status} 판매처의 확인 시각이 실제와 다름`, replaced[0]?.lastObservedAt);
+  expect(snapshot.products.filter((p) => p.roasterName === '로스터리2').every((p) => p.price === 16000 && !p.isStale), '정상 판매처의 새 값이 반영되지 않음');
+}
+
+// 10-a) 이어서 실패해도 확인 시각이 직전 게시 시각으로 새로 찍히지 않고, 7일을 넘으면 막는다.
+let chained = goodSnapshot;
+for (let hours = 12; hours <= 168; hours += 12) {
+  const { snapshot, reason } = publishStep(chained, [failedRun('로스터리1', 'failed', { usedFallback: true })], hours);
+  expect(reason === '', `7일 안인데 게시가 막힘(${hours}시간)`, reason);
+  expect(snapshot.products.find((p) => p.roasterName === '로스터리1')?.lastObservedAt === at(0), `연속 실패 중 확인 시각이 새로 찍힘(${hours}시간)`);
+  chained = snapshot;
+}
+expect(publishStep(chained, [failedRun('로스터리1', 'failed', { usedFallback: true })], 169).reason.includes('7일'), '7일 넘게 못 받은 판매처가 있는데 게시됨');
+const recovered = publishStep(chained, [], 169);
+expect(recovered.reason === '' && !recovered.snapshot.products.some((p) => p.isStale), '다시 정상 수집됐는데 오래된 표시가 남음', recovered.reason);
+
+// 10-b) 2곳까지는 게시하고 3곳부터 막는다. 화면 보관본으로 메운 통째 실패도 센다.
+const runsFor = (count, extra) => Array.from({ length: count }, (_, i) => failedRun(`로스터리${i + 1}`, 'failed', extra));
+expect(publishStep(goodSnapshot, runsFor(2), 4).reason === '', '2곳 대체인데 게시가 막힘');
+expect(publishStep(goodSnapshot, runsFor(3), 4).reason.includes('3곳'), '3곳이 한꺼번에 무너졌는데 게시됨');
+expect(publishStep(goodSnapshot, runsFor(3, { usedFallback: true }), 4).reason.includes('3곳'), '보관본으로 메운 통째 실패가 3곳 기준에서 빠짐');
+// 상태는 정상인데 상품만 급감해 보존한 곳도 대체로 센다.
+expect(
+  publishStep(goodSnapshot, runsFor(2), 4, recollected.filter((p) => p.roasterName !== '로스터리3')).reason.includes('3곳'),
+  '급감 보존 판매처가 3곳 기준에서 빠짐',
+);
+
+// 10-c) 직전 게시본에 정상본이 없으면 막는다. 화면 보관본 표시만으로 통과시키지 않는다.
+for (const usedFallback of [false, true]) {
+  expect(publishStep(goodSnapshot, [failedRun('새로스터리', 'failed', { usedFallback })], 4).reason.includes('새로스터리'), '정상본이 없는 판매처 실패가 게시됨', `usedFallback=${usedFallback}`);
+}
+// 10-d) 마지막 확인 시각을 모르는 자료로는 대체 게시하지 않는다.
+const unknownAge = { ...goodSnapshot, products: goodSnapshot.products.map((p) => (p.roasterName === '로스터리1' ? { ...p, isStale: true, lastObservedAt: null } : p)) };
+expect(publishStep(unknownAge, [failedRun('로스터리1')], 4).reason.includes('알 수 없음'), '확인 시각을 모르는 자료가 대체 게시됨');
+
 // ── Part 2. 생명줄 타임아웃 하한 ──────────────────────────────────
 // 사건 교훈: "정상 작업의 실측 소요시간을 재지 않고 타임아웃을 줄이지 말 것".
 // 아래 값을 줄이려면 실측 근거와 사용자 승인이 필요하다. 이 테스트를 고쳐 통과시키지 말 것.
