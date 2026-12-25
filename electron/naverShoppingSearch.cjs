@@ -765,6 +765,44 @@ function markSmartStoreDetailsFetchedToday(storeHomeUrl, now = Date.now()) {
   }
 }
 
+// 상세 이미지 요청이 막힌 가게를 다음 수집에서 먼저 돌리려고 가게별 마지막 결과를 남긴다.
+// { [스토어 주소]: { blocked: 막힌 채 끝났는지, servedAt: 마지막으로 이미지 페이지가 열린 시각 } }
+function smartStoreImageOrderPath() {
+  return path.join(SMARTSTORE_DETAIL_CACHE_DIR, '_image-order.json');
+}
+
+function readSmartStoreImageOrder() {
+  try {
+    const order = JSON.parse(fs.readFileSync(smartStoreImageOrderPath(), 'utf8'));
+    return order && typeof order === 'object' && !Array.isArray(order) ? order : {};
+  } catch {
+    return {};
+  }
+}
+
+function recordSmartStoreImageVisit(storeHomeUrl, { served = false, blocked = false } = {}, now = Date.now()) {
+  if (!served && !blocked) return;
+  try {
+    const order = readSmartStoreImageOrder();
+    order[storeHomeUrl] = { blocked, servedAt: served ? now : Number(order[storeHomeUrl]?.servedAt) || 0 };
+    fs.mkdirSync(SMARTSTORE_DETAIL_CACHE_DIR, { recursive: true });
+    fs.writeFileSync(smartStoreImageOrderPath(), JSON.stringify(order, null, 2), 'utf8');
+  } catch {
+    // 기록을 못 남기면 다음 수집이 원래 순서로 돌 뿐이다.
+  }
+}
+
+// 막힌 가게 → 이미지를 받은 지 오래된 가게 순. 스마트스토어끼리만 자리를 바꾸고 공식몰 자리는 그대로 둔다.
+function orderSourcesByImageNeed(sources, getStoreHomeUrl, order = readSmartStoreImageOrder()) {
+  const stores = sources
+    .map((source) => ({ source, home: getStoreHomeUrl(source) }))
+    .filter(({ home }) => home)
+    .map((entry) => ({ ...entry, visit: order[entry.home] || {} }))
+    .sort((a, b) => Number(Boolean(b.visit.blocked)) - Number(Boolean(a.visit.blocked))
+      || (Number(a.visit.servedAt) || 0) - (Number(b.visit.servedAt) || 0));
+  return sources.map((source) => (getStoreHomeUrl(source) ? stores.shift().source : source));
+}
+
 function writeSmartStoreDetailCache(productNo, product = {}, detailInfo = {}) {
   try {
     fs.mkdirSync(SMARTSTORE_DETAIL_CACHE_DIR, { recursive: true });
@@ -1988,6 +2026,9 @@ module.exports = {
     hasUnseenSmartStoreDetailImages,
     hasFetchedSmartStoreDetailsToday,
     markSmartStoreDetailsFetchedToday,
+    readSmartStoreImageOrder,
+    recordSmartStoreImageVisit,
+    orderSourcesByImageNeed,
     writeSmartStoreDetailCache,
     planSmartStoreDetailTargets,
     createNaverCommerceSignature,
@@ -2011,6 +2052,8 @@ module.exports = {
   hasUnseenSmartStoreDetailImages,
   hasFetchedSmartStoreDetailsToday,
   markSmartStoreDetailsFetchedToday,
+  recordSmartStoreImageVisit,
+  orderSourcesByImageNeed,
   writeSmartStoreDetailCache,
   planSmartStoreDetailTargets,
   mergeNotesFromMatchedProducts,

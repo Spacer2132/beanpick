@@ -55,6 +55,8 @@ const {
   hasUnseenSmartStoreDetailImages,
   hasFetchedSmartStoreDetailsToday,
   markSmartStoreDetailsFetchedToday,
+  recordSmartStoreImageVisit,
+  orderSourcesByImageNeed,
   readOfficialMallImageText,
   searchNaverCommerce,
   searchNaverShopping,
@@ -667,6 +669,21 @@ function needsSmartStoreDetail(product) {
   return needsNotes || needsOptions;
 }
 
+function getSmartStoreHomeUrl(source) {
+  return (getSmartStoreCategoryUrls(source)[0] || source?.storeUrl || '')
+    .match(/^(https:\/\/smartstore\.naver\.com\/[^?#]+)/i)?.[1] || '';
+}
+
+// 네이버가 상세 이미지 페이지를 연달아 막으면 그 회차에는 풀리지 않는다(2026-12 실측). 30분 동안 더 열지 않는다.
+const SMARTSTORE_IMAGE_BLOCK_LIMIT = 2;
+const SMARTSTORE_IMAGE_BLOCK_MS = 30 * 60 * 1000;
+const smartStoreImageBlock = { count: 0, at: 0 };
+
+function isSmartStoreImageBlocked(now = Date.now()) {
+  return smartStoreImageBlock.count >= SMARTSTORE_IMAGE_BLOCK_LIMIT
+    && now - smartStoreImageBlock.at < SMARTSTORE_IMAGE_BLOCK_MS;
+}
+
 // 스마트스토어 내부 상품 API로 상세 본문(HTML)과 페이지 내 용량 옵션을 모아온다.
 // 스토어 홈을 연 페이지 안에서 fetch해야 네이버가 봇으로 막지 않는다.
 async function fetchSmartStoreDetailContents(
@@ -734,6 +751,7 @@ async function fetchSmartStoreDetailContents(
     },
   });
 
+  const imageVisit = { served: false, blocked: false };
   try {
     await loadSmartStoreCategoryEntry(hiddenWindow, storeHomeUrl);
     const channelUid = await executeJavaScriptWithTimeout(
@@ -912,7 +930,10 @@ async function fetchSmartStoreDetailContents(
       const needsRenderedDetailImages = typeof product === 'object'
         && (!Array.isArray(product.tastingNotes) || product.tastingNotes.length <= 1)
         && product.productUrl;
-      if (needsRenderedDetailImages && Date.now() - startedAt <= timeBudgetMs) {
+      if (needsRenderedDetailImages && isSmartStoreImageBlocked()) {
+        detailImageStep = 'blocked-skip';
+        imageVisit.blocked = true;
+      } else if (needsRenderedDetailImages && Date.now() - startedAt <= timeBudgetMs) {
         try {
           await loadSmartStorePageWithRetry(detailImageWindow, product.productUrl, { httpReferrer: storeHomeUrl });
           const loadedProductNo = await executeJavaScriptWithTimeout(
@@ -925,7 +946,15 @@ async function fetchSmartStoreDetailContents(
           detailImageUrls = await waitForSmartStoreDetailImageUrls(detailImageWindow);
           detailImagesChecked = true;
           detailImageStep = 'loaded';
+          smartStoreImageBlock.count = 0;
+          imageVisit.served = true;
+          imageVisit.blocked = false;
         } catch (error) {
+          if (error?.code === 'SMARTSTORE_RATE_LIMITED') {
+            smartStoreImageBlock.count += 1;
+            smartStoreImageBlock.at = Date.now();
+            imageVisit.blocked = true;
+          }
           // 다음 수집에서 다시 시도할 수 있도록 확인 완료로 기록하지 않는다.
           detailImageStep = `error:${String(error?.message || error).slice(0, 80)}`;
         }
@@ -934,7 +963,7 @@ async function fetchSmartStoreDetailContents(
       // 로그 파일에서 한글이 깨지므로 영문·숫자 밖의 글자는 \uXXXX로 적는다.
       if (needsRenderedDetailImages && detailImageUrls.length === 0) {
         try {
-          const page = detailImageStep === 'budget' ? '' : await executeJavaScriptWithTimeout(detailImageWindow, buildSmartStoreDetailProbeScript(), 2000, '');
+          const page = ['budget', 'blocked-skip'].includes(detailImageStep) ? '' : await executeJavaScriptWithTimeout(detailImageWindow, buildSmartStoreDetailProbeScript(), 2000, '');
           // 상태값에 상품번호를 같이 적어 두어, 이번 상품의 응답이 아니면(응답 자체가 없었으면) 구분한다.
           const apiStatusRaw = triedApi
             ? await executeJavaScriptWithTimeout(hiddenWindow, 'String(window.__BEANPICK_DETAIL_API_STATUS__ || \'\')', 2000, '')
@@ -989,20 +1018,17 @@ async function fetchSmartStoreDetailContents(
       await delay(400);
     }
 
-    console.log(`[beanpick:smartstore-detail] done store=${storeKey} waiting=${targets.filter((target) => !target.cached).length} picked=${pendingTargets.length} processed=${processedCount} ms=${Date.now() - startedAt}`);
+    console.log(`[beanpick:smartstore-detail] done store=${storeKey} waiting=${targets.filter((target) => !target.cached).length} picked=${pendingTargets.length} processed=${processedCount} imageServed=${imageVisit.served} imageBlocked=${imageVisit.blocked} ms=${Date.now() - startedAt}`);
     return contents;
   } finally {
+    recordSmartStoreImageVisit(storeHomeUrl, imageVisit);
     hiddenWindow.close();
     detailImageWindow.close();
   }
 }
 
 async function enrichSmartStoreProductsWithDetailInfo(source, products) {
-  const storeHomeUrl = (
-    getSmartStoreCategoryUrls(source)[0]
-    || source?.storeUrl
-    || ''
-  ).match(/^(https:\/\/smartstore\.naver\.com\/[^?#]+)/i)?.[1] || '';
+  const storeHomeUrl = getSmartStoreHomeUrl(source);
   if (!storeHomeUrl || products.length === 0) return products;
 
   const detailContents = await fetchSmartStoreDetailContents(storeHomeUrl, products, {
@@ -2106,7 +2132,10 @@ const collectionEngine = createCollectionEngine({
   officialMallPages: fetchOfficialMallProducts,
 });
 
-ipcMain.handle('beanpick:list-collection-sources', () => collectionEngine.listSources());
+ipcMain.handle('beanpick:list-collection-sources', () => orderSourcesByImageNeed(
+  collectionEngine.listSources(),
+  ({ sourceId, driver }) => (driver === 'smartStoreCategory' ? getSmartStoreHomeUrl(SMARTSTORE_SOURCES[sourceId]) : ''),
+));
 ipcMain.handle('beanpick:fetch-collection-source', (_event, sourceId) => collectionEngine.collect(sourceId));
 ipcMain.handle('beanpick:promote-collection-products', (_event, sourceId, products) => ({
   ok: true,

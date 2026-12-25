@@ -552,6 +552,33 @@ if (_test.hasFetchedSmartStoreDetailsToday('https://smartstore.naver.com/other-s
 if (!/if \(pendingTargets\.length === 0\) return contents;\s+(\/\/[^\n]*\n\s+)*if \(hasFetchedSmartStoreDetailsToday\(storeHomeUrl\)\) return contents;\s+markSmartStoreDetailsFetchedToday\(storeHomeUrl\);/.test(mainSource)) {
   throw new Error('상세 페이지를 열기 전에 하루 1회 표시를 확인하고 남겨야 합니다.');
 }
+// 상세 이미지가 막힌 가게를 다음 수집에서 먼저 돌린다. 공식몰 자리와 가게 수는 그대로여야 한다.
+const imageOrderSources = ['a', 'b', 'mall', 'c', 'd'];
+const imageOrderHome = (id) => (id === 'mall' ? '' : `https://smartstore.naver.com/${id}`);
+if (_test.orderSourcesByImageNeed(imageOrderSources, imageOrderHome, {}).join() !== imageOrderSources.join()) {
+  throw new Error('기록이 없으면 원래 순서를 지켜야 합니다.');
+}
+_test.recordSmartStoreImageVisit(imageOrderHome('a'), { served: true }, 300);
+_test.recordSmartStoreImageVisit(imageOrderHome('b'), { served: true }, 100);
+_test.recordSmartStoreImageVisit(imageOrderHome('c'), { served: true, blocked: true }, 200);
+_test.recordSmartStoreImageVisit(imageOrderHome('d'), { blocked: true }, 400);
+_test.recordSmartStoreImageVisit(imageOrderHome('a'), {}, 500);
+if (_test.orderSourcesByImageNeed(imageOrderSources, imageOrderHome).join() !== 'd,c,mall,b,a') {
+  throw new Error(`막힌 가게, 오래된 가게 순이어야 합니다: ${_test.orderSourcesByImageNeed(imageOrderSources, imageOrderHome).join()}`);
+}
+_test.recordSmartStoreImageVisit(imageOrderHome('c'), { blocked: true }, 600);
+if (_test.readSmartStoreImageOrder()[imageOrderHome('c')].servedAt !== 200) {
+  throw new Error('막히기만 한 회차가 마지막 성공 시각을 지우면 안 됩니다.');
+}
+fs.writeFileSync(path.join(testDetailCacheDir, '_image-order.json'), '{깨진 기록', 'utf8');
+if (_test.orderSourcesByImageNeed(imageOrderSources, imageOrderHome).join() !== imageOrderSources.join()) {
+  throw new Error('기록이 깨져도 원래 순서로 수집해야 합니다.');
+}
+if (!detailCollectorSource.includes('needsRenderedDetailImages && isSmartStoreImageBlocked()')
+  || !/finally \{\s+recordSmartStoreImageVisit\(storeHomeUrl, imageVisit\);/.test(detailCollectorSource)
+  || !/list-collection-sources', \(\) => orderSourcesByImageNeed\([\s\S]{0,120}driver === 'smartStoreCategory'/.test(mainSource)) {
+  throw new Error('막힌 뒤에는 이미지 페이지를 더 열지 않고, 결과를 다음 수집 순서에 써야 합니다.');
+}
 // 상세 이미지는 앞에서 8장까지 모으고 읽는다. 예전 상한(4장)을 꽉 채운 저장본만 한 번 더 연다.
 const fourDetailImages = ['a', 'b', 'c', 'd'].map((name) => `https://example.com/${name}.png`);
 if (!_test.hasUnseenSmartStoreDetailImages({ detailImagesChecked: true, detailImageUrls: fourDetailImages })) {
