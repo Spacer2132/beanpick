@@ -156,7 +156,7 @@ function readLatestDetailCacheByProductNo() {
         latest.set(productNo, cache);
       }
     } catch {
-      // 깨진 캐시 항목은 건너뜐다.
+      // 깨진 캐시 항목은 건너뛴다.
     }
   }
   return latest;

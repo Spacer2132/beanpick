@@ -185,7 +185,7 @@ naverShoppingSearch.cjs:1769     roastLevel: '확인 필요',           ← 고�
 | 파일(행) | 함수 | 로직 |
 |---|---|---|
 | githubPublisher.cjs:606 | `getCollectionRunBlockReason` | 수집 상태가 partial/blocked/failed/empty이고 폴백이 아니면 **게시 중단** |
-| githubPublisher.cjs:620 | `getPublishBlockReason` | ① 전체 상품 수 절반 이하 급감 (기준 prev≥20, next < ceil(prev×0.5)) ② 로스터리 수 절반 이하 ③ `findCollapsedRoaster`(472): 로스터리별 절반 이하 급감 (모모스 카탈로그 이관 승인 예외 457) ④ `findCollapsedOptionRoaster`(499): 다용량 상품의 옵션 소실 ⑤ 스마트스토어 할인 가드: prev할인≥20 & next≥20 & next < ceil(prev×0.5)일 때 `countUnexplainedDiscountLoss`(165)로 정상가 복귀가 아닌 소실만 카운트, `unexplained ≥ ceil(prev할인×0.5)`면 중단 |
+| githubPublisher.cjs:620 | `getPublishBlockReason` | ① 전체 상품 수 절반 이하 급감 (기준 prev≥20, next < ceil(prev×0.5)) ② 로스터리 수 절반 이하 ③ `findCollapsedRoaster`(472): 로스터리별 절반 이하 급감 (예외 없음 — 만료된 모모스 카탈로그 예외 제거) ④ `findCollapsedOptionRoaster`(499): 다용량 상품의 옵션 소실 ⑤ 스마트스토어 할인 가드: prev할인≥20 & next≥20 & next < ceil(prev×0.5)일 때 `countUnexplainedDiscountLoss`(165)로 정상가 복귀가 아닌 소실만 카운트, `unexplained ≥ ceil(prev할인×0.5)`면 중단 |
 | githubPublisher.cjs:535 | `preservePreviousCollapsedRoasters` | 급감한 로스터리는 이전 스냅샷 상품으로 메움 (가드가 막지 않은 경우) |
 | githubPublisher.cjs:301 | `preservePreviousTastingNotes` | **최종 tastingNotes는 근거(`tastingNoteEvidence`, reviewReason 없는 항목)로부터 재구성** (305~309행). 근거가 비었는데 이전 스냅샷에 노트가 있으면 이전 노트 복원 + `tastingNotesPreservedAt` |
 | githubPublisher.cjs:369 | `preservePreviousOfficialDetails` | 공식몰 상세를 이전 스냅샷에서 최대 7일(`OFFICIAL_DETAIL_PRESERVE_TTL_MS`, 17행) 보존 |

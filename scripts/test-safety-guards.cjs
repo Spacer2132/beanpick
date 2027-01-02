@@ -51,23 +51,34 @@ expect(collapsed && collapsed.name === '로스터리1', '단일 로스터리 붕
 const collapseReason = publisher.getPublishBlockReason({ products: baseline }, { products: collapsedNext });
 expect(collapseReason.includes('로스터리1'), '붕괴 차단 사유에 로스터리명이 없음', collapseReason);
 
-// 모모스 Imweb 개편은 확인된 구상품번호 집합 → 현재 4개 상품번호 집합일 때만 기준선 전환으로 허용한다.
-const momosLegacyIds = [82, 83, 737, 1417, 2381, 2758, 2840, 2832, 2826, 2841, 2323, 2830, 2821, 2780, 2650, 2169, 2783, 2664, 2047, 1977, 2199];
+// 모모스 Imweb 개편 예외는 2026-08-31에 만료되어 제거했다. 이제 모모스도 다른 로스터리처럼 급감 가드가 막는다.
+expect(
+  !Object.prototype.hasOwnProperty.call(publisher, 'isApprovedMomosCatalogMigration'),
+  '만료된 모모스 카탈로그 예외가 다시 노출됨',
+);
 const momosCurrentIds = [7360, 7357, 7354, 4932, 4876, 4484, 4531, 2486, 2487, 3058, 3658, 4183, 4243, 4775];
 const momosMigrationPrevious = [
   ...baseline,
-  ...momosLegacyIds.map((id) => ({ id: `momos-${id}`, roasterName: '모모스커피', productName: `구상품 ${id}`, price: 15000, weight: 200 })),
+  ...Array.from({ length: 30 }, (_, i) => ({
+    id: `momos-${i + 1}`,
+    roasterName: '모모스커피',
+    productName: `구상품 ${i + 1}`,
+    price: 15000,
+    weight: 200,
+  })),
 ];
 const momosMigrationNext = [
   ...baseline,
   ...momosCurrentIds.map((id) => ({ id: `momos-${id}`, roasterName: '모모스커피', productName: `현재상품 ${id}`, price: 15000, weight: 200 })),
 ];
+const momosCollapseReason = publisher.getPublishBlockReason(
+  { publishedAt: '2026-07-17T03:02:11.058Z', products: momosMigrationPrevious },
+  { publishedAt: '2026-08-09T00:00:00.000Z', products: momosMigrationNext },
+);
 expect(
-  publisher.getPublishBlockReason(
-    { publishedAt: '2026-07-17T03:02:11.058Z', products: momosMigrationPrevious },
-    { publishedAt: '2026-08-09T00:00:00.000Z', products: momosMigrationNext },
-  ) === '',
-  '확인된 모모스 개편 기준선 전환을 급감으로 차단함',
+  momosCollapseReason.includes('모모스커피'),
+  '모모스 상품 급감이 급감 가드를 우회함',
+  momosCollapseReason,
 );
 const momosMigrationMissingOne = [
   ...baseline,
@@ -78,7 +89,7 @@ expect(
     { publishedAt: '2026-07-17T03:02:11.058Z', products: momosMigrationPrevious },
     { publishedAt: '2026-08-09T00:00:00.000Z', products: momosMigrationMissingOne },
   ).includes('모모스커피'),
-  '모모스 개편 상품 하나가 더 빠진 경우 급감 가드를 우회함',
+  '모모스 상품이 더 빠진 경우 급감 가드를 우회함',
 );
 
 // 3) 전체 상품 수 반토막을 잡는다.

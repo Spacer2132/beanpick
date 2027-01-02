@@ -39,8 +39,7 @@ npm run verify
   `run-publish.ps1`이 `npm.cmd`를 쓰는 건 그쪽이 셸 없이 실행되기 때문이지, 셸 규칙이 아니다.
 - ⚠️ `verify`는 가벼운 테스트가 아니다 — 테스트 8종 + `build` + `package:portable`까지 돈다.
   `scripts/package-portable.cjs`가 **`.env`를 패키징 폴더로 병합**하므로 그 산출물은 커밋·공유 금지.
-- 빠른 확인만 필요하면 개별로: `safety-guards:test` · `tasting-notes:test` · `officialmall:test` ·
-  `smartstore:test` · `core-features:test` · `history:test` · `dataquality:test` · `iphone-webapp:test`
+- 고친 뒤 검증은 `.claude/skills/verify/SKILL.md` 순서대로 스스로 끝까지 돌린다(테스트 동시 실행 약 50초, 화면, 실데이터 수집).
 
 ## 작업 전
 
