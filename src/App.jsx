@@ -127,6 +127,9 @@ function canLoadLiveProducts() {
 }
 
 const LIVE_SOURCE_LOAD_CONCURRENCY = 3;
+const OFFICIAL_SOURCE_LOAD_CONCURRENCY = 3;
+// 다중 페이지·상세 보강이 긴 공식몰을 먼저 출발시켜 전체 꼬리 대기를 줄인다.
+const OFFICIAL_MALL_PRIORITY = ['cafedoan', 'deepbluelake', 'werk', 'coffee502', 'namusairo'];
 
 async function promoteCollectionProducts(sourceId, products) {
   const promoted = await window.beanpick.promoteCollectionProducts(sourceId, products);
@@ -1108,7 +1111,7 @@ export default function App() {
       const warnings = [];
       const sources = await window.beanpick.listCollectionSources();
       const sourceRuns = [];
-      const tasks = sources.map(({ sourceId, roasterName, driver }) => ({
+      const allTasks = sources.map(({ sourceId, roasterName, driver }) => ({
         sourceId,
         roasterName,
         driver,
@@ -1150,9 +1153,30 @@ export default function App() {
         },
       }));
 
+      // 스마트스토어(네이버 차단·우선순위 유지)와 독립 도메인 공식몰을 별도 레인으로 동시에 실행한다.
+      const tasks = allTasks.filter((task) => task.driver === 'smartStoreCategory');
+      const officialTasks = allTasks
+        .filter((task) => task.driver !== 'smartStoreCategory')
+        .sort((a, b) => {
+          const ia = OFFICIAL_MALL_PRIORITY.indexOf(a.sourceId);
+          const ib = OFFICIAL_MALL_PRIORITY.indexOf(b.sourceId);
+          return (ia === -1 ? 999 : ia) - (ib === -1 ? 999 : ib);
+        });
+      const isAutoPublish = typeof window !== 'undefined'
+        && new URLSearchParams(window.location.search).get('autoPublish') === '1';
+
       const loadedProducts = [];
       const sourceCounts = [];
       let completedCount = 0;
+      let flushTimer = null;
+      const scheduleProgressiveRender = () => {
+        if (isAutoPublish || loadedProducts.length === 0 || flushTimer) return;
+        flushTimer = setTimeout(() => {
+          flushTimer = null;
+          setBaseProducts(groupProductsByNameAndWeight([...loadedProducts]));
+          setDataMode('live');
+        }, 250);
+      };
       const previousProducts = Array.isArray(baseProducts) && baseProducts.length > 0
         ? baseProducts
         : (loadProductCache()?.products || []);
@@ -1168,10 +1192,7 @@ export default function App() {
         }),
       ]);
 
-      // 한꺼번에 모든 로스터리를 열면 공식몰·스마트스토어가 서로 요청을 밀어내
-      // 목록 요청 자체가 ECONNRESET/AbortError로 끝날 수 있다. 끝난 로스터리부터
-      // 바로 화면에 반영하되, 전체 수집 요청은 제한된 수만 동시에 진행한다.
-      await mapWithConcurrency(tasks, LIVE_SOURCE_LOAD_CONCURRENCY, async (task) => {
+      const runSourceTask = async (task) => {
         try {
           console.log(`[beanpick:load-start] ${task.label}`);
           const collected = await withRoasterTimeout(task.fetchProducts(), task.label);
@@ -1180,11 +1201,7 @@ export default function App() {
           console.log(`[beanpick:load-success] ${task.label} (${sourceProducts.length} products)`);
           loadedProducts.push(...sourceProducts);
           sourceCounts.push(`${task.label} ${sourceProducts.length}개`);
-
-          if (loadedProducts.length > 0) {
-            setBaseProducts(groupProductsByNameAndWeight([...loadedProducts]));
-            setDataMode('live');
-          }
+          scheduleProgressiveRender();
         } catch (error) {
           console.error(`[beanpick:load-fail] ${task.label} error:`, error);
           const normLabel = String(task.label || '').replace(/\s+/g, '').toLowerCase();
@@ -1208,11 +1225,7 @@ export default function App() {
               usedFallback: true,
             });
             warnings.push(`${task.label} 수집 지연으로 이전 데이터를 유지합니다.`);
-
-            if (loadedProducts.length > 0) {
-              setBaseProducts(groupProductsByNameAndWeight([...loadedProducts]));
-              setDataMode('live');
-            }
+            scheduleProgressiveRender();
           } else {
             sourceRuns.push({
               sourceId: task.sourceId,
@@ -1227,10 +1240,22 @@ export default function App() {
           completedCount += 1;
           setLoadState({
             status: 'loading',
-            message: `로스터리 확인 중 ${completedCount}/${tasks.length} · 지금까지 원두 ${loadedProducts.length}개 발견`,
+            message: `로스터리 확인 중 ${completedCount}/${allTasks.length} · 지금까지 원두 ${loadedProducts.length}개 발견`,
           });
         }
-      });
+      };
+
+      // 한꺼번에 모든 로스터리를 열면 공식몰·스마트스토어가 서로 요청을 밀어내
+      // 목록 요청 자체가 ECONNRESET/AbortError로 끝날 수 있다. 스마트스토어·공식몰 각각
+      // 제한된 동시성으로 실행해 네이버 부담을 늘리지 않으면서 공식몰 꼬리 대기를 없앤다.
+      await Promise.all([
+        mapWithConcurrency(tasks, LIVE_SOURCE_LOAD_CONCURRENCY, runSourceTask),
+        mapWithConcurrency(officialTasks, OFFICIAL_SOURCE_LOAD_CONCURRENCY, runSourceTask),
+      ]);
+      if (flushTimer) {
+        clearTimeout(flushTimer);
+        flushTimer = null;
+      }
 
       setCollectionRuns(sourceRuns);
 

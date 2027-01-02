@@ -177,7 +177,7 @@ async function waitForRendererState(window, script, timeoutMs, label) {
       throw new Error(lastState.message || `${label} 실패`);
     }
 
-    await delay(1000);
+    await delay(250);
   }
 
   throw new Error(`${label} 시간이 초과됐습니다. 마지막 상태: ${lastState?.message || '확인 불가'}`);
@@ -224,7 +224,7 @@ async function runIphoneSnapshotPublish() {
   });
 
   try {
-    await mainWindow.loadFile(path.join(__dirname, '..', 'dist', 'index.html'));
+    await mainWindow.loadFile(path.join(__dirname, '..', 'dist', 'index.html'), { query: { autoPublish: '1' } });
     await clickRendererButton(mainWindow, '오늘의 원두 불러오기');
 
     const loadState = await waitForRendererState(mainWindow, `
@@ -1880,76 +1880,80 @@ async function fetchImwebOmsProduct(detailUrl, productNo, referer, deadlineAt = 
 }
 
 async function enrichImwebDetailOptions(pages, config, deadlineAt = Infinity) {
-  const enriched = [];
-  for (const page of pages) {
-    if (Date.now() > deadlineAt) {
-      enriched.push(page);
-      continue;
+  const origin = config.detailOrigin || new URL(config.sourceUrl).origin;
+  const includeItem = config.sourceId === 'momos' ? isLikelyMomosBeanProductName : undefined;
+  const allItems = [];
+  const seen = new Set();
+  const pageProductNos = pages.map((page) => {
+    const nos = [];
+    for (const item of extractImwebListItemLinks(page.html, origin, includeItem)) {
+      nos.push(item.productNo);
+      if (seen.has(item.productNo)) continue;
+      seen.add(item.productNo);
+      allItems.push(item);
     }
-    const items = extractImwebListItemLinks(
-      page.html,
-      config.detailOrigin || new URL(config.sourceUrl).origin,
-      config.sourceId === 'momos' ? isLikelyMomosBeanProductName : undefined,
-    );
-    if (items.length === 0) {
-      enriched.push(page);
-      continue;
-    }
-    const info = new Map();
-    const ocrTargets = [];
-    let cursor = 0;
-    async function worker() {
-      while (cursor < items.length) {
-        if (Date.now() > deadlineAt) return;
-        const item = items[cursor++];
-        try {
-          // OMS가 현재 옵션·가격의 1차 원천이다. 상세 HTML과 동시에 시작하고,
-          // 구형 load_option.cm은 OMS가 비었을 때만 호출해 요청 수와 지연을 줄인다.
-          const [detailPage, omsPayload] = await Promise.all([
-            fetchHtmlPage(item.detailUrl, config.sourceUrl),
-            fetchImwebOmsProduct(item.detailUrl, item.productNo, config.sourceUrl, deadlineAt),
-          ]);
-          const omsPriceOptions = extractImwebOmsPriceOptions(omsPayload);
-          const optionPage = omsPriceOptions.length === 0
-            ? await fetchImwebOptionPage(item.detailUrl, item.productNo, config.sourceUrl, deadlineAt, detailPage)
-            : null;
-          const priceOptions = omsPriceOptions;
-          const fallbackPriceOptions = priceOptions.length > 0
-            ? priceOptions
-            : (optionPage ? extractImwebPriceOptions(optionPage.html) : []);
-          const detailHtml = optionPage?.detailHtml || detailPage?.html;
-          const detailInfo = { ...(detailHtml ? parseCafe24DetailInfo(detailHtml) : {}), priceOptions: fallbackPriceOptions };
-          if (fallbackPriceOptions.length > 0 || Number(detailInfo.weight || 0) > 0) {
-            info.set(item.productNo, detailInfo);
-          }
-          if (detailHtml && !detailInfo.tastingNotes) ocrTargets.push({ ...item, html: detailHtml, parsed: detailInfo });
-        } catch {
-          // 옵션 상세를 못 받으면 목록의 대표 가격·용량을 그대로 유지한다.
+    return nos;
+  });
+  if (allItems.length === 0 || Date.now() > deadlineAt) return pages;
+
+  // 여러 페이지의 상품을 한 풀로 묶어 페이지 경계 대기를 없앤다(동시성 5·시간 예산 유지).
+  const info = new Map();
+  const ocrTargets = [];
+  let cursor = 0;
+  async function worker() {
+    while (cursor < allItems.length) {
+      if (Date.now() > deadlineAt) return;
+      const item = allItems[cursor++];
+      try {
+        // OMS가 현재 옵션·가격의 1차 원천이다. 상세 HTML과 동시에 시작하고,
+        // 구형 load_option.cm은 OMS가 비었을 때만 호출해 요청 수와 지연을 줄인다.
+        const [detailPage, omsPayload] = await Promise.all([
+          fetchHtmlPage(item.detailUrl, config.sourceUrl),
+          fetchImwebOmsProduct(item.detailUrl, item.productNo, config.sourceUrl, deadlineAt),
+        ]);
+        const omsPriceOptions = extractImwebOmsPriceOptions(omsPayload);
+        const optionPage = omsPriceOptions.length === 0
+          ? await fetchImwebOptionPage(item.detailUrl, item.productNo, config.sourceUrl, deadlineAt, detailPage)
+          : null;
+        const priceOptions = omsPriceOptions;
+        const fallbackPriceOptions = priceOptions.length > 0
+          ? priceOptions
+          : (optionPage ? extractImwebPriceOptions(optionPage.html) : []);
+        const detailHtml = optionPage?.detailHtml || detailPage?.html;
+        const detailInfo = { ...(detailHtml ? parseCafe24DetailInfo(detailHtml) : {}), priceOptions: fallbackPriceOptions };
+        if (fallbackPriceOptions.length > 0 || Number(detailInfo.weight || 0) > 0) {
+          info.set(item.productNo, detailInfo);
         }
+        if (detailHtml && !detailInfo.tastingNotes) ocrTargets.push({ ...item, html: detailHtml, parsed: detailInfo });
+      } catch {
+        // 옵션 상세를 못 받으면 목록의 대표 가격·용량을 그대로 유지한다.
       }
     }
-    await Promise.all(Array.from({ length: Math.min(5, items.length) }, () => worker()));
-    // 가격·용량을 먼저 확보하고 남은 예산으로만 이미지 노트를 보강한다.
-    cursor = 0;
-    async function ocrWorker() {
-      while (cursor < ocrTargets.length && Date.now() < deadlineAt) {
-        const target = ocrTargets[cursor++];
-        try {
-          await enrichOfficialDetailNotes(target.parsed, target.html, target.detailUrl, deadlineAt, target.productName);
-          if (target.parsed.ocrText || target.parsed.tastingNoteEvidence?.length) info.set(target.productNo, target.parsed);
-        } catch {
-          // 이미지 판독 실패 시 먼저 확보한 가격·용량을 유지한다.
-        }
-      }
-    }
-    await Promise.all(Array.from({ length: Math.min(5, ocrTargets.length) }, () => ocrWorker()));
-    let nextHtml = page.html;
-    for (const [productNo, detailInfo] of info.entries()) {
-      nextHtml = injectDetailMarkerIntoImwebBlock(nextHtml, productNo, detailInfo);
-    }
-    enriched.push({ ...page, html: nextHtml });
   }
-  return enriched;
+  await Promise.all(Array.from({ length: Math.min(5, allItems.length) }, () => worker()));
+  // 가격·용량을 먼저 확보하고 남은 예산으로만 이미지 노트를 보강한다.
+  cursor = 0;
+  async function ocrWorker() {
+    while (cursor < ocrTargets.length && Date.now() < deadlineAt) {
+      const target = ocrTargets[cursor++];
+      try {
+        await enrichOfficialDetailNotes(target.parsed, target.html, target.detailUrl, deadlineAt, target.productName);
+        if (target.parsed.ocrText || target.parsed.tastingNoteEvidence?.length) info.set(target.productNo, target.parsed);
+      } catch {
+        // 이미지 판독 실패 시 먼저 확보한 가격·용량을 유지한다.
+      }
+    }
+  }
+  await Promise.all(Array.from({ length: Math.min(5, ocrTargets.length) }, () => ocrWorker()));
+
+  return pages.map((page, index) => {
+    let nextHtml = page.html;
+    for (const productNo of pageProductNos[index]) {
+      const detailInfo = info.get(productNo);
+      if (detailInfo) nextHtml = injectDetailMarkerIntoImwebBlock(nextHtml, productNo, detailInfo);
+    }
+    return { ...page, html: nextHtml };
+  });
 }
 
 async function enrichPagesWithDetailStock(pages, config, deadlineAt = Infinity) {
@@ -1958,25 +1962,34 @@ async function enrichPagesWithDetailStock(pages, config, deadlineAt = Infinity) 
   }
   const referer = config.sourceUrl;
   const origin = config.detailOrigin || (config.sourceUrl ? new URL(config.sourceUrl).origin : '');
-  if (!origin) return pages;
+  if (!origin || Date.now() > deadlineAt) return pages;
 
-  const enriched = [];
-  for (const page of pages) {
-    // 예산을 넘기면 남은 페이지는 원본 그대로(상세보강 없이) 반환한다.
-    if (Date.now() > deadlineAt) { enriched.push(page); continue; }
+  // 여러 페이지의 상품을 한 풀로 묶어 페이지 경계 대기를 없앤다(동시성 5·간격·예산 유지).
+  const allItems = [];
+  const seen = new Set();
+  const pageProductNos = pages.map((page) => {
     const items = extractCafe24ListItemLinks(page.html, origin);
-    if (items.length === 0) {
-      enriched.push(page);
-      continue;
+    const nos = [];
+    for (const item of items) {
+      nos.push(item.productNo);
+      if (seen.has(item.productNo)) continue;
+      seen.add(item.productNo);
+      allItems.push(item);
     }
-    const { stock, info } = await buildDetailDataFromDetails(items, referer, 5, 100, deadlineAt);
+    return nos;
+  });
+  if (allItems.length === 0) return pages;
+
+  const { stock, info } = await buildDetailDataFromDetails(allItems, referer, 5, 100, deadlineAt);
+  return pages.map((page, index) => {
+    if (pageProductNos[index].length === 0) return page;
     let nextHtml = stripCafe24FalseSoldOutMarkup(page.html, stock);
-    for (const [productNo, detailInfo] of info.entries()) {
-      nextHtml = injectDetailMarkerIntoBlock(nextHtml, productNo, detailInfo);
+    for (const productNo of pageProductNos[index]) {
+      const detailInfo = info.get(productNo);
+      if (detailInfo) nextHtml = injectDetailMarkerIntoBlock(nextHtml, productNo, detailInfo);
     }
-    enriched.push({ ...page, html: nextHtml });
-  }
-  return enriched;
+    return { ...page, html: nextHtml };
+  });
 }
 
 async function fetchOfficialMallProducts(sourceId) {

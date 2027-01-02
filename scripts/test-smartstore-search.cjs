@@ -989,6 +989,9 @@ const identityFixture = _test.normalizeSmartStoreCategoryItems('identity', [
 if (identityFixture[0].price !== 48000 || identityFixture[0].originalPrice !== 66000) {
   throw new Error('아이덴티티커피랩 할인 정상가 66,000원과 할인가 48,000원이 함께 보존되어야 합니다.');
 }
+if (identityFixture[0].origin !== '') {
+  throw new Error(`스마트스토어 수집 origin은 비워 둬야 합니다(로스터리명 대입 금지): ${identityFixture[0].origin}`);
+}
 
 const lubiaOptionPriceFixture = _test.normalizeSmartStoreCategoryItems('lubia', [
   {

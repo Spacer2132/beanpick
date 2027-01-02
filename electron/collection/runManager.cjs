@@ -14,7 +14,9 @@ const MAX_KEPT_RUNS = 50;
 
 let currentRun = null;
 let currentRunFile = '';
+let ensuredRunDir = '';
 const sourceRecords = [];
+let persistQueue = Promise.resolve();
 
 function getRunDir() {
   const env = process.env;
@@ -64,15 +66,23 @@ function getDiagnostics(result) {
     : null;
 }
 
-function persist() {
+async function persist() {
   if (!currentRun) return;
-  try {
-    fs.mkdirSync(getRunDir(), { recursive: true });
-    const finished = currentRun.finish();
-    fs.writeFileSync(currentRunFile, `${JSON.stringify({ ...finished, sources: sourceRecords }, null, 2)}\n`, 'utf8');
-  } catch (error) {
-    console.warn('[beanpick:run-manager] 실행 기록 저장 실패:', error?.message || error);
-  }
+  const runFile = currentRunFile;
+  const runDir = getRunDir();
+  const payload = `${JSON.stringify({ ...currentRun.finish(), sources: sourceRecords })}\n`;
+  persistQueue = persistQueue.then(async () => {
+    try {
+      if (ensuredRunDir !== runDir) {
+        await fs.promises.mkdir(runDir, { recursive: true });
+        ensuredRunDir = runDir;
+      }
+      await fs.promises.writeFile(runFile, payload, 'utf8');
+    } catch (error) {
+      console.warn('[beanpick:run-manager] 실행 기록 저장 실패:', error?.message || error);
+    }
+  });
+  await persistQueue;
 }
 
 // 오래된 기록부터 지운다. 최근 것만 남긴다.
@@ -114,7 +124,7 @@ async function runSource(sourceId, collect) {
       diagnostics: getDiagnostics(result),
       startedAt: new Date(startedMs).toISOString(),
     });
-    persist();
+    await persist();
     return result;
   } catch (error) {
     const message = error instanceof Error ? error.message : String(error || '알 수 없는 오류');
@@ -130,7 +140,7 @@ async function runSource(sourceId, collect) {
       diagnostics: null,
       startedAt: new Date(startedMs).toISOString(),
     });
-    persist();
+    await persist();
     // 한 판매처의 실패가 다른 판매처로 번지지 않도록, 오류는 원래 부르던 쪽으로 그대로 돌려보낸다.
     throw error;
   }
@@ -161,7 +171,9 @@ function listRuns() {
 function resetForTest() {
   currentRun = null;
   currentRunFile = '';
+  ensuredRunDir = '';
   sourceRecords.length = 0;
+  persistQueue = Promise.resolve();
 }
 
 module.exports = {
