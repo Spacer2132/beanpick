@@ -694,25 +694,47 @@ function isSmartStoreDetailCacheUsable(cache, product = {}, now = Date.now()) {
   return age < (hasPriceOptions ? SMARTSTORE_DETAIL_OPTION_CACHE_TTL_MS : SMARTSTORE_DETAIL_FAILURE_TTL_MS);
 }
 
+const smartStoreDetailMemoryCache = new Map();
+let ensuredDetailCacheDir = '';
+
+function ensureDetailCacheDir() {
+  if (ensuredDetailCacheDir === SMARTSTORE_DETAIL_CACHE_DIR) return;
+  fs.mkdirSync(SMARTSTORE_DETAIL_CACHE_DIR, { recursive: true });
+  ensuredDetailCacheDir = SMARTSTORE_DETAIL_CACHE_DIR;
+}
+
+function readJsonFileSyncQuiet(filePath) {
+  try {
+    return JSON.parse(fs.readFileSync(filePath, 'utf8'));
+  } catch {
+    return null;
+  }
+}
+
 function readSmartStoreDetailCache(productNo, product = {}) {
   try {
     const cachePath = smartStoreDetailCachePath(productNo, product);
-    if (fs.existsSync(cachePath)) {
-      const cached = JSON.parse(fs.readFileSync(cachePath, 'utf8'));
+    let cached = smartStoreDetailMemoryCache.get(cachePath);
+    if (cached === undefined) {
+      cached = readJsonFileSyncQuiet(cachePath);
+      if (cached) smartStoreDetailMemoryCache.set(cachePath, cached);
+    }
+    if (cached) {
       return isSmartStoreDetailCacheUsable(cached, product) ? cached : null;
     }
 
     const legacyCachePath = legacySmartStoreDetailCachePath(productNo, product);
-    if (!fs.existsSync(legacyCachePath)) return null;
-    const legacyCache = JSON.parse(fs.readFileSync(legacyCachePath, 'utf8'));
-    if (!isSmartStoreDetailCacheUsable(legacyCache, product)) return null;
+    const legacyCache = readJsonFileSyncQuiet(legacyCachePath);
+    if (!legacyCache || !isSmartStoreDetailCacheUsable(legacyCache, product)) return null;
     const migratedCache = {
       ...legacyCache,
       status: hasSmartStoreDetailCacheContent(legacyCache) ? 'success' : 'empty',
       sourcePrice: Number(product.price || 0),
       sourceOriginalPrice: Number(product.originalPrice || 0),
     };
+    ensureDetailCacheDir();
     fs.writeFileSync(cachePath, JSON.stringify(migratedCache), 'utf8');
+    smartStoreDetailMemoryCache.set(cachePath, migratedCache);
     return migratedCache;
   } catch {
     return null;
@@ -722,7 +744,13 @@ function readSmartStoreDetailCache(productNo, product = {}) {
 // 유효기간과 무관하게 마지막으로 확인한 상세 이미지 주소만 읽는다(가격·옵션은 읽지 않는다).
 function readCachedSmartStoreDetailImageUrls(productNo, product = {}) {
   try {
-    const urls = JSON.parse(fs.readFileSync(smartStoreDetailCachePath(productNo, product), 'utf8')).detailImageUrls;
+    const cachePath = smartStoreDetailCachePath(productNo, product);
+    let cached = smartStoreDetailMemoryCache.get(cachePath);
+    if (cached === undefined) {
+      cached = readJsonFileSyncQuiet(cachePath);
+      if (cached) smartStoreDetailMemoryCache.set(cachePath, cached);
+    }
+    const urls = cached?.detailImageUrls;
     return Array.isArray(urls) ? urls : [];
   } catch {
     return [];
@@ -765,19 +793,50 @@ function markSmartStoreDetailsFetchedToday(storeHomeUrl, now = Date.now()) {
   }
 }
 
+// 상세 이미지 요청이 막힌 가게를 다음 수집에서 먼저 돌리려고 가게별 마지막 결과를 남긴다.
+// { [스토어 주소]: { blocked: 막힌 채 끝났는지, servedAt: 마지막으로 이미지 페이지가 열린 시각 } }
+function smartStoreImageOrderPath() {
+  return path.join(SMARTSTORE_DETAIL_CACHE_DIR, '_image-order.json');
+}
+
+function readSmartStoreImageOrder() {
+  try {
+    const order = JSON.parse(fs.readFileSync(smartStoreImageOrderPath(), 'utf8'));
+    return order && typeof order === 'object' && !Array.isArray(order) ? order : {};
+  } catch {
+    return {};
+  }
+}
+
+function recordSmartStoreImageVisit(storeHomeUrl, { served = false, blocked = false } = {}, now = Date.now()) {
+  if (!served && !blocked) return;
+  try {
+    const order = readSmartStoreImageOrder();
+    order[storeHomeUrl] = { blocked, servedAt: served ? now : Number(order[storeHomeUrl]?.servedAt) || 0 };
+    fs.mkdirSync(SMARTSTORE_DETAIL_CACHE_DIR, { recursive: true });
+    fs.writeFileSync(smartStoreImageOrderPath(), JSON.stringify(order, null, 2), 'utf8');
+  } catch {
+    // 기록을 못 남기면 다음 수집이 원래 순서로 돌 뿐이다.
+  }
+}
+
+// 막힌 가게 → 이미지를 받은 지 오래된 가게 순. 스마트스토어끼리만 자리를 바꾸고 공식몰 자리는 그대로 둔다.
+function orderSourcesByImageNeed(sources, getStoreHomeUrl, order = readSmartStoreImageOrder()) {
+  const stores = sources
+    .map((source) => ({ source, home: getStoreHomeUrl(source) }))
+    .filter(({ home }) => home)
+    .map((entry) => ({ ...entry, visit: order[entry.home] || {} }))
+    .sort((a, b) => Number(Boolean(b.visit.blocked)) - Number(Boolean(a.visit.blocked))
+      || (Number(a.visit.servedAt) || 0) - (Number(b.visit.servedAt) || 0));
+  return sources.map((source) => (getStoreHomeUrl(source) ? stores.shift().source : source));
+}
+
 function writeSmartStoreDetailCache(productNo, product = {}, detailInfo = {}) {
   try {
-    fs.mkdirSync(SMARTSTORE_DETAIL_CACHE_DIR, { recursive: true });
+    ensureDetailCacheDir();
     const cachePath = smartStoreDetailCachePath(productNo, product);
     const isEmpty = detailInfo.status === 'empty' || !hasSmartStoreDetailCacheContent(detailInfo);
-    let previous = {};
-    if (fs.existsSync(cachePath)) {
-      try {
-        previous = JSON.parse(fs.readFileSync(cachePath, 'utf8'));
-      } catch {
-        // 깨진 캐시는 아래의 새 결과로 교체한다.
-      }
-    }
+    const previous = smartStoreDetailMemoryCache.get(cachePath) || readJsonFileSyncQuiet(cachePath) || {};
     const incomingPriceOptions = isEmpty ? [] : (Array.isArray(detailInfo.priceOptions) ? detailInfo.priceOptions : []);
     const previousPriceOptions = Array.isArray(previous.priceOptions) ? previous.priceOptions : [];
     const priceOptions = incomingPriceOptions.length > 0 ? incomingPriceOptions : previousPriceOptions;
@@ -796,7 +855,7 @@ function writeSmartStoreDetailCache(productNo, product = {}, detailInfo = {}) {
       price: option.price,
       originalPrice: option.originalPrice || 0,
     })))).digest('hex');
-    fs.writeFileSync(cachePath, JSON.stringify({
+    const nextCache = {
       status: hasContent ? 'success' : 'empty',
       detailHtml,
       detailText,
@@ -822,7 +881,9 @@ function writeSmartStoreDetailCache(productNo, product = {}, detailInfo = {}) {
       sourcePrice: Number(product.price || 0),
       sourceOriginalPrice: Number(product.originalPrice || 0),
       cachedAt: now.toISOString(),
-    }), 'utf8');
+    };
+    fs.writeFileSync(cachePath, JSON.stringify(nextCache), 'utf8');
+    smartStoreDetailMemoryCache.set(cachePath, nextCache);
   } catch {
     // 상세 옵션 캐시는 네이버 호출 수를 줄이기 위한 보조 장치라 실패해도 수집은 계속한다.
   }
@@ -924,15 +985,43 @@ function cachePathForImageUrl(imageUrl) {
   return path.join(OCR_CACHE_DIR, `${hash}${extension}`);
 }
 
+let ensuredOcrCacheDir = '';
+const ocrTextMemoryCache = new Map();
+const ocrInFlight = new Map();
+
+function ensureOcrCacheDir() {
+  if (ensuredOcrCacheDir === OCR_CACHE_DIR) return;
+  fs.mkdirSync(OCR_CACHE_DIR, { recursive: true });
+  ensuredOcrCacheDir = OCR_CACHE_DIR;
+}
+
+async function readCachedOcrText(textPath, engine) {
+  if (ocrTextMemoryCache.has(textPath)) {
+    return ocrTextMemoryCache.get(textPath);
+  }
+  try {
+    const cached = await fs.promises.readFile(textPath, 'utf8');
+    ocrTextMemoryCache.set(textPath, cached);
+    logOcrCache('hit', engine, textPath);
+    return cached;
+  } catch (error) {
+    if (error?.code === 'ENOENT') return null;
+    throw error;
+  }
+}
+
 async function downloadImageToCache(imageUrl) {
   if (!imageUrl) return '';
 
   try {
-    fs.mkdirSync(OCR_CACHE_DIR, { recursive: true });
+    ensureOcrCacheDir();
     const imagePath = cachePathForImageUrl(imageUrl);
-    if (fs.existsSync(imagePath)) {
+    try {
+      await fs.promises.access(imagePath);
       logOcrCache('hit', 'image', imagePath);
       return imagePath;
+    } catch {
+      // 캐시 미스: 아래에서 다운로드
     }
 
     logOcrCache('miss', 'image', imagePath);
@@ -953,7 +1042,7 @@ async function downloadImageToCache(imageUrl) {
       clearTimeout(timeoutId);
     }
 
-    fs.writeFileSync(imagePath, buffer);
+    await fs.promises.writeFile(imagePath, buffer);
     logOcrCache('save', 'image', imagePath, `bytes=${buffer.length}`);
     return imagePath;
   } catch {
@@ -967,57 +1056,71 @@ const PADDLE_MAX_CONSECUTIVE_FAILURES = 3;
 let paddleConsecutiveFailures = 0;
 
 async function readOcrTextFromImageUrl(imageUrl, options = {}) {
-  const imagePath = await downloadImageToCache(imageUrl);
-  if (!imagePath) return '';
+  if (!imageUrl) return '';
 
   try {
-    fs.mkdirSync(OCR_CACHE_DIR, { recursive: true });
     const textPath = ocrTextCachePathForImageUrl(imageUrl, options);
-    if (fs.existsSync(textPath)) {
-      logOcrCache('hit', 'paddle', textPath);
-      return fs.readFileSync(textPath, 'utf8');
-    }
+    // 텍스트 캐시가 이미 있으면 이미지 확인·다운로드를 건너뛴다.
+    const cached = await readCachedOcrText(textPath, 'paddle');
+    if (cached !== null) return cached;
 
-    if (paddleConsecutiveFailures >= PADDLE_MAX_CONSECUTIVE_FAILURES) {
-      logOcrCache('skip', 'paddle', textPath);
-      return '';
-    }
+    if (ocrInFlight.has(textPath)) return await ocrInFlight.get(textPath);
 
-    logOcrCache('miss', 'paddle', textPath, `lang=${normalizePaddleOcrLang(options.lang)}`);
+    const work = (async () => {
+      if (paddleConsecutiveFailures >= PADDLE_MAX_CONSECUTIVE_FAILURES) {
+        logOcrCache('skip', 'paddle', textPath);
+        return '';
+      }
 
-    const args = [
-      path.join(__dirname, '..', 'scripts', 'paddle_ocr.py'),
-      imagePath,
-      '--lang',
-      normalizePaddleOcrLang(options.lang),
-    ];
+      const imagePath = await downloadImageToCache(imageUrl);
+      if (!imagePath) return '';
 
-    const text = await new Promise((resolve) => {
-      execFile(options.pythonPath || getPaddleOcrPythonPath(), args, {
-        timeout: options.timeout || 20000,
-        windowsHide: true,
-        env: {
-          ...process.env,
-          PADDLE_PDX_ENABLE_MKLDNN_BYDEFAULT: '0',
-          PYTHONIOENCODING: 'utf-8',
-        },
-      }, (error, stdout) => {
-        resolve(error ? null : String(stdout || ''));
+      ensureOcrCacheDir();
+      logOcrCache('miss', 'paddle', textPath, `lang=${normalizePaddleOcrLang(options.lang)}`);
+
+      const args = [
+        path.join(__dirname, '..', 'scripts', 'paddle_ocr.py'),
+        imagePath,
+        '--lang',
+        normalizePaddleOcrLang(options.lang),
+      ];
+
+      const text = await new Promise((resolve) => {
+        execFile(options.pythonPath || getPaddleOcrPythonPath(), args, {
+          timeout: options.timeout || 20000,
+          windowsHide: true,
+          env: {
+            ...process.env,
+            PADDLE_PDX_ENABLE_MKLDNN_BYDEFAULT: '0',
+            PYTHONIOENCODING: 'utf-8',
+          },
+        }, (error, stdout) => {
+          resolve(error ? null : String(stdout || ''));
+        });
       });
-    });
 
-    if (text == null) {
-      paddleConsecutiveFailures += 1;
-      // 실패도 빈 결과로 캐시해, 같은 이미지를 실행마다 제한시간(25초)씩 재시도하지 않는다.
-      // 재시도를 되살리려면 캐시의 0바이트 .txt를 지우면 된다.
-      fs.writeFileSync(textPath, '', 'utf8');
-      logOcrCache('fail', 'paddle', textPath);
-      return '';
+      if (text == null) {
+        paddleConsecutiveFailures += 1;
+        // 실패도 빈 결과로 캐시해, 같은 이미지를 실행마다 제한시간(25초)씩 재시도하지 않는다.
+        // 재시도를 되살리려면 캐시의 0바이트 .txt를 지우면 된다.
+        await fs.promises.writeFile(textPath, '', 'utf8');
+        ocrTextMemoryCache.set(textPath, '');
+        logOcrCache('fail', 'paddle', textPath);
+        return '';
+      }
+      paddleConsecutiveFailures = 0;
+      await fs.promises.writeFile(textPath, text, 'utf8');
+      ocrTextMemoryCache.set(textPath, text);
+      logOcrCache('save', 'paddle', textPath, `chars=${text.length}`);
+      return text;
+    })();
+
+    ocrInFlight.set(textPath, work);
+    try {
+      return await work;
+    } finally {
+      ocrInFlight.delete(textPath);
     }
-    paddleConsecutiveFailures = 0;
-    fs.writeFileSync(textPath, text, 'utf8');
-    logOcrCache('save', 'paddle', textPath, `chars=${text.length}`);
-    return text;
   } catch {
     return '';
   }
@@ -1050,63 +1153,75 @@ function parseGeminiNoteList(text) {
 }
 
 async function readGeminiTasteNotesFromImageUrl(imageUrl) {
+  if (!imageUrl) return '';
   const apiKey = process.env.GEMINI_API_KEY || '';
   if (!apiKey) {
     console.log('[beanpick:ocr-cache] gemini skip api-key-empty');
     return '';
   }
 
-  const imagePath = await downloadImageToCache(imageUrl);
-  if (!imagePath) return '';
-
   try {
-    fs.mkdirSync(OCR_CACHE_DIR, { recursive: true });
     const textPath = ocrTextCachePathForImageUrl(imageUrl, { engine: 'gemini', lang: GEMINI_NOTE_PROMPT_VERSION, psm: GEMINI_MODEL });
-    if (fs.existsSync(textPath)) {
-      logOcrCache('hit', 'gemini', textPath);
-      return fs.readFileSync(textPath, 'utf8');
-    }
+    // 텍스트 캐시가 이미 있으면 이미지 확인·다운로드를 건너뛴다.
+    const cached = await readCachedOcrText(textPath, 'gemini');
+    if (cached !== null) return cached;
 
-    logOcrCache('miss', 'gemini', textPath, `model=${GEMINI_MODEL}`);
+    if (ocrInFlight.has(textPath)) return await ocrInFlight.get(textPath);
 
-    const base64Image = fs.readFileSync(imagePath).toString('base64');
-    const controller = new AbortController();
-    // 비전 모델 이미지 분석은 5초로는 자주 잘려 노트가 누락된다. 넉넉히 준다.
-    const timeoutId = setTimeout(() => controller.abort(), 20000);
-    let text;
+    const work = (async () => {
+      const imagePath = await downloadImageToCache(imageUrl);
+      if (!imagePath) return '';
+
+      ensureOcrCacheDir();
+      logOcrCache('miss', 'gemini', textPath, `model=${GEMINI_MODEL}`);
+
+      const base64Image = (await fs.promises.readFile(imagePath)).toString('base64');
+      const controller = new AbortController();
+      // 비전 모델 이미지 분석은 5초로는 자주 잘려 노트가 누락된다. 넉넉히 준다.
+      const timeoutId = setTimeout(() => controller.abort(), 20000);
+      let text;
+      try {
+        const response = await fetch(`${GEMINI_API_URL}?key=${apiKey}`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            contents: [{
+              parts: [
+                { text: GEMINI_EVIDENCE_PROMPT },
+                { inlineData: { mimeType: guessImageMimeType(imagePath), data: base64Image } },
+              ],
+            }],
+            generationConfig: { temperature: 0 },
+          }),
+          signal: controller.signal,
+        });
+        if (!response.ok) {
+          logOcrCache('fail', 'gemini', textPath, `status=${response.status}`);
+          return '';
+        }
+        // 본문 읽기(json)도 타이머 보호 안에 둔다.
+        const json = await response.json();
+        if (json?.candidates?.[0]?.finishReason && json.candidates[0].finishReason !== 'STOP') {
+          logOcrCache('fail', 'gemini', textPath, 'incomplete-response');
+          return '';
+        }
+        text = (json?.candidates?.[0]?.content?.parts || []).filter((part) => !part.thought).map((part) => part.text || '').join('');
+      } finally {
+        clearTimeout(timeoutId);
+      }
+
+      await fs.promises.writeFile(textPath, text, 'utf8');
+      ocrTextMemoryCache.set(textPath, text);
+      logOcrCache('save', 'gemini', textPath, `chars=${text.length}`);
+      return text;
+    })();
+
+    ocrInFlight.set(textPath, work);
     try {
-      const response = await fetch(`${GEMINI_API_URL}?key=${apiKey}`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          contents: [{
-            parts: [
-              { text: GEMINI_EVIDENCE_PROMPT },
-              { inlineData: { mimeType: guessImageMimeType(imagePath), data: base64Image } },
-            ],
-          }],
-          generationConfig: { temperature: 0 },
-        }),
-        signal: controller.signal,
-      });
-      if (!response.ok) {
-        logOcrCache('fail', 'gemini', textPath, `status=${response.status}`);
-        return '';
-      }
-      // 본문 읽기(json)도 타이머 보호 안에 둔다.
-      const json = await response.json();
-      if (json?.candidates?.[0]?.finishReason && json.candidates[0].finishReason !== 'STOP') {
-        logOcrCache('fail', 'gemini', textPath, 'incomplete-response');
-        return '';
-      }
-      text = (json?.candidates?.[0]?.content?.parts || []).filter((part) => !part.thought).map((part) => part.text || '').join('');
+      return await work;
     } finally {
-      clearTimeout(timeoutId);
+      ocrInFlight.delete(textPath);
     }
-
-    fs.writeFileSync(textPath, text, 'utf8');
-    logOcrCache('save', 'gemini', textPath, `chars=${text.length}`);
-    return text;
   } catch (error) {
     logOcrCache('fail', 'gemini', cachePathForImageUrl(imageUrl), error?.name === 'AbortError' ? 'timeout=20000ms' : 'request-or-response-error');
     return '';
@@ -1849,7 +1964,7 @@ function normalizeSmartStoreCategoryItem(item, source, index) {
     id: `${source.sourceId}-${String(item.id || item.productUrl || rawTitle).replace(/[^a-z0-9가-힣]+/gi, '-').replace(/^-+|-+$/g, '').toLowerCase()}`,
     roasterName: source.roasterName,
     productName: title,
-    origin: source.roasterName,
+    origin: '',
     process: '',
     roastLevel: '확인 필요',
     price,
@@ -1988,6 +2103,9 @@ module.exports = {
     hasUnseenSmartStoreDetailImages,
     hasFetchedSmartStoreDetailsToday,
     markSmartStoreDetailsFetchedToday,
+    readSmartStoreImageOrder,
+    recordSmartStoreImageVisit,
+    orderSourcesByImageNeed,
     writeSmartStoreDetailCache,
     planSmartStoreDetailTargets,
     createNaverCommerceSignature,
@@ -2011,6 +2129,8 @@ module.exports = {
   hasUnseenSmartStoreDetailImages,
   hasFetchedSmartStoreDetailsToday,
   markSmartStoreDetailsFetchedToday,
+  recordSmartStoreImageVisit,
+  orderSourcesByImageNeed,
   writeSmartStoreDetailCache,
   planSmartStoreDetailTargets,
   mergeNotesFromMatchedProducts,

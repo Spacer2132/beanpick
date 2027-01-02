@@ -55,6 +55,8 @@ const {
   hasUnseenSmartStoreDetailImages,
   hasFetchedSmartStoreDetailsToday,
   markSmartStoreDetailsFetchedToday,
+  recordSmartStoreImageVisit,
+  orderSourcesByImageNeed,
   readOfficialMallImageText,
   searchNaverCommerce,
   searchNaverShopping,
@@ -175,7 +177,7 @@ async function waitForRendererState(window, script, timeoutMs, label) {
       throw new Error(lastState.message || `${label} 실패`);
     }
 
-    await delay(1000);
+    await delay(250);
   }
 
   throw new Error(`${label} 시간이 초과됐습니다. 마지막 상태: ${lastState?.message || '확인 불가'}`);
@@ -222,7 +224,7 @@ async function runIphoneSnapshotPublish() {
   });
 
   try {
-    await mainWindow.loadFile(path.join(__dirname, '..', 'dist', 'index.html'));
+    await mainWindow.loadFile(path.join(__dirname, '..', 'dist', 'index.html'), { query: { autoPublish: '1' } });
     await clickRendererButton(mainWindow, '오늘의 원두 불러오기');
 
     const loadState = await waitForRendererState(mainWindow, `
@@ -667,6 +669,21 @@ function needsSmartStoreDetail(product) {
   return needsNotes || needsOptions;
 }
 
+function getSmartStoreHomeUrl(source) {
+  return (getSmartStoreCategoryUrls(source)[0] || source?.storeUrl || '')
+    .match(/^(https:\/\/smartstore\.naver\.com\/[^?#]+)/i)?.[1] || '';
+}
+
+// 네이버가 상세 이미지 페이지를 연달아 막으면 그 회차에는 풀리지 않는다(2026-12 실측). 30분 동안 더 열지 않는다.
+const SMARTSTORE_IMAGE_BLOCK_LIMIT = 2;
+const SMARTSTORE_IMAGE_BLOCK_MS = 30 * 60 * 1000;
+const smartStoreImageBlock = { count: 0, at: 0 };
+
+function isSmartStoreImageBlocked(now = Date.now()) {
+  return smartStoreImageBlock.count >= SMARTSTORE_IMAGE_BLOCK_LIMIT
+    && now - smartStoreImageBlock.at < SMARTSTORE_IMAGE_BLOCK_MS;
+}
+
 // 스마트스토어 내부 상품 API로 상세 본문(HTML)과 페이지 내 용량 옵션을 모아온다.
 // 스토어 홈을 연 페이지 안에서 fetch해야 네이버가 봇으로 막지 않는다.
 async function fetchSmartStoreDetailContents(
@@ -734,6 +751,7 @@ async function fetchSmartStoreDetailContents(
     },
   });
 
+  const imageVisit = { served: false, blocked: false };
   try {
     await loadSmartStoreCategoryEntry(hiddenWindow, storeHomeUrl);
     const channelUid = await executeJavaScriptWithTimeout(
@@ -912,7 +930,10 @@ async function fetchSmartStoreDetailContents(
       const needsRenderedDetailImages = typeof product === 'object'
         && (!Array.isArray(product.tastingNotes) || product.tastingNotes.length <= 1)
         && product.productUrl;
-      if (needsRenderedDetailImages && Date.now() - startedAt <= timeBudgetMs) {
+      if (needsRenderedDetailImages && isSmartStoreImageBlocked()) {
+        detailImageStep = 'blocked-skip';
+        imageVisit.blocked = true;
+      } else if (needsRenderedDetailImages && Date.now() - startedAt <= timeBudgetMs) {
         try {
           await loadSmartStorePageWithRetry(detailImageWindow, product.productUrl, { httpReferrer: storeHomeUrl });
           const loadedProductNo = await executeJavaScriptWithTimeout(
@@ -925,7 +946,15 @@ async function fetchSmartStoreDetailContents(
           detailImageUrls = await waitForSmartStoreDetailImageUrls(detailImageWindow);
           detailImagesChecked = true;
           detailImageStep = 'loaded';
+          smartStoreImageBlock.count = 0;
+          imageVisit.served = true;
+          imageVisit.blocked = false;
         } catch (error) {
+          if (error?.code === 'SMARTSTORE_RATE_LIMITED') {
+            smartStoreImageBlock.count += 1;
+            smartStoreImageBlock.at = Date.now();
+            imageVisit.blocked = true;
+          }
           // 다음 수집에서 다시 시도할 수 있도록 확인 완료로 기록하지 않는다.
           detailImageStep = `error:${String(error?.message || error).slice(0, 80)}`;
         }
@@ -934,7 +963,7 @@ async function fetchSmartStoreDetailContents(
       // 로그 파일에서 한글이 깨지므로 영문·숫자 밖의 글자는 \uXXXX로 적는다.
       if (needsRenderedDetailImages && detailImageUrls.length === 0) {
         try {
-          const page = detailImageStep === 'budget' ? '' : await executeJavaScriptWithTimeout(detailImageWindow, buildSmartStoreDetailProbeScript(), 2000, '');
+          const page = ['budget', 'blocked-skip'].includes(detailImageStep) ? '' : await executeJavaScriptWithTimeout(detailImageWindow, buildSmartStoreDetailProbeScript(), 2000, '');
           // 상태값에 상품번호를 같이 적어 두어, 이번 상품의 응답이 아니면(응답 자체가 없었으면) 구분한다.
           const apiStatusRaw = triedApi
             ? await executeJavaScriptWithTimeout(hiddenWindow, 'String(window.__BEANPICK_DETAIL_API_STATUS__ || \'\')', 2000, '')
@@ -989,20 +1018,17 @@ async function fetchSmartStoreDetailContents(
       await delay(400);
     }
 
-    console.log(`[beanpick:smartstore-detail] done store=${storeKey} waiting=${targets.filter((target) => !target.cached).length} picked=${pendingTargets.length} processed=${processedCount} ms=${Date.now() - startedAt}`);
+    console.log(`[beanpick:smartstore-detail] done store=${storeKey} waiting=${targets.filter((target) => !target.cached).length} picked=${pendingTargets.length} processed=${processedCount} imageServed=${imageVisit.served} imageBlocked=${imageVisit.blocked} ms=${Date.now() - startedAt}`);
     return contents;
   } finally {
+    recordSmartStoreImageVisit(storeHomeUrl, imageVisit);
     hiddenWindow.close();
     detailImageWindow.close();
   }
 }
 
 async function enrichSmartStoreProductsWithDetailInfo(source, products) {
-  const storeHomeUrl = (
-    getSmartStoreCategoryUrls(source)[0]
-    || source?.storeUrl
-    || ''
-  ).match(/^(https:\/\/smartstore\.naver\.com\/[^?#]+)/i)?.[1] || '';
+  const storeHomeUrl = getSmartStoreHomeUrl(source);
   if (!storeHomeUrl || products.length === 0) return products;
 
   const detailContents = await fetchSmartStoreDetailContents(storeHomeUrl, products, {
@@ -1854,76 +1880,80 @@ async function fetchImwebOmsProduct(detailUrl, productNo, referer, deadlineAt = 
 }
 
 async function enrichImwebDetailOptions(pages, config, deadlineAt = Infinity) {
-  const enriched = [];
-  for (const page of pages) {
-    if (Date.now() > deadlineAt) {
-      enriched.push(page);
-      continue;
+  const origin = config.detailOrigin || new URL(config.sourceUrl).origin;
+  const includeItem = config.sourceId === 'momos' ? isLikelyMomosBeanProductName : undefined;
+  const allItems = [];
+  const seen = new Set();
+  const pageProductNos = pages.map((page) => {
+    const nos = [];
+    for (const item of extractImwebListItemLinks(page.html, origin, includeItem)) {
+      nos.push(item.productNo);
+      if (seen.has(item.productNo)) continue;
+      seen.add(item.productNo);
+      allItems.push(item);
     }
-    const items = extractImwebListItemLinks(
-      page.html,
-      config.detailOrigin || new URL(config.sourceUrl).origin,
-      config.sourceId === 'momos' ? isLikelyMomosBeanProductName : undefined,
-    );
-    if (items.length === 0) {
-      enriched.push(page);
-      continue;
-    }
-    const info = new Map();
-    const ocrTargets = [];
-    let cursor = 0;
-    async function worker() {
-      while (cursor < items.length) {
-        if (Date.now() > deadlineAt) return;
-        const item = items[cursor++];
-        try {
-          // OMS가 현재 옵션·가격의 1차 원천이다. 상세 HTML과 동시에 시작하고,
-          // 구형 load_option.cm은 OMS가 비었을 때만 호출해 요청 수와 지연을 줄인다.
-          const [detailPage, omsPayload] = await Promise.all([
-            fetchHtmlPage(item.detailUrl, config.sourceUrl),
-            fetchImwebOmsProduct(item.detailUrl, item.productNo, config.sourceUrl, deadlineAt),
-          ]);
-          const omsPriceOptions = extractImwebOmsPriceOptions(omsPayload);
-          const optionPage = omsPriceOptions.length === 0
-            ? await fetchImwebOptionPage(item.detailUrl, item.productNo, config.sourceUrl, deadlineAt, detailPage)
-            : null;
-          const priceOptions = omsPriceOptions;
-          const fallbackPriceOptions = priceOptions.length > 0
-            ? priceOptions
-            : (optionPage ? extractImwebPriceOptions(optionPage.html) : []);
-          const detailHtml = optionPage?.detailHtml || detailPage?.html;
-          const detailInfo = { ...(detailHtml ? parseCafe24DetailInfo(detailHtml) : {}), priceOptions: fallbackPriceOptions };
-          if (fallbackPriceOptions.length > 0 || Number(detailInfo.weight || 0) > 0) {
-            info.set(item.productNo, detailInfo);
-          }
-          if (detailHtml && !detailInfo.tastingNotes) ocrTargets.push({ ...item, html: detailHtml, parsed: detailInfo });
-        } catch {
-          // 옵션 상세를 못 받으면 목록의 대표 가격·용량을 그대로 유지한다.
+    return nos;
+  });
+  if (allItems.length === 0 || Date.now() > deadlineAt) return pages;
+
+  // 여러 페이지의 상품을 한 풀로 묶어 페이지 경계 대기를 없앤다(동시성 5·시간 예산 유지).
+  const info = new Map();
+  const ocrTargets = [];
+  let cursor = 0;
+  async function worker() {
+    while (cursor < allItems.length) {
+      if (Date.now() > deadlineAt) return;
+      const item = allItems[cursor++];
+      try {
+        // OMS가 현재 옵션·가격의 1차 원천이다. 상세 HTML과 동시에 시작하고,
+        // 구형 load_option.cm은 OMS가 비었을 때만 호출해 요청 수와 지연을 줄인다.
+        const [detailPage, omsPayload] = await Promise.all([
+          fetchHtmlPage(item.detailUrl, config.sourceUrl),
+          fetchImwebOmsProduct(item.detailUrl, item.productNo, config.sourceUrl, deadlineAt),
+        ]);
+        const omsPriceOptions = extractImwebOmsPriceOptions(omsPayload);
+        const optionPage = omsPriceOptions.length === 0
+          ? await fetchImwebOptionPage(item.detailUrl, item.productNo, config.sourceUrl, deadlineAt, detailPage)
+          : null;
+        const priceOptions = omsPriceOptions;
+        const fallbackPriceOptions = priceOptions.length > 0
+          ? priceOptions
+          : (optionPage ? extractImwebPriceOptions(optionPage.html) : []);
+        const detailHtml = optionPage?.detailHtml || detailPage?.html;
+        const detailInfo = { ...(detailHtml ? parseCafe24DetailInfo(detailHtml) : {}), priceOptions: fallbackPriceOptions };
+        if (fallbackPriceOptions.length > 0 || Number(detailInfo.weight || 0) > 0) {
+          info.set(item.productNo, detailInfo);
         }
+        if (detailHtml && !detailInfo.tastingNotes) ocrTargets.push({ ...item, html: detailHtml, parsed: detailInfo });
+      } catch {
+        // 옵션 상세를 못 받으면 목록의 대표 가격·용량을 그대로 유지한다.
       }
     }
-    await Promise.all(Array.from({ length: Math.min(5, items.length) }, () => worker()));
-    // 가격·용량을 먼저 확보하고 남은 예산으로만 이미지 노트를 보강한다.
-    cursor = 0;
-    async function ocrWorker() {
-      while (cursor < ocrTargets.length && Date.now() < deadlineAt) {
-        const target = ocrTargets[cursor++];
-        try {
-          await enrichOfficialDetailNotes(target.parsed, target.html, target.detailUrl, deadlineAt, target.productName);
-          if (target.parsed.ocrText || target.parsed.tastingNoteEvidence?.length) info.set(target.productNo, target.parsed);
-        } catch {
-          // 이미지 판독 실패 시 먼저 확보한 가격·용량을 유지한다.
-        }
-      }
-    }
-    await Promise.all(Array.from({ length: Math.min(5, ocrTargets.length) }, () => ocrWorker()));
-    let nextHtml = page.html;
-    for (const [productNo, detailInfo] of info.entries()) {
-      nextHtml = injectDetailMarkerIntoImwebBlock(nextHtml, productNo, detailInfo);
-    }
-    enriched.push({ ...page, html: nextHtml });
   }
-  return enriched;
+  await Promise.all(Array.from({ length: Math.min(5, allItems.length) }, () => worker()));
+  // 가격·용량을 먼저 확보하고 남은 예산으로만 이미지 노트를 보강한다.
+  cursor = 0;
+  async function ocrWorker() {
+    while (cursor < ocrTargets.length && Date.now() < deadlineAt) {
+      const target = ocrTargets[cursor++];
+      try {
+        await enrichOfficialDetailNotes(target.parsed, target.html, target.detailUrl, deadlineAt, target.productName);
+        if (target.parsed.ocrText || target.parsed.tastingNoteEvidence?.length) info.set(target.productNo, target.parsed);
+      } catch {
+        // 이미지 판독 실패 시 먼저 확보한 가격·용량을 유지한다.
+      }
+    }
+  }
+  await Promise.all(Array.from({ length: Math.min(5, ocrTargets.length) }, () => ocrWorker()));
+
+  return pages.map((page, index) => {
+    let nextHtml = page.html;
+    for (const productNo of pageProductNos[index]) {
+      const detailInfo = info.get(productNo);
+      if (detailInfo) nextHtml = injectDetailMarkerIntoImwebBlock(nextHtml, productNo, detailInfo);
+    }
+    return { ...page, html: nextHtml };
+  });
 }
 
 async function enrichPagesWithDetailStock(pages, config, deadlineAt = Infinity) {
@@ -1932,25 +1962,34 @@ async function enrichPagesWithDetailStock(pages, config, deadlineAt = Infinity) 
   }
   const referer = config.sourceUrl;
   const origin = config.detailOrigin || (config.sourceUrl ? new URL(config.sourceUrl).origin : '');
-  if (!origin) return pages;
+  if (!origin || Date.now() > deadlineAt) return pages;
 
-  const enriched = [];
-  for (const page of pages) {
-    // 예산을 넘기면 남은 페이지는 원본 그대로(상세보강 없이) 반환한다.
-    if (Date.now() > deadlineAt) { enriched.push(page); continue; }
+  // 여러 페이지의 상품을 한 풀로 묶어 페이지 경계 대기를 없앤다(동시성 5·간격·예산 유지).
+  const allItems = [];
+  const seen = new Set();
+  const pageProductNos = pages.map((page) => {
     const items = extractCafe24ListItemLinks(page.html, origin);
-    if (items.length === 0) {
-      enriched.push(page);
-      continue;
+    const nos = [];
+    for (const item of items) {
+      nos.push(item.productNo);
+      if (seen.has(item.productNo)) continue;
+      seen.add(item.productNo);
+      allItems.push(item);
     }
-    const { stock, info } = await buildDetailDataFromDetails(items, referer, 5, 100, deadlineAt);
+    return nos;
+  });
+  if (allItems.length === 0) return pages;
+
+  const { stock, info } = await buildDetailDataFromDetails(allItems, referer, 5, 100, deadlineAt);
+  return pages.map((page, index) => {
+    if (pageProductNos[index].length === 0) return page;
     let nextHtml = stripCafe24FalseSoldOutMarkup(page.html, stock);
-    for (const [productNo, detailInfo] of info.entries()) {
-      nextHtml = injectDetailMarkerIntoBlock(nextHtml, productNo, detailInfo);
+    for (const productNo of pageProductNos[index]) {
+      const detailInfo = info.get(productNo);
+      if (detailInfo) nextHtml = injectDetailMarkerIntoBlock(nextHtml, productNo, detailInfo);
     }
-    enriched.push({ ...page, html: nextHtml });
-  }
-  return enriched;
+    return { ...page, html: nextHtml };
+  });
 }
 
 async function fetchOfficialMallProducts(sourceId) {
@@ -2106,7 +2145,10 @@ const collectionEngine = createCollectionEngine({
   officialMallPages: fetchOfficialMallProducts,
 });
 
-ipcMain.handle('beanpick:list-collection-sources', () => collectionEngine.listSources());
+ipcMain.handle('beanpick:list-collection-sources', () => orderSourcesByImageNeed(
+  collectionEngine.listSources(),
+  ({ sourceId, driver }) => (driver === 'smartStoreCategory' ? getSmartStoreHomeUrl(SMARTSTORE_SOURCES[sourceId]) : ''),
+));
 ipcMain.handle('beanpick:fetch-collection-source', (_event, sourceId) => collectionEngine.collect(sourceId));
 ipcMain.handle('beanpick:promote-collection-products', (_event, sourceId, products) => ({
   ok: true,

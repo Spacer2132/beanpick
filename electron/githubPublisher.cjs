@@ -18,24 +18,6 @@ const ROASTER_COUNT_GUARD_MIN_RATIO = 0.5;
 const OPTION_GUARD_MIN_PREVIOUS = 5;
 const OPTION_GUARD_MIN_RATIO = 0.5;
 const OFFICIAL_DETAIL_PRESERVE_TTL_MS = 7 * 24 * 60 * 60 * 1000;
-// 2026-08 Imweb 개편으로 확인된 모모스 현재 판매 상품. 상품번호 집합이 정확히 맞을 때만
-// 기존 Cafe24 기준선(21개 안팎) 급감 가드를 한 번 통과시킨다. 만료 후에는 새 기준선만 사용한다.
-const MOMOS_CATALOG_MIGRATION = {
-  sourceName: '모모스커피',
-  expiresAt: '2026-08-31T23:59:59.999Z',
-  legacyIds: new Set([
-    'momos-82', 'momos-83', 'momos-737', 'momos-1417', 'momos-2381',
-    'momos-2758', 'momos-2840', 'momos-2832', 'momos-2826', 'momos-2841',
-    'momos-2323', 'momos-2830', 'momos-2821', 'momos-2780', 'momos-2650',
-    'momos-2169', 'momos-2783', 'momos-2664', 'momos-2047', 'momos-1977',
-    'momos-2199',
-  ]),
-  currentIds: new Set([
-    'momos-7360', 'momos-7357', 'momos-7354', 'momos-4932', 'momos-4876',
-    'momos-4484', 'momos-4531', 'momos-2486', 'momos-2487', 'momos-3058',
-    'momos-3658', 'momos-4183', 'momos-4243', 'momos-4775',
-  ]),
-};
 const MAX_PUBLISH_ATTEMPTS = 3;
 const INCOMPLETE_RUN_STATUSES = ['partial', 'blocked', 'failed', 'empty'];
 // 한 곳이 막혀도 그 판매처만 마지막 정상본으로 바꿔 나머지는 게시한다(2026-12-23 사용자 승인).
@@ -457,27 +439,6 @@ function countByRoaster(products) {
   return counts;
 }
 
-function getRoasterProductIds(products, roasterName) {
-  return (Array.isArray(products) ? products : [])
-    .filter((product) => normalizeText(product?.roasterName) === normalizeText(roasterName))
-    .map((product) => normalizeText(product?.id))
-    .filter(Boolean);
-}
-
-function isApprovedMomosCatalogMigration(previousSnapshot, snapshot, previousProducts, nextProducts) {
-  const migrationTime = Date.parse(snapshot?.publishedAt || '');
-  const expiryTime = Date.parse(MOMOS_CATALOG_MIGRATION.expiresAt);
-  if (!Number.isFinite(migrationTime) || migrationTime > expiryTime) return false;
-
-  const previousIds = getRoasterProductIds(previousProducts, MOMOS_CATALOG_MIGRATION.sourceName);
-  const currentIds = getRoasterProductIds(nextProducts, MOMOS_CATALOG_MIGRATION.sourceName);
-  if (previousIds.length < 15 || currentIds.length !== MOMOS_CATALOG_MIGRATION.currentIds.size) return false;
-  if (!previousIds.every((id) => MOMOS_CATALOG_MIGRATION.legacyIds.has(id))) return false;
-  if (!currentIds.every((id) => MOMOS_CATALOG_MIGRATION.currentIds.has(id))) return false;
-  if (!MOMOS_CATALOG_MIGRATION.currentIds.has(currentIds[0])) return false;
-  return new Set(currentIds).size === MOMOS_CATALOG_MIGRATION.currentIds.size;
-}
-
 // 전체/로스터리 수는 안 줄어도 특정 로스터리 한 곳만 차단(캡차 등)으로 통째로 무너지는 경우를 잡는다.
 function findCollapsedRoaster(previousProducts, nextProducts) {
   const previousCounts = countByRoaster(previousProducts);
@@ -613,14 +574,6 @@ function preservePreviousCollapsedRoasters(products, previousSnapshot) {
     const samplePrev = previousProducts.find((p) => normalizeText(p?.roasterName) === normalizedRoaster);
     const displayRoasterName = samplePrev?.roasterName || normalizedRoaster;
 
-    // 공식 카탈로그 마이그레이션(예: 모모스 개편)은 보존 대상에서 제외
-    if (
-      displayRoasterName === MOMOS_CATALOG_MIGRATION.sourceName
-      && isApprovedMomosCatalogMigration(previousSnapshot, { products: safeProducts }, previousProducts, safeProducts)
-    ) {
-      continue;
-    }
-
     const currentCount = currentCounts.get(normalizedRoaster) || 0;
     const threshold = Math.ceil(previousCount * ROASTER_COUNT_GUARD_MIN_RATIO);
 
@@ -718,10 +671,7 @@ function getPublishBlockReason(previousSnapshot, snapshot, collectionRuns = unde
     }
 
     const collapsed = findCollapsedRoaster(previousProducts, nextProducts);
-    if (collapsed && !(
-      collapsed.name === MOMOS_CATALOG_MIGRATION.sourceName
-      && isApprovedMomosCatalogMigration(previousSnapshot, snapshot, previousProducts, nextProducts)
-    )) {
+    if (collapsed) {
       return `'${collapsed.name}' 상품 수가 이전 ${collapsed.previousCount}개에서 현재 ${collapsed.nextCount}개로 절반 이하로 줄어 게시를 중단했습니다. 해당 로스터리 수집이 막혔을 수 있습니다(예: 네이버 차단).`;
     }
   }
@@ -1012,5 +962,4 @@ module.exports = {
   getPublishBlockReason,
   getCollectionRunBlockReason,
   preservePreviousOfficialDetails,
-  isApprovedMomosCatalogMigration,
 };
